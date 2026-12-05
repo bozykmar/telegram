@@ -48,8 +48,7 @@ def format_size(value: float) -> str:
 
 
 def format_pct(value: float, signed: bool = False) -> str:
-    text = f"{value:+.1f}" if signed else f"{value:.1f}"
-    return text.replace(".", ",")
+    return f"{value:+.1f}" if signed else f"{value:.1f}"
 
 
 def build_report(raw_data: dict, prev_positions: dict) -> tuple[str, dict]:
@@ -140,11 +139,17 @@ def build_report(raw_data: dict, prev_positions: dict) -> tuple[str, dict]:
             else:
                 change_str = f"⏸️ <b>BEZ ZMIAN</b> ({format_size(pos['size'])} {coin})"
 
+        price_diff_pct = (
+            (pos["current_px"] - pos["entry_px"]) / pos["entry_px"] * 100
+            if pos["entry_px"] > 0
+            else 0.0
+        )
+
         upnl_sign = "+" if pos["upnl"] >= 0 else ""
         lines.extend([
             "",
             f"<b>{idx}. {coin} — {side_icon} {side} ({pos['leverage']}x) - ({format_pct(margin_eq_pct)}% Equity)</b>",
-            f"• <b>Entry:</b> {format_price(pos['entry_px'])} USD | <b>Avg. Price:</b> {format_price(pos['current_px'])} USD",
+            f"• <b>Price:</b> ${format_price(pos['current_px'])} | <b>Avg. Price:</b> ${format_price(pos['entry_px'])} | {format_pct(price_diff_pct, True)}%",
             f"• <b>Wartość:</b> {format_usd(pos['value_usd'])} USD | <b>Margin:</b> {format_usd(pos['margin_usd'])} USD",
             f"• <b>Zmiana (3h):</b> {change_str}",
             f"• <b>uPnL:</b> {upnl_sign}{format_usd(pos['upnl'])} USD",
