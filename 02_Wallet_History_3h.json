@@ -1,0 +1,90 @@
+{
+  "BTC": {
+    "coin": "BTC",
+    "side": "SHORT",
+    "size": 551.11426,
+    "value_usd": 23241590.57272,
+    "margin_usd": 1162079.528636,
+    "entry_px": 49946.5,
+    "current_px": 42172.0,
+    "upnl": 4284638.731258,
+    "leverage": 20
+  },
+  "ETH": {
+    "coin": "ETH",
+    "side": "SHORT",
+    "size": 11955.4344,
+    "value_usd": 15936594.0552,
+    "margin_usd": 796829.70276,
+    "entry_px": 1568.26,
+    "current_px": 1333.0,
+    "upnl": 2812671.587512,
+    "leverage": 20
+  },
+  "SOL": {
+    "coin": "SOL",
+    "side": "SHORT",
+    "size": 9800.73,
+    "value_usd": 540716.07483,
+    "margin_usd": 27035.803741,
+    "entry_px": 64.7535,
+    "current_px": 55.17100000000001,
+    "upnl": 93915.829054,
+    "leverage": 20
+  },
+  "XRP": {
+    "coin": "XRP",
+    "side": "LONG",
+    "size": 4162317.0,
+    "value_usd": 3003819.30939,
+    "margin_usd": 150190.965469,
+    "entry_px": 0.959943,
+    "current_px": 0.72167,
+    "upnl": -991770.406919,
+    "leverage": 20
+  },
+  "NEAR": {
+    "coin": "NEAR",
+    "side": "SHORT",
+    "size": 1310317.2,
+    "value_usd": 3469064.787,
+    "margin_usd": 346906.4787,
+    "entry_px": 3.24106,
+    "current_px": 2.6475,
+    "upnl": 777756.110004,
+    "leverage": 10
+  },
+  "HYPE": {
+    "coin": "HYPE",
+    "side": "SHORT",
+    "size": 40318.48,
+    "value_usd": 2258399.33872,
+    "margin_usd": 451679.867744,
+    "entry_px": 63.4571,
+    "current_px": 56.013999999999996,
+    "upnl": 300098.455762,
+    "leverage": 5
+  },
+  "PAXG": {
+    "coin": "PAXG",
+    "side": "LONG",
+    "size": 86.153,
+    "value_usd": 323333.587448,
+    "margin_usd": 40416.698431,
+    "entry_px": 4091.681,
+    "current_px": 3753.0159999999996,
+    "upnl": -29177.063703,
+    "leverage": 8
+  },
+  "ZEC": {
+    "coin": "ZEC",
+    "side": "SHORT",
+    "size": 1883.5,
+    "value_usd": 1461803.185,
+    "margin_usd": 146180.3185,
+    "entry_px": 908.6463,
+    "current_px": 776.11,
+    "upnl": 249632.164924,
+    "leverage": 10
+  }
+}
