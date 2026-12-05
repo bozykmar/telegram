@@ -43,6 +43,15 @@ def format_price(value: float) -> str:
     return f"{value:.4f}".replace(".", ",")
 
 
+def format_size(value: float) -> str:
+    return f"{value:.3f}"
+
+
+def format_pct(value: float, signed: bool = False) -> str:
+    text = f"{value:+.1f}" if signed else f"{value:.1f}"
+    return text.replace(".", ",")
+
+
 def build_report(raw_data: dict, prev_positions: dict) -> tuple[str, dict]:
     margin_summary = raw_data.get("marginSummary", {})
     account_equity = float(margin_summary.get("accountValue", 0.0))
@@ -109,35 +118,36 @@ def build_report(raw_data: dict, prev_positions: dict) -> tuple[str, dict]:
 
         prev = prev_positions.get(coin)
         if not prev:
-            change_str = f"🆕 <b>NOWA POZYCJA</b> ({pos['size']:g} {coin})"
+            change_str = f"🆕 <b>NOWA POZYCJA</b> ({format_size(pos['size'])} {coin})"
         elif prev["side"] != side:
             change_str = (
                 f"🔄 <b>ODWRÓCENIE KIERUNKU</b> "
-                f"(było: {prev['side']} {prev['size']:g} → jest: {side} {pos['size']:g} {coin})"
+                f"(było: {prev['side']} {format_size(prev['size'])} → jest: {side} {format_size(pos['size'])} {coin})"
             )
         else:
             prev_size = prev["size"]
             diff_pct = ((pos["size"] - prev_size) / prev_size * 100) if prev_size > 0 else 0.0
             if diff_pct <= -0.1:
                 change_str = (
-                    f"⬇️ <b>REDUKCJA {diff_pct:.1f}%</b> "
-                    f"(było: {prev_size:g} → jest: {pos['size']:g} {coin})"
+                    f"⬇️ <b>REDUKCJA {format_pct(diff_pct, True)}%</b> "
+                    f"(było: {format_size(prev_size)} → jest: {format_size(pos['size'])} {coin})"
                 )
             elif diff_pct >= 0.1:
                 change_str = (
-                    f"⬆️ <b>DOKŁADANIE +{diff_pct:.1f}%</b> "
-                    f"(było: {prev_size:g} → jest: {pos['size']:g} {coin})"
+                    f"⬆️ <b>DOKŁADANIE {format_pct(diff_pct, True)}%</b> "
+                    f"(było: {format_size(prev_size)} → jest: {format_size(pos['size'])} {coin})"
                 )
             else:
-                change_str = f"⏸️ <b>BEZ ZMIAN</b> ({pos['size']:g} {coin})"
+                change_str = f"⏸️ <b>BEZ ZMIAN</b> ({format_size(pos['size'])} {coin})"
 
         upnl_sign = "+" if pos["upnl"] >= 0 else ""
         lines.extend([
             "",
-            f"<b>{idx}. {coin} — {side_icon} {side} ({pos['leverage']}x) - {format_price(pos['current_px'])} USD</b>",
-            f"• <b>Wartość:</b> {format_usd(pos['value_usd'])} USD | <b>Margin:</b> {format_usd(pos['margin_usd'])} USD (<b>{margin_eq_pct:.1f}%</b> Equity)",
+            f"<b>{idx}. {coin} — {side_icon} {side} ({pos['leverage']}x) - ({format_pct(margin_eq_pct)}% Equity)</b>",
+            f"• <b>Entry:</b> {format_price(pos['entry_px'])} USD | <b>Avg. Price:</b> {format_price(pos['current_px'])} USD",
+            f"• <b>Wartość:</b> {format_usd(pos['value_usd'])} USD | <b>Margin:</b> {format_usd(pos['margin_usd'])} USD",
             f"• <b>Zmiana (3h):</b> {change_str}",
-            f"• <b>Entry:</b> {format_price(pos['entry_px'])} USD | <b>uPnL:</b> {upnl_sign}{format_usd(pos['upnl'])} USD",
+            f"• <b>uPnL:</b> {upnl_sign}{format_usd(pos['upnl'])} USD",
         ])
 
     # Wykrywanie pozycji zamkniętych w ciągu ostatnich 3h
