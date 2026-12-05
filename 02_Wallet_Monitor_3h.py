@@ -144,6 +144,8 @@ def build_report(raw_data: dict, prev_positions: dict) -> tuple[str, dict]:
             if pos["entry_px"] > 0
             else 0.0
         )
+        if side == "SHORT":
+            price_diff_pct = -price_diff_pct
 
         upnl_sign = "+" if pos["upnl"] >= 0 else ""
         lines.extend([
