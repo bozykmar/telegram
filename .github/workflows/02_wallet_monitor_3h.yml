@@ -30,8 +30,9 @@ jobs:
 
       - name: Run 02_Wallet_Monitor_3h
         env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_TOKEN: ${{ vars.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+          TELEGRAM_THREAD_BEST: ${{ vars.TELEGRAM_THREAD_BEST }}
         run: python 02_Wallet_Monitor_3h.py
 
       - name: Save 02_Wallet_History_3h.json
