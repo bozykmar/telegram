@@ -708,6 +708,10 @@
   "2026-12-07T09": {
    "account_value": 0.58,
    "positions": {}
+  },
+  "2026-12-07T20": {
+   "account_value": 0.58,
+   "positions": {}
   }
  },
  "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00": {
@@ -23816,6 +23820,531 @@
      "mark_px": 0.014147999999999999
     }
    }
+  },
+  "2026-12-07T20": {
+   "account_value": 33785619.31,
+   "positions": {
+    "BTC": {
+     "direction": "SHORT",
+     "val": 41083899.47,
+     "upnl": -128306.11,
+     "pnl_pct": -6.25,
+     "entry_px": 47460.3,
+     "mark_px": 47609.0
+    },
+    "ETH": {
+     "direction": "SHORT",
+     "val": 28027139.86,
+     "upnl": -87939.21,
+     "pnl_pct": -4.71,
+     "entry_px": 1445.05,
+     "mark_px": 1449.6000000000001
+    },
+    "SOL": {
+     "direction": "SHORT",
+     "val": 13517365.92,
+     "upnl": 58797.6,
+     "pnl_pct": 8.7,
+     "entry_px": 59.4775,
+     "mark_px": 59.22
+    },
+    "PUMP": {
+     "direction": "SHORT",
+     "val": 1988668.78,
+     "upnl": -92506.35,
+     "pnl_pct": -13.96,
+     "entry_px": 0.002217,
+     "mark_px": 0.002326
+    },
+    "TRX": {
+     "direction": "LONG",
+     "val": 1873536.72,
+     "upnl": -108679.38,
+     "pnl_pct": -58.01,
+     "entry_px": 0.281773,
+     "mark_px": 0.266325
+    },
+    "NEAR": {
+     "direction": "SHORT",
+     "val": 1645969.51,
+     "upnl": -7432.68,
+     "pnl_pct": -4.52,
+     "entry_px": 2.84399,
+     "mark_px": 2.8569
+    },
+    "VVV": {
+     "direction": "SHORT",
+     "val": 1347147.06,
+     "upnl": -42133.66,
+     "pnl_pct": -9.38,
+     "entry_px": 23.5593,
+     "mark_px": 24.32
+    },
+    "PAXG": {
+     "direction": "LONG",
+     "val": 1114272.13,
+     "upnl": 14521.82,
+     "pnl_pct": 6.52,
+     "entry_px": 3705.47,
+     "mark_px": 3754.3999999999996
+    },
+    "ADA": {
+     "direction": "SHORT",
+     "val": 991684.97,
+     "upnl": 2704.61,
+     "pnl_pct": 2.73,
+     "entry_px": 0.130555,
+     "mark_px": 0.1302
+    },
+    "DOGE": {
+     "direction": "SHORT",
+     "val": 954315.76,
+     "upnl": -3585.56,
+     "pnl_pct": -3.76,
+     "entry_px": 0.048783,
+     "mark_px": 0.048967000000000004
+    },
+    "ZEC": {
+     "direction": "SHORT",
+     "val": 894037.7,
+     "upnl": 46484.44,
+     "pnl_pct": 26.0,
+     "entry_px": 780.0955,
+     "mark_px": 741.54
+    },
+    "XPL": {
+     "direction": "SHORT",
+     "val": 856317.62,
+     "upnl": -28927.78,
+     "pnl_pct": -16.89,
+     "entry_px": 0.025322,
+     "mark_px": 0.026208000000000002
+    },
+    "kPEPE": {
+     "direction": "SHORT",
+     "val": 717110.25,
+     "upnl": -35091.51,
+     "pnl_pct": -48.93,
+     "entry_px": 0.003465,
+     "mark_px": 0.003644
+    },
+    "WLD": {
+     "direction": "SHORT",
+     "val": 646671.32,
+     "upnl": 95244.89,
+     "pnl_pct": 147.28,
+     "entry_px": 0.23552,
+     "mark_px": 0.20529
+    },
+    "LTC": {
+     "direction": "SHORT",
+     "val": 574653.06,
+     "upnl": 425.35,
+     "pnl_pct": 0.74,
+     "entry_px": 34.9578,
+     "mark_px": 34.932
+    },
+    "TAO": {
+     "direction": "SHORT",
+     "val": 463434.45,
+     "upnl": 13408.99,
+     "pnl_pct": 14.47,
+     "entry_px": 157.221,
+     "mark_px": 152.8
+    },
+    "HYPE": {
+     "direction": "SHORT",
+     "val": 443930.43,
+     "upnl": -1010.24,
+     "pnl_pct": -0.68,
+     "entry_px": 57.9238,
+     "mark_px": 58.056000000000004
+    },
+    "TIA": {
+     "direction": "SHORT",
+     "val": 443212.46,
+     "upnl": 35301.27,
+     "pnl_pct": 39.82,
+     "entry_px": 0.27126,
+     "mark_px": 0.25125000000000003
+    },
+    "LIT": {
+     "direction": "LONG",
+     "val": 382294.9,
+     "upnl": 1546.75,
+     "pnl_pct": 1.21,
+     "entry_px": 1.891117,
+     "mark_px": 1.8988
+    },
+    "ZRO": {
+     "direction": "LONG",
+     "val": 379675.02,
+     "upnl": -25517.35,
+     "pnl_pct": -33.6,
+     "entry_px": 0.72572,
+     "mark_px": 0.6800200000000001
+    },
+    "STRK": {
+     "direction": "LONG",
+     "val": 333041.62,
+     "upnl": 64871.21,
+     "pnl_pct": 58.44,
+     "entry_px": 0.0409,
+     "mark_px": 0.0508
+    },
+    "ASTER": {
+     "direction": "SHORT",
+     "val": 331573.09,
+     "upnl": 44410.0,
+     "pnl_pct": 40.18,
+     "entry_px": 0.445725,
+     "mark_px": 0.393078
+    },
+    "CRV": {
+     "direction": "SHORT",
+     "val": 320999.73,
+     "upnl": 70739.17,
+     "pnl_pct": 220.37,
+     "entry_px": 0.15822,
+     "mark_px": 0.12965000000000002
+    },
+    "VIRTUAL": {
+     "direction": "SHORT",
+     "val": 320585.91,
+     "upnl": 69276.77,
+     "pnl_pct": 108.05,
+     "entry_px": 0.3248,
+     "mark_px": 0.26709
+    },
+    "JUP": {
+     "direction": "LONG",
+     "val": 286472.37,
+     "upnl": -9847.47,
+     "pnl_pct": -17.19,
+     "entry_px": 0.208695,
+     "mark_px": 0.20176
+    },
+    "LDO": {
+     "direction": "SHORT",
+     "val": 257547.07,
+     "upnl": 20607.06,
+     "pnl_pct": 40.01,
+     "entry_px": 0.21496,
+     "mark_px": 0.19904
+    },
+    "SUI": {
+     "direction": "SHORT",
+     "val": 245620.39,
+     "upnl": 1356.59,
+     "pnl_pct": 5.52,
+     "entry_px": 0.59333,
+     "mark_px": 0.59008
+    },
+    "kBONK": {
+     "direction": "SHORT",
+     "val": 244302.6,
+     "upnl": 15025.7,
+     "pnl_pct": 61.5,
+     "entry_px": 0.002063,
+     "mark_px": 0.001944
+    },
+    "MON": {
+     "direction": "LONG",
+     "val": 234999.8,
+     "upnl": -20961.14,
+     "pnl_pct": -26.76,
+     "entry_px": 0.008482,
+     "mark_px": 0.007788
+    },
+    "TRUMP": {
+     "direction": "LONG",
+     "val": 222484.13,
+     "upnl": 1807.46,
+     "pnl_pct": 8.12,
+     "entry_px": 0.74786,
+     "mark_px": 0.7539899999999999
+    },
+    "GRAM": {
+     "direction": "SHORT",
+     "val": 219588.32,
+     "upnl": -649.99,
+     "pnl_pct": -1.48,
+     "entry_px": 0.789536,
+     "mark_px": 0.79188
+    },
+    "ONDO": {
+     "direction": "LONG",
+     "val": 175791.93,
+     "upnl": 65.75,
+     "pnl_pct": 0.37,
+     "entry_px": 0.227464,
+     "mark_px": 0.22755
+    },
+    "MET": {
+     "direction": "SHORT",
+     "val": 174220.6,
+     "upnl": -2784.95,
+     "pnl_pct": -4.8,
+     "entry_px": 0.159794,
+     "mark_px": 0.16239
+    },
+    "UNI": {
+     "direction": "SHORT",
+     "val": 164612.92,
+     "upnl": 651.93,
+     "pnl_pct": 3.96,
+     "entry_px": 3.94425,
+     "mark_px": 3.9287000000000005
+    },
+    "WIF": {
+     "direction": "SHORT",
+     "val": 164276.08,
+     "upnl": 19494.27,
+     "pnl_pct": 59.33,
+     "entry_px": 0.139654,
+     "mark_px": 0.12484
+    },
+    "ENA": {
+     "direction": "SHORT",
+     "val": 153081.81,
+     "upnl": 3942.84,
+     "pnl_pct": 12.88,
+     "entry_px": 0.092098,
+     "mark_px": 0.089786
+    },
+    "BCH": {
+     "direction": "SHORT",
+     "val": 151526.82,
+     "upnl": -308.42,
+     "pnl_pct": -2.04,
+     "entry_px": 187.278,
+     "mark_px": 187.66
+    },
+    "ATOM": {
+     "direction": "LONG",
+     "val": 142767.3,
+     "upnl": 10776.47,
+     "pnl_pct": 37.74,
+     "entry_px": 0.9568,
+     "mark_px": 1.035
+    },
+    "2Z": {
+     "direction": "LONG",
+     "val": 130807.3,
+     "upnl": 1361.93,
+     "pnl_pct": 3.12,
+     "entry_px": 0.012812,
+     "mark_px": 0.012947
+    },
+    "GRASS": {
+     "direction": "LONG",
+     "val": 125302.55,
+     "upnl": 12271.85,
+     "pnl_pct": 29.38,
+     "entry_px": 0.24681,
+     "mark_px": 0.27360999999999996
+    },
+    "BNB": {
+     "direction": "LONG",
+     "val": 125017.1,
+     "upnl": -3054.17,
+     "pnl_pct": -12.22,
+     "entry_px": 461.597,
+     "mark_px": 450.59000000000003
+    },
+    "SPX": {
+     "direction": "LONG",
+     "val": 122393.46,
+     "upnl": 8446.94,
+     "pnl_pct": 34.51,
+     "entry_px": 0.23643,
+     "mark_px": 0.25395999999999996
+    },
+    "MELANIA": {
+     "direction": "LONG",
+     "val": 104392.78,
+     "upnl": -19855.87,
+     "pnl_pct": -57.06,
+     "entry_px": 0.05039,
+     "mark_px": 0.04234
+    },
+    "PONS": {
+     "direction": "SHORT",
+     "val": 103498.45,
+     "upnl": -12825.51,
+     "pnl_pct": -37.18,
+     "entry_px": 0.098585,
+     "mark_px": 0.11252999999999999
+    },
+    "SNX": {
+     "direction": "LONG",
+     "val": 100031.66,
+     "upnl": -33615.24,
+     "pnl_pct": -100.81,
+     "entry_px": 0.15475,
+     "mark_px": 0.11582999999999999
+    },
+    "SEI": {
+     "direction": "SHORT",
+     "val": 99228.34,
+     "upnl": 16043.13,
+     "pnl_pct": 80.84,
+     "entry_px": 0.03587,
+     "mark_px": 0.030878
+    },
+    "FARTCOIN": {
+     "direction": "LONG",
+     "val": 91854.05,
+     "upnl": 9057.6,
+     "pnl_pct": 29.58,
+     "entry_px": 0.05521,
+     "mark_px": 0.061259999999999995
+    },
+    "POPCAT": {
+     "direction": "SHORT",
+     "val": 89622.18,
+     "upnl": 9305.21,
+     "pnl_pct": 31.15,
+     "entry_px": 0.026379,
+     "mark_px": 0.023898
+    },
+    "EIGEN": {
+     "direction": "SHORT",
+     "val": 84832.22,
+     "upnl": 70092.36,
+     "pnl_pct": 413.12,
+     "entry_px": 0.1283,
+     "mark_px": 0.0703
+    },
+    "PYTH": {
+     "direction": "LONG",
+     "val": 81591.7,
+     "upnl": 4661.44,
+     "pnl_pct": 28.57,
+     "entry_px": 0.038517,
+     "mark_px": 0.040851000000000005
+    },
+    "AAVE": {
+     "direction": "SHORT",
+     "val": 70607.28,
+     "upnl": -507.23,
+     "pnl_pct": -7.18,
+     "entry_px": 84.5363,
+     "mark_px": 85.148
+    },
+    "AVNT": {
+     "direction": "SHORT",
+     "val": 62873.8,
+     "upnl": 4890.96,
+     "pnl_pct": 38.9,
+     "entry_px": 0.053415,
+     "mark_px": 0.04956
+    },
+    "MORPHO": {
+     "direction": "LONG",
+     "val": 51153.14,
+     "upnl": -243.17,
+     "pnl_pct": -2.38,
+     "entry_px": 1.28417,
+     "mark_px": 1.2780999999999998
+    },
+    "WLFI": {
+     "direction": "LONG",
+     "val": 47284.74,
+     "upnl": -2303.02,
+     "pnl_pct": -24.35,
+     "entry_px": 0.007582,
+     "mark_px": 0.00723
+    },
+    "XRP": {
+     "direction": "SHORT",
+     "val": 45013.75,
+     "upnl": 208.34,
+     "pnl_pct": 4.63,
+     "entry_px": 0.791827,
+     "mark_px": 0.78818
+    },
+    "APT": {
+     "direction": "SHORT",
+     "val": 42534.23,
+     "upnl": 800.31,
+     "pnl_pct": 18.82,
+     "entry_px": 0.3653,
+     "mark_px": 0.3586
+    },
+    "STBL": {
+     "direction": "SHORT",
+     "val": 40675.51,
+     "upnl": 1981.29,
+     "pnl_pct": 14.61,
+     "entry_px": 0.014453,
+     "mark_px": 0.013782
+    },
+    "kFLOKI": {
+     "direction": "LONG",
+     "val": 38420.01,
+     "upnl": 283.94,
+     "pnl_pct": 3.7,
+     "entry_px": 0.014377,
+     "mark_px": 0.014485000000000001
+    },
+    "PENGU": {
+     "direction": "SHORT",
+     "val": 29642.84,
+     "upnl": 614.46,
+     "pnl_pct": 10.36,
+     "entry_px": 0.00351,
+     "mark_px": 0.003439
+    },
+    "LINK": {
+     "direction": "LONG",
+     "val": 27613.01,
+     "upnl": 871.95,
+     "pnl_pct": 31.58,
+     "entry_px": 7.23004,
+     "mark_px": 7.465800000000001
+    },
+    "XLM": {
+     "direction": "LONG",
+     "val": 27194.83,
+     "upnl": 2870.13,
+     "pnl_pct": 52.77,
+     "entry_px": 0.111485,
+     "mark_px": 0.12463999999999999
+    },
+    "AVAX": {
+     "direction": "LONG",
+     "val": 26337.24,
+     "upnl": 42.3,
+     "pnl_pct": 1.61,
+     "entry_px": 5.6189,
+     "mark_px": 5.628
+    },
+    "USELESS": {
+     "direction": "LONG",
+     "val": 20307.42,
+     "upnl": 103.87,
+     "pnl_pct": 1.53,
+     "entry_px": 0.079885,
+     "mark_px": 0.080296
+    },
+    "AIXBT": {
+     "direction": "SHORT",
+     "val": 13434.34,
+     "upnl": -600.01,
+     "pnl_pct": -13.4,
+     "entry_px": 0.010222,
+     "mark_px": 0.0107
+    },
+    "ARB": {
+     "direction": "SHORT",
+     "val": 10503.1,
+     "upnl": 120.99,
+     "pnl_pct": 11.52,
+     "entry_px": 0.10665,
+     "mark_px": 0.10544
+    }
+   }
   }
  },
  "0x082e843a431aef031264dc232693dd710aedca88": {
@@ -24364,6 +24893,19 @@
      "mark_px": 61.035
     }
    }
+  },
+  "2026-12-07T20": {
+   "account_value": 13993488.86,
+   "positions": {
+    "HYPE": {
+     "direction": "LONG",
+     "val": 80119756.67,
+     "upnl": 26745826.62,
+     "pnl_pct": 166.91,
+     "entry_px": 38.6755,
+     "mark_px": 58.056000000000004
+    }
+   }
   }
  },
  "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb": {
@@ -24910,6 +25452,19 @@
      "pnl_pct": 1204.31,
      "entry_px": 2283.23,
      "mark_px": 1425.1
+    }
+   }
+  },
+  "2026-12-07T20": {
+   "account_value": 3176630.76,
+   "positions": {
+    "ETH": {
+     "direction": "SHORT",
+     "val": 43488000.0,
+     "upnl": 25008933.43,
+     "pnl_pct": 1150.15,
+     "entry_px": 2283.23,
+     "mark_px": 1449.6
     }
    }
   }
@@ -25816,6 +26371,10 @@
    "positions": {}
   },
   "2026-12-07T09": {
+   "account_value": 0.0,
+   "positions": {}
+  },
+  "2026-12-07T20": {
    "account_value": 0.0,
    "positions": {}
   }
@@ -33239,6 +33798,187 @@
      "pnl_pct": 26.98,
      "entry_px": 0.222141,
      "mark_px": 0.22829999999999998
+    }
+   }
+  },
+  "2026-12-07T20": {
+   "account_value": 16643256.12,
+   "positions": {
+    "BTC": {
+     "direction": "SHORT",
+     "val": 44046709.42,
+     "upnl": 3838204.61,
+     "pnl_pct": 217.85,
+     "entry_px": 51757.6,
+     "mark_px": 47609.0
+    },
+    "ETH": {
+     "direction": "SHORT",
+     "val": 7887714.13,
+     "upnl": 572124.5,
+     "pnl_pct": 181.33,
+     "entry_px": 1554.74,
+     "mark_px": 1449.6000000000001
+    },
+    "SOL": {
+     "direction": "SHORT",
+     "val": 7511258.12,
+     "upnl": 1487760.41,
+     "pnl_pct": 396.14,
+     "entry_px": 70.9497,
+     "mark_px": 59.220000000000006
+    },
+    "XRP": {
+     "direction": "SHORT",
+     "val": 4212093.82,
+     "upnl": 463647.3,
+     "pnl_pct": 220.15,
+     "entry_px": 0.874939,
+     "mark_px": 0.78818
+    },
+    "NEAR": {
+     "direction": "SHORT",
+     "val": 914201.43,
+     "upnl": 689341.19,
+     "pnl_pct": 754.04,
+     "entry_px": 5.0111,
+     "mark_px": 2.8568999999999996
+    },
+    "BNB": {
+     "direction": "LONG",
+     "val": 585867.48,
+     "upnl": -260089.94,
+     "pnl_pct": -443.94,
+     "entry_px": 650.624,
+     "mark_px": 450.59
+    },
+    "LINK": {
+     "direction": "SHORT",
+     "val": 579466.28,
+     "upnl": 294817.96,
+     "pnl_pct": 508.78,
+     "entry_px": 11.26421,
+     "mark_px": 7.465799999999999
+    },
+    "AAVE": {
+     "direction": "SHORT",
+     "val": 289355.89,
+     "upnl": 50555.16,
+     "pnl_pct": 174.72,
+     "entry_px": 100.0247,
+     "mark_px": 85.14800000000001
+    },
+    "ZEC": {
+     "direction": "SHORT",
+     "val": 210701.18,
+     "upnl": 3748.82,
+     "pnl_pct": 17.79,
+     "entry_px": 754.7335,
+     "mark_px": 741.54
+    },
+    "HBAR": {
+     "direction": "SHORT",
+     "val": 175423.21,
+     "upnl": 16995.6,
+     "pnl_pct": 48.44,
+     "entry_px": 0.054315,
+     "mark_px": 0.049518
+    },
+    "SUI": {
+     "direction": "SHORT",
+     "val": 172139.38,
+     "upnl": -8.13,
+     "pnl_pct": -0.05,
+     "entry_px": 0.59005,
+     "mark_px": 0.59008
+    },
+    "XLM": {
+     "direction": "SHORT",
+     "val": 106028.13,
+     "upnl": -3675.8,
+     "pnl_pct": -17.33,
+     "entry_px": 0.120318,
+     "mark_px": 0.12464
+    },
+    "ADA": {
+     "direction": "LONG",
+     "val": 91252.49,
+     "upnl": -1866.85,
+     "pnl_pct": -20.46,
+     "entry_px": 0.132863,
+     "mark_px": 0.1302
+    },
+    "DOT": {
+     "direction": "LONG",
+     "val": 70215.22,
+     "upnl": -14514.38,
+     "pnl_pct": -206.71,
+     "entry_px": 0.63789,
+     "mark_px": 0.5286200000000001
+    },
+    "AVAX": {
+     "direction": "LONG",
+     "val": 58098.8,
+     "upnl": -4927.8,
+     "pnl_pct": -84.82,
+     "entry_px": 6.1053,
+     "mark_px": 5.628
+    },
+    "WLD": {
+     "direction": "SHORT",
+     "val": 41596.37,
+     "upnl": 9942.65,
+     "pnl_pct": 239.03,
+     "entry_px": 0.25435,
+     "mark_px": 0.20529
+    },
+    "DOGE": {
+     "direction": "SHORT",
+     "val": 35553.71,
+     "upnl": -735.84,
+     "pnl_pct": -20.7,
+     "entry_px": 0.047953,
+     "mark_px": 0.048967000000000004
+    },
+    "BCH": {
+     "direction": "LONG",
+     "val": 33064.0,
+     "upnl": 409.98,
+     "pnl_pct": 12.4,
+     "entry_px": 185.333,
+     "mark_px": 187.66000000000003
+    },
+    "LTC": {
+     "direction": "SHORT",
+     "val": 21168.79,
+     "upnl": -657.02,
+     "pnl_pct": -31.04,
+     "entry_px": 33.8478,
+     "mark_px": 34.932
+    },
+    "ENA": {
+     "direction": "SHORT",
+     "val": 10925.25,
+     "upnl": 138.54,
+     "pnl_pct": 12.68,
+     "entry_px": 0.090924,
+     "mark_px": 0.08978599999999999
+    },
+    "ONDO": {
+     "direction": "LONG",
+     "val": 3271.49,
+     "upnl": -30.37,
+     "pnl_pct": -9.28,
+     "entry_px": 0.229662,
+     "mark_px": 0.22755
+    },
+    "HYPE": {
+     "direction": "SHORT",
+     "val": 1202.92,
+     "upnl": 20.32,
+     "pnl_pct": 16.89,
+     "entry_px": 59.0365,
+     "mark_px": 58.056
     }
    }
   }
@@ -52556,6 +53296,499 @@
      "mark_px": 0.10937
     }
    }
+  },
+  "2026-12-07T20": {
+   "account_value": 10263301.92,
+   "positions": {
+    "BTC": {
+     "direction": "SHORT",
+     "val": 8194374.91,
+     "upnl": -351300.58,
+     "pnl_pct": -171.48,
+     "entry_px": 45567.9,
+     "mark_px": 47609.0
+    },
+    "HYPE": {
+     "direction": "SHORT",
+     "val": 6744330.69,
+     "upnl": 444983.9,
+     "pnl_pct": 65.98,
+     "entry_px": 61.8864,
+     "mark_px": 58.056000000000004
+    },
+    "ZEC": {
+     "direction": "SHORT",
+     "val": 566818.35,
+     "upnl": 51719.31,
+     "pnl_pct": 91.24,
+     "entry_px": 809.2017,
+     "mark_px": 741.54
+    },
+    "XPL": {
+     "direction": "SHORT",
+     "val": 517120.09,
+     "upnl": 1037003.0,
+     "pnl_pct": 2005.34,
+     "entry_px": 0.078764,
+     "mark_px": 0.026208000000000002
+    },
+    "ETH": {
+     "direction": "SHORT",
+     "val": 433965.16,
+     "upnl": 217015.7,
+     "pnl_pct": 1250.19,
+     "entry_px": 2174.51,
+     "mark_px": 1449.6
+    },
+    "ZRO": {
+     "direction": "SHORT",
+     "val": 427546.8,
+     "upnl": 646432.24,
+     "pnl_pct": 755.98,
+     "entry_px": 1.70818,
+     "mark_px": 0.68002
+    },
+    "ASTER": {
+     "direction": "SHORT",
+     "val": 350473.45,
+     "upnl": 231949.95,
+     "pnl_pct": 330.91,
+     "entry_px": 0.653224,
+     "mark_px": 0.393078
+    },
+    "CHIP": {
+     "direction": "SHORT",
+     "val": 278067.71,
+     "upnl": 445306.65,
+     "pnl_pct": 480.43,
+     "entry_px": 0.053108,
+     "mark_px": 0.020415000000000003
+    },
+    "MON": {
+     "direction": "SHORT",
+     "val": 118278.89,
+     "upnl": 132400.86,
+     "pnl_pct": 559.7,
+     "entry_px": 0.016505,
+     "mark_px": 0.007788
+    },
+    "PUMP": {
+     "direction": "LONG",
+     "val": 94645.26,
+     "upnl": -2128.66,
+     "pnl_pct": -22.49,
+     "entry_px": 0.002378,
+     "mark_px": 0.002326
+    },
+    "TIA": {
+     "direction": "SHORT",
+     "val": 73729.14,
+     "upnl": 97740.97,
+     "pnl_pct": 662.84,
+     "entry_px": 0.58432,
+     "mark_px": 0.25125000000000003
+    },
+    "USELESS": {
+     "direction": "LONG",
+     "val": 72839.87,
+     "upnl": -35988.01,
+     "pnl_pct": -148.22,
+     "entry_px": 0.119967,
+     "mark_px": 0.080296
+    },
+    "SYRUP": {
+     "direction": "SHORT",
+     "val": 68784.44,
+     "upnl": 126961.07,
+     "pnl_pct": 553.73,
+     "entry_px": 0.193308,
+     "mark_px": 0.067928
+    },
+    "STX": {
+     "direction": "SHORT",
+     "val": 66165.32,
+     "upnl": 24399.52,
+     "pnl_pct": 184.38,
+     "entry_px": 0.29287,
+     "mark_px": 0.21397000000000002
+    },
+    "ZK": {
+     "direction": "SHORT",
+     "val": 62572.71,
+     "upnl": 112104.16,
+     "pnl_pct": 895.79,
+     "entry_px": 0.017829,
+     "mark_px": 0.006387
+    },
+    "IMX": {
+     "direction": "SHORT",
+     "val": 60015.01,
+     "upnl": 33548.48,
+     "pnl_pct": 279.5,
+     "entry_px": 0.11591,
+     "mark_px": 0.07435
+    },
+    "FARTCOIN": {
+     "direction": "SHORT",
+     "val": 51896.25,
+     "upnl": 116330.51,
+     "pnl_pct": 2241.6,
+     "entry_px": 0.19858,
+     "mark_px": 0.06126
+    },
+    "GRAM": {
+     "direction": "LONG",
+     "val": 43612.79,
+     "upnl": -15675.29,
+     "pnl_pct": -179.71,
+     "entry_px": 1.076497,
+     "mark_px": 0.7918799999999999
+    },
+    "TRX": {
+     "direction": "SHORT",
+     "val": 43218.69,
+     "upnl": 11240.24,
+     "pnl_pct": 260.08,
+     "entry_px": 0.33559,
+     "mark_px": 0.266325
+    },
+    "INJ": {
+     "direction": "SHORT",
+     "val": 34875.17,
+     "upnl": 19045.59,
+     "pnl_pct": 273.05,
+     "entry_px": 8.17427,
+     "mark_px": 5.287
+    },
+    "NEAR": {
+     "direction": "SHORT",
+     "val": 25705.53,
+     "upnl": 9851.08,
+     "pnl_pct": 383.23,
+     "entry_px": 3.95174,
+     "mark_px": 2.8568999999999996
+    },
+    "LINK": {
+     "direction": "LONG",
+     "val": 25666.67,
+     "upnl": -10775.07,
+     "pnl_pct": -419.81,
+     "entry_px": 10.6,
+     "mark_px": 7.4658
+    },
+    "BNB": {
+     "direction": "SHORT",
+     "val": 24690.08,
+     "upnl": 14212.83,
+     "pnl_pct": 575.65,
+     "entry_px": 709.971,
+     "mark_px": 450.59
+    },
+    "EIGEN": {
+     "direction": "SHORT",
+     "val": 24599.85,
+     "upnl": 34165.73,
+     "pnl_pct": 694.43,
+     "entry_px": 0.1679,
+     "mark_px": 0.07029999999999999
+    },
+    "XRP": {
+     "direction": "LONG",
+     "val": 20703.91,
+     "upnl": -17457.89,
+     "pnl_pct": -1686.43,
+     "entry_px": 1.452786,
+     "mark_px": 0.7881800000000001
+    },
+    "COMP": {
+     "direction": "LONG",
+     "val": 17220.33,
+     "upnl": -12102.31,
+     "pnl_pct": -351.4,
+     "entry_px": 19.6519,
+     "mark_px": 11.541
+    },
+    "ENA": {
+     "direction": "LONG",
+     "val": 16691.04,
+     "upnl": -17880.36,
+     "pnl_pct": -1071.25,
+     "entry_px": 0.185969,
+     "mark_px": 0.089786
+    },
+    "DOGE": {
+     "direction": "LONG",
+     "val": 14103.43,
+     "upnl": -12607.11,
+     "pnl_pct": -893.9,
+     "entry_px": 0.092738,
+     "mark_px": 0.048967000000000004
+    },
+    "POL": {
+     "direction": "LONG",
+     "val": 13779.65,
+     "upnl": -5219.95,
+     "pnl_pct": -189.41,
+     "entry_px": 0.083902,
+     "mark_px": 0.060851
+    },
+    "ONDO": {
+     "direction": "SHORT",
+     "val": 13576.54,
+     "upnl": 8473.27,
+     "pnl_pct": 624.11,
+     "entry_px": 0.369566,
+     "mark_px": 0.22755
+    },
+    "MORPHO": {
+     "direction": "SHORT",
+     "val": 13502.87,
+     "upnl": 6618.73,
+     "pnl_pct": 245.09,
+     "entry_px": 1.90458,
+     "mark_px": 1.2781000000000002
+    },
+    "CRV": {
+     "direction": "LONG",
+     "val": 11836.8,
+     "upnl": -12862.96,
+     "pnl_pct": -1086.69,
+     "entry_px": 0.27053,
+     "mark_px": 0.12965
+    },
+    "XMR": {
+     "direction": "SHORT",
+     "val": 11282.19,
+     "upnl": 7124.15,
+     "pnl_pct": 315.73,
+     "entry_px": 516.422,
+     "mark_px": 316.542
+    },
+    "SKR": {
+     "direction": "LONG",
+     "val": 10500.69,
+     "upnl": -3962.66,
+     "pnl_pct": -113.21,
+     "entry_px": 0.01164,
+     "mark_px": 0.008451
+    },
+    "LINEA": {
+     "direction": "SHORT",
+     "val": 10037.98,
+     "upnl": 4089.79,
+     "pnl_pct": 122.23,
+     "entry_px": 0.00232,
+     "mark_px": 0.001649
+    },
+    "SUI": {
+     "direction": "LONG",
+     "val": 9398.68,
+     "upnl": -7141.39,
+     "pnl_pct": -759.83,
+     "entry_px": 1.03844,
+     "mark_px": 0.59008
+    },
+    "APEX": {
+     "direction": "LONG",
+     "val": 9339.62,
+     "upnl": -7541.89,
+     "pnl_pct": -242.25,
+     "entry_px": 0.25072,
+     "mark_px": 0.13871
+    },
+    "RSR": {
+     "direction": "LONG",
+     "val": 8942.22,
+     "upnl": -6100.93,
+     "pnl_pct": -204.68,
+     "entry_px": 0.001675,
+     "mark_px": 0.0009960000000000001
+    },
+    "MEGA": {
+     "direction": "SHORT",
+     "val": 8368.8,
+     "upnl": 1482.56,
+     "pnl_pct": 53.15,
+     "entry_px": 0.047483,
+     "mark_px": 0.040338000000000006
+    },
+    "PONS": {
+     "direction": "SHORT",
+     "val": 7783.25,
+     "upnl": 16520.03,
+     "pnl_pct": 636.75,
+     "entry_px": 0.351376,
+     "mark_px": 0.11252999999999999
+    },
+    "PENGU": {
+     "direction": "LONG",
+     "val": 7640.06,
+     "upnl": -9439.3,
+     "pnl_pct": -617.75,
+     "entry_px": 0.007687,
+     "mark_px": 0.0034389999999999998
+    },
+    "WLD": {
+     "direction": "SHORT",
+     "val": 7542.91,
+     "upnl": -653.63,
+     "pnl_pct": -86.65,
+     "entry_px": 0.1875,
+     "mark_px": 0.20529000000000003
+    },
+    "JUP": {
+     "direction": "LONG",
+     "val": 7117.69,
+     "upnl": -3372.01,
+     "pnl_pct": -473.75,
+     "entry_px": 0.297343,
+     "mark_px": 0.20176
+    },
+    "MERL": {
+     "direction": "LONG",
+     "val": 7094.66,
+     "upnl": -2374.87,
+     "pnl_pct": -100.42,
+     "entry_px": 0.035457,
+     "mark_px": 0.026565000000000002
+    },
+    "MINA": {
+     "direction": "LONG",
+     "val": 6321.95,
+     "upnl": -3005.37,
+     "pnl_pct": -142.62,
+     "entry_px": 0.05715,
+     "mark_px": 0.038736
+    },
+    "BLUR": {
+     "direction": "SHORT",
+     "val": 5933.87,
+     "upnl": 7359.85,
+     "pnl_pct": 372.09,
+     "entry_px": 0.007549,
+     "mark_px": 0.00337
+    },
+    "AAVE": {
+     "direction": "SHORT",
+     "val": 5464.8,
+     "upnl": 5118.0,
+     "pnl_pct": 936.54,
+     "entry_px": 164.8924,
+     "mark_px": 85.148
+    },
+    "FET": {
+     "direction": "LONG",
+     "val": 5053.53,
+     "upnl": -1100.7,
+     "pnl_pct": -108.9,
+     "entry_px": 0.113241,
+     "mark_px": 0.092988
+    },
+    "TAO": {
+     "direction": "SHORT",
+     "val": 3596.76,
+     "upnl": 2793.67,
+     "pnl_pct": 388.36,
+     "entry_px": 271.482,
+     "mark_px": 152.79999999999998
+    },
+    "VVV": {
+     "direction": "LONG",
+     "val": 2204.61,
+     "upnl": 413.84,
+     "pnl_pct": 56.32,
+     "entry_px": 19.7547,
+     "mark_px": 24.32
+    },
+    "kPEPE": {
+     "direction": "SHORT",
+     "val": 2138.33,
+     "upnl": 1027.17,
+     "pnl_pct": 480.36,
+     "entry_px": 0.005394,
+     "mark_px": 0.003644
+    },
+    "LIT": {
+     "direction": "SHORT",
+     "val": 1426.0,
+     "upnl": 577.54,
+     "pnl_pct": 202.5,
+     "entry_px": 2.667821,
+     "mark_px": 1.8988
+    },
+    "kBONK": {
+     "direction": "SHORT",
+     "val": 1298.51,
+     "upnl": 735.96,
+     "pnl_pct": 566.77,
+     "entry_px": 0.003045,
+     "mark_px": 0.001944
+    },
+    "MELANIA": {
+     "direction": "SHORT",
+     "val": 970.34,
+     "upnl": 125.66,
+     "pnl_pct": 38.85,
+     "entry_px": 0.04782,
+     "mark_px": 0.042339999999999996
+    },
+    "CC": {
+     "direction": "SHORT",
+     "val": 672.61,
+     "upnl": 226.68,
+     "pnl_pct": 101.1,
+     "entry_px": 0.093627,
+     "mark_px": 0.07002699999999999
+    },
+    "UNI": {
+     "direction": "SHORT",
+     "val": 638.81,
+     "upnl": 821.74,
+     "pnl_pct": 1286.37,
+     "entry_px": 8.98246,
+     "mark_px": 3.9286999999999996
+    },
+    "RUNE": {
+     "direction": "SHORT",
+     "val": 604.0,
+     "upnl": 121.56,
+     "pnl_pct": 100.63,
+     "entry_px": 0.53956,
+     "mark_px": 0.44917
+    },
+    "SKY": {
+     "direction": "LONG",
+     "val": 563.21,
+     "upnl": -18.8,
+     "pnl_pct": -10.02,
+     "entry_px": 0.046658,
+     "mark_px": 0.045151
+    },
+    "kSHIB": {
+     "direction": "LONG",
+     "val": 304.54,
+     "upnl": -44.03,
+     "pnl_pct": -144.58,
+     "entry_px": 0.0038,
+     "mark_px": 0.00332
+    },
+    "GRIFFAIN": {
+     "direction": "LONG",
+     "val": 216.3,
+     "upnl": -75.38,
+     "pnl_pct": -104.55,
+     "entry_px": 0.011473,
+     "mark_px": 0.008508
+    },
+    "INIT": {
+     "direction": "SHORT",
+     "val": 109.36,
+     "upnl": -17.79,
+     "pnl_pct": -48.81,
+     "entry_px": 0.0971,
+     "mark_px": 0.11597
+    }
+   }
   }
  },
  "0x6ea486a3426563e23023125f18867117878f0ea7": {
@@ -53037,6 +54270,19 @@
      "pnl_pct": -240.96,
      "entry_px": 1596.79,
      "mark_px": 1425.1000000000001
+    }
+   }
+  },
+  "2026-12-07T20": {
+   "account_value": 2364775.3,
+   "positions": {
+    "ETH": {
+     "direction": "LONG",
+     "val": 12568365.41,
+     "upnl": -1276204.05,
+     "pnl_pct": -203.08,
+     "entry_px": 1596.79,
+     "mark_px": 1449.6000000000001
     }
    }
   }
@@ -79412,6 +80658,75 @@
      "pnl_pct": -73.12,
      "entry_px": 4091.681,
      "mark_px": 3749.0000000000005
+    }
+   }
+  },
+  "2026-12-07T20": {
+   "account_value": 40308847.88,
+   "positions": {
+    "BTC": {
+     "direction": "SHORT",
+     "val": 6554123.45,
+     "upnl": -58600.11,
+     "pnl_pct": -17.88,
+     "entry_px": 47183.3,
+     "mark_px": 47609.0
+    },
+    "ETH": {
+     "direction": "SHORT",
+     "val": 4590826.81,
+     "upnl": 290376.34,
+     "pnl_pct": 126.5,
+     "entry_px": 1541.28,
+     "mark_px": 1449.6000000000001
+    },
+    "NEAR": {
+     "direction": "SHORT",
+     "val": 4180636.04,
+     "upnl": 353298.48,
+     "pnl_pct": 84.51,
+     "entry_px": 3.09833,
+     "mark_px": 2.8569
+    },
+    "XRP": {
+     "direction": "LONG",
+     "val": 3504649.46,
+     "upnl": -713841.46,
+     "pnl_pct": -407.37,
+     "entry_px": 0.948719,
+     "mark_px": 0.78818
+    },
+    "HYPE": {
+     "direction": "SHORT",
+     "val": 3318234.22,
+     "upnl": 241862.74,
+     "pnl_pct": 36.44,
+     "entry_px": 62.2876,
+     "mark_px": 58.056000000000004
+    },
+    "ZEC": {
+     "direction": "SHORT",
+     "val": 1267069.4,
+     "upnl": 209599.01,
+     "pnl_pct": 165.42,
+     "entry_px": 864.2057,
+     "mark_px": 741.54
+    },
+    "SOL": {
+     "direction": "SHORT",
+     "val": 550789.23,
+     "upnl": 49891.53,
+     "pnl_pct": 181.16,
+     "entry_px": 64.5842,
+     "mark_px": 59.220000000000006
+    },
+    "PAXG": {
+     "direction": "LONG",
+     "val": 273812.15,
+     "upnl": -24598.29,
+     "pnl_pct": -71.87,
+     "entry_px": 4091.681,
+     "mark_px": 3754.4000000000005
     }
    }
   }
