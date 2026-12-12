@@ -1,13 +1,13 @@
 {
   "BTC": {
     "side": "SHORT",
-    "size": 154.83814,
-    "entry": 47479.8
+    "size": 162.86553,
+    "entry": 47502.4
   },
   "ETH": {
     "side": "SHORT",
-    "size": 2330.0861,
-    "entry": 1442.23
+    "size": 2390.0861,
+    "entry": 1442.82
   },
   "XRP": {
     "side": "LONG",
@@ -16,8 +16,8 @@
   },
   "HYPE": {
     "side": "SHORT",
-    "size": 56078.64,
-    "entry": 59.2401
+    "size": 55978.64,
+    "entry": 59.2411
   },
   "xyz:XYZ100": {
     "side": "LONG",
@@ -56,7 +56,7 @@
   },
   "xyz:ANT": {
     "side": "LONG",
-    "size": 89534.62,
-    "entry": 118.8531
+    "size": 89575.84,
+    "entry": 118.8542
   }
 }
