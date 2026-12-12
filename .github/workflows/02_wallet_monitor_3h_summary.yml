@@ -31,7 +31,6 @@ jobs:
           TELEGRAM_THREAD_BEST: ${{ vars.TELEGRAM_THREAD_BEST }}
           WHALE_ADDRESS: ${{ vars.WHALE_ADDRESS }}
           MY_ADDRESS: ${{ vars.MY_ADDRESS }}
-          DEPOSIT_USD: ${{ vars.DEPOSIT_USD }}
         run: python 02_Wallet_Monitor_3h_summary.py
 
       - name: Save 02_wallet_monitor_3h_summary.json
