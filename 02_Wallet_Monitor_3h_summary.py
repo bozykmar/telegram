@@ -31,7 +31,7 @@ WATCHED = {
 }
 
 # ---------------- parametry strategii (do dostrojenia)
-CAPITAL_USE = 0.95            # jaka część equity jest rozdzielana jako margin (1.0 = cały kapitał)
+CAPITAL_USE = 0.95           # jaka część equity jest rozdzielana jako margin (0.95 = 95% kapitału)
 MIN_NOTIONAL = 11.0          # min. wartość pozycji wymagana przez giełdę (~10 USD + zapas)
 CHASE_MAX = 6.0              # wieloryb w zysku > 6% => nie goń ceny
 PARTIAL_MAX = 2.0            # 2-6% => wejście częściowe (50%)
@@ -119,7 +119,7 @@ def whale_edge(w):
 
 def compute_targets(whale, my_equity):
     """Zwraca {coin: wartość pozycji w USD}.
-    Cały kapitał (CAPITAL_USE) rozdzielony jako margin proporcjonalnie do marginu wieloryba;
+    Kapitał (CAPITAL_USE) rozdzielony jako margin proporcjonalnie do marginu wieloryba;
     pozycja = margin x lewar wieloryba."""
     kept = {c for c in whale if whale[c]["margin"] > 0}
     budget = my_equity * CAPITAL_USE
@@ -135,12 +135,12 @@ def compute_targets(whale, my_equity):
 
 def entry_zone(edge):
     if edge > CHASE_MAX:
-        return 0.0, f"cena uciekła ({edge:+.1f}% od wejścia wieloryba) – nie goń"
+        return 0.0, "⛔", f"cena uciekła ({edge:+.1f}% od wejścia wieloryba) – nie goń"
     if edge > PARTIAL_MAX:
-        return 0.5, f"cena nieco uciekła ({edge:+.1f}%) – wejście połową"
+        return 0.5, "🟡", f"cena nieco uciekła ({edge:+.1f}%) – wejście połową"
     if edge >= UNDERWATER_MAX:
-        return 1.0, ""
-    return 0.0, f"wieloryb mocno pod wodą ({edge:+.1f}%) – poczekaj na odbicie"
+        return 1.0, "✅", f"cena w strefie wejścia ({edge:+.1f}% od wejścia wieloryba) – wejście pełne"
+    return 0.0, "⛔", f"wieloryb mocno pod wodą ({edge:+.1f}%) – poczekaj na odbicie"
 
 
 KIND_ICON = {"ZAMKNIJ": "🏁", "REDUKUJ": "➖", "OTWÓRZ": "✅", "DOKUP": "➕",
@@ -170,7 +170,7 @@ def analyze(whale, prev_state, targets, my_pos):
     for coin, w in whale.items():
         prev = prev_state.get(coin)
         edge = whale_edge(w)
-        frac, reason = entry_zone(edge)
+        frac, zicon, reason = entry_zone(edge)
         change = "⏸ bez zmian"
         extra = []
 
@@ -179,17 +179,18 @@ def analyze(whale, prev_state, targets, my_pos):
                 change = "ℹ️ pierwszy odczyt"
             else:
                 change = "🆕 nowa u wieloryba"
-                frac = min(frac, 0.5)
-                extra.append("nowa pozycja – wejdź połową, resztę przy kolejnym raporcie, jeśli ją utrzyma")
+                if frac > 0:
+                    frac, zicon = 0.5, "🟡"
+                    reason = "nowa pozycja u wieloryba – wejście połową, resztę przy kolejnym raporcie, jeśli ją utrzyma"
         elif prev["side"] != w["side"]:
             change = "🔄 odwrócony kierunek"
-            frac = 0.0
+            frac, zicon = 0.0, "⛔"
             reason = "wieloryb odwrócił kierunek – zamknij starą, nową po potwierdzeniu w kolejnym raporcie"
         else:
             diff = (w["size"] - prev["size"]) / prev["size"] * 100 if prev["size"] > 0 else 0.0
             if diff <= -10:
                 change = f"⬇️ redukcja {diff:+.0f}%"
-                frac = 0.0
+                frac, zicon = 0.0, "⛔"
                 reason = "wieloryb redukuje – nie dokupuj"
             elif diff >= 10:
                 change = f"⬆️ dokłada {diff:+.0f}%"
@@ -238,12 +239,12 @@ def analyze(whale, prev_state, targets, my_pos):
             f"• cena: ${fmt_price(w['price'])} | cel: ${fmt_usd(target)} (margin ${fmt_m(margin)}, {qty:.4g} szt.) | stop loss: ${fmt_price(stop_px)} (−{s*100:g}%)",
             f"• wieloryb: {w['lev_type']} {w['lev']}x, {edge:+.1f}% od wej. ${fmt_price(w['entry'])}, {change}",
         ]
-        if kind in ("CZEKAJ", "OTWÓRZ", "DOKUP", "TRZYMAJ") and reason:
+        if kind in ("CZEKAJ", "OTWÓRZ", "DOKUP", "TRZYMAJ"):
             if kind == "CZEKAJ" and edge > CHASE_MAX:
                 lvl = w["entry"] * (1 + PARTIAL_MAX / 100) if w["side"] == "LONG" else w["entry"] * (1 - PARTIAL_MAX / 100)
                 sign = "≤" if w["side"] == "LONG" else "≥"
                 reason += f"; wejście gdy cena {sign} ${fmt_price(lvl)}"
-            lines.append(f"• {reason}")
+            lines.append(f"• {zicon} {reason}")
         lines += [f"• {x}" for x in extra]
         rows.append({"kind": kind, "target": target, "lines": lines})
 
