@@ -1,27 +1,34 @@
 import json
 import os
+import re
 from datetime import datetime, timezone
 import requests
 
-WHALE_ADDRESS = (os.getenv("WHALE_ADDRESS") or "").strip()
-if not WHALE_ADDRESS:
-    raise SystemExit("Brak zmiennej WHALE_ADDRESS (Settings -> Variables).")
 
-MY_ADDRESS = (os.getenv("MY_ADDRESS") or "").strip()       # opcjonalnie: Twój adres publiczny (NIE klucz prywatny)
-DEPOSIT_USD = float(os.getenv("DEPOSIT_USD") or 200)
+def need(name):
+    value = (os.environ.get(name) or "").strip()
+    if not value:
+        raise SystemExit(f"Brak zmiennej {name} (Settings -> Secrets and variables -> Actions -> Variables).")
+    return value
+
+
+# ---------------- konfiguracja wyłącznie ze zmiennych vars.*
+WHALE_ADDRESS = need("WHALE_ADDRESS")
+MY_ADDRESS = need("MY_ADDRESS")                    # Twój adres publiczny (NIE klucz prywatny)
+DEPOSIT_USD = float(need("DEPOSIT_USD"))
+TELEGRAM_TOKEN = need("TELEGRAM_TOKEN")
+TELEGRAM_CHAT_ID = need("TELEGRAM_CHAT_ID")
+TELEGRAM_THREAD = int(need("TELEGRAM_THREAD_BEST"))
+
 HL_URL = "https://api.hyperliquid.xyz/info"
 STATE_FILE = "02_wallet_monitor_3h_summary.json"
 DEXES = ("", "xyz")
-
-DEFAULT_COINS = ("xyz:XYZ100,xyz:NVDA,xyz:ANT,xyz:SP500,xyz:AAPL,BTC,"
-                 "xyz:GOOGL,XRP,xyz:EWY,xyz:CL,HYPE,ETH")
-WATCHED = {c.strip() for c in (os.getenv("COINS") or DEFAULT_COINS).split(",") if c.strip()}
-
-TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
-TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
-_thread = (os.getenv("TELEGRAM_THREAD_BEST") or "").strip()
-TELEGRAM_THREAD = int(_thread) if _thread.lstrip("-").isdigit() else None
 TELEGRAM_LIMIT = 3900
+
+WATCHED = {
+    "xyz:XYZ100", "xyz:NVDA", "xyz:ANT", "xyz:SP500", "xyz:AAPL", "BTC",
+    "xyz:GOOGL", "XRP", "xyz:EWY", "xyz:CL", "HYPE", "ETH",
+}
 
 # ---------------- parametry strategii (do dostrojenia)
 MAX_GROSS_LEV = 1.2          # maks. łączna wartość pozycji / Twoje equity
@@ -195,7 +202,7 @@ def analyze(whale, prev_state, targets, my_pos):
             if mine:
                 kind, text = "ZAMKNIJ", f"ZAMKNIJ ${fmt_usd(mine['value'])} (poza planem – za mała pozycja)"
             else:
-                kind, text = "POMIŃ", "POMIŃ (po skalowaniu < $11)"
+                kind, text = "POMIŃ", "POMIŃ (po skalowaniu poniżej $11)"
             rows.append({"kind": kind, "target": 0, "lines": [
                 f"<b>{coin}</b> {'🟢' if w['side']=='LONG' else '🔴'} {w['side']} → {KIND_ICON[kind]} <b>{text}</b>"]})
             continue
@@ -263,16 +270,18 @@ def split_message(text, limit=TELEGRAM_LIMIT):
 
 
 def send_telegram(text):
-    if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
-        print("BRAK TELEGRAM_TOKEN / TELEGRAM_CHAT_ID\n" + text)
-        return
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
     for chunk in split_message(text):
-        payload = {"chat_id": TELEGRAM_CHAT_ID, "text": chunk, "parse_mode": "HTML",
-                   "disable_web_page_preview": True}
-        if TELEGRAM_THREAD:
-            payload["message_thread_id"] = TELEGRAM_THREAD
-        requests.post(url, json=payload, timeout=15).raise_for_status()
+        payload = {"chat_id": TELEGRAM_CHAT_ID, "message_thread_id": TELEGRAM_THREAD,
+                   "text": chunk, "parse_mode": "HTML", "disable_web_page_preview": True}
+        r = requests.post(url, json=payload, timeout=15)
+        if r.status_code == 400 and "parse" in r.text.lower():
+            print("Telegram odrzucił HTML:", r.text)
+            payload.pop("parse_mode")
+            payload["text"] = re.sub(r"<[^>]+>", "", chunk)   # wyślij jako zwykły tekst
+            r = requests.post(url, json=payload, timeout=15)
+        if not r.ok:
+            raise SystemExit(f"Telegram {r.status_code}: {r.text}")
 
 
 # ---------------- main
@@ -289,19 +298,16 @@ def main():
     w_margin_pct = w_margin / w_equity * 100 if w_equity > 0 else 0.0
 
     my_equity, my_pos, notes = DEPOSIT_USD, {}, []
-    if MY_ADDRESS:
-        m_states, m_err = fetch_all(MY_ADDRESS)
-        if m_err:
-            notes.append("⚠️ nie udało się pobrać Twojego konta – zakładam brak pozycji")
-        else:
-            eq, _, pos = parse(m_states)
-            my_pos = {c: p for c, p in pos.items() if c in WATCHED}
-            if eq > 0:
-                my_equity = eq
-            else:
-                notes.append("⚠️ Twoje equity na perpach = 0 – liczę od DEPOSIT_USD")
+    m_states, m_err = fetch_all(MY_ADDRESS)
+    if m_err:
+        notes.append("⚠️ nie udało się pobrać Twojego konta – zakładam brak pozycji")
     else:
-        notes.append("ℹ️ brak MY_ADDRESS – zakładam, że nie masz jeszcze pozycji")
+        eq, _, pos = parse(m_states)
+        my_pos = {c: p for c, p in pos.items() if c in WATCHED}
+        if eq > 0:
+            my_equity = eq
+        else:
+            notes.append("ℹ️ Twoje equity na perpach = 0 – plan liczony od DEPOSIT_USD")
 
     now = datetime.now(timezone.utc).strftime("%d.%m.%Y, %H:%M UTC")
     header = [f"🧭 <b>COPY ADVISOR</b> | depozyt ${fmt_usd(DEPOSIT_USD)}",
