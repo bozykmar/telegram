@@ -31,15 +31,16 @@ WATCHED = {
 }
 
 # ---------------- parametry strategii (do dostrojenia)
-MAX_GROSS_LEV = 1.2          # maks. łączna wartość pozycji / Twoje equity
-RISK_PER_POSITION = 0.015    # maks. strata z jednego stopa, % equity
+MARGIN_BUDGET = 0.6          # ile portfela wolno zablokować jako margin (reszta = bufor)
+MAX_TOTAL_RISK = 0.15        # strata, gdy zadziałają wszystkie stopy naraz, % equity
 MIN_NOTIONAL = 11.0          # min. wartość pozycji (Hyperliquid ~10 USD + zapas)
 CHASE_MAX = 6.0              # wieloryb w zysku > 6% => nie goń ceny
 PARTIAL_MAX = 2.0            # 2-6% => wejście częściowe (50%)
 UNDERWATER_MAX = -6.0        # wieloryb pod wodą głębiej niż -6% => nie wchodź
-WHALE_MARGIN_HIGH = 60.0     # margin wieloryba > 60% equity => tniemy ekspozycję o 30%
 REBALANCE_BAND = 0.25        # nie korygujemy odchyleń mniejszych niż 25% celu
 HALT_DRAWDOWN = 0.15         # equity < 85% depozytu => STOP
+MAX_LEVERAGE = 5             # twardy limit lewaru na Twojej pozycji
+LIQ_BUFFER = 0.5             # lewar <= 0.5 / dystans stopa (likwidacja >= 2x dalej niż stop)
 DEFAULT_STOP = 0.06
 COIN_STOP = {                # dystans stopa od ceny wejścia (dostosuj do zmienności)
     "xyz:XYZ100": 0.04, "xyz:SP500": 0.04,
@@ -49,6 +50,12 @@ COIN_STOP = {                # dystans stopa od ceny wejścia (dostosuj do zmien
 
 def stop_pct(coin):
     return COIN_STOP.get(coin, DEFAULT_STOP)
+
+
+def my_leverage(coin, w):
+    """Lewar do ustawienia u Ciebie: min(lewar wieloryba, limit, limit z dystansu stopa)."""
+    cap = max(1, int(LIQ_BUFFER / stop_pct(coin)))
+    return max(1, min(w["lev"], MAX_LEVERAGE, cap))
 
 
 # ---------------- dane
@@ -79,12 +86,18 @@ def parse(states):
                 continue
             size = abs(szi)
             value = float(p.get("positionValue", 0) or 0)
+            lev = p.get("leverage", {}) or {}
+            lev_val = max(1, int(float(lev.get("value", 1) or 1)))
+            pos_margin = float(p.get("marginUsed", 0) or 0) or (value / lev_val)
             positions[p.get("coin", "?")] = {
                 "side": "LONG" if szi > 0 else "SHORT",
                 "size": size,
                 "value": value,
+                "margin": pos_margin,
                 "entry": float(p.get("entryPx", 0) or 0),
                 "price": value / size if size else 0.0,
+                "lev": lev_val,
+                "lev_type": str(lev.get("type", "cross")).capitalize(),
             }
     return equity, margin, positions
 
@@ -111,26 +124,25 @@ def whale_edge(w):
     return -e if w["side"] == "SHORT" else e
 
 
-def compute_targets(whale, whale_equity, whale_margin_pct, my_equity):
-    gross_w = sum(p["value"] for p in whale.values())
-    if gross_w <= 0 or whale_equity <= 0:
-        return {}, 0.0
-    gross_lev = min(gross_w / whale_equity, MAX_GROSS_LEV)
-    if whale_margin_pct > WHALE_MARGIN_HIGH:
-        gross_lev *= 0.7
-    budget = my_equity * gross_lev
-    kept = set(whale)
+def compute_targets(whale, my_equity):
+    """Zwraca {coin: wartość pozycji w USD}.
+    Margin rozdzielany wg udziałów margin wieloryba; pozycja = margin x Twój lewar.
+    Suma marginów <= MARGIN_BUDGET * equity, suma strat ze stopów <= MAX_TOTAL_RISK * equity."""
+    kept = {c for c in whale if whale[c]["margin"] > 0}
+    budget = my_equity * MARGIN_BUDGET
     while kept:
-        wsum = sum(whale[c]["value"] for c in kept)
-        targets = {}
-        for c in kept:
-            raw = budget * whale[c]["value"] / wsum
-            targets[c] = min(raw, my_equity * RISK_PER_POSITION / stop_pct(c))
+        msum = sum(whale[c]["margin"] for c in kept)
+        targets = {c: budget * whale[c]["margin"] / msum * my_leverage(c, whale[c]) for c in kept}
+        risk = sum(t * stop_pct(c) for c, t in targets.items())
+        cap = my_equity * MAX_TOTAL_RISK
+        if risk > cap:
+            k = cap / risk
+            targets = {c: t * k for c, t in targets.items()}
         worst = min(targets, key=targets.get)
         if targets[worst] >= MIN_NOTIONAL:
-            return targets, gross_lev
+            return targets
         kept.discard(worst)
-    return {}, gross_lev
+    return {}
 
 
 def entry_zone(edge):
@@ -150,6 +162,10 @@ KIND_ICON = {"ZAMKNIJ": "🏁", "REDUKUJ": "➖", "OTWÓRZ": "✅", "DOKUP": "�
 
 def fmt_usd(v):
     return f"{v:,.0f}".replace(",", " ")
+
+
+def fmt_m(v):
+    return f"{v:,.1f}".replace(",", " ").replace(".", ",")
 
 
 def fmt_price(v):
@@ -197,16 +213,19 @@ def analyze(whale, prev_state, targets, my_pos):
         held = mine["value"] if mine and mine["side"] == w["side"] else 0.0
         opposite = mine is not None and mine["side"] != w["side"]
         target = targets.get(coin)
+        side_icon = "🟢" if w["side"] == "LONG" else "🔴"
 
         if target is None:
             if mine:
-                kind, text = "ZAMKNIJ", f"ZAMKNIJ ${fmt_usd(mine['value'])} (poza planem – za mała pozycja)"
+                kind, text = "ZAMKNIJ", f"ZAMKNIJ pozycję ${fmt_usd(mine['value'])} (poza planem – za mała)"
             else:
                 kind, text = "POMIŃ", "POMIŃ (po skalowaniu poniżej $11)"
             rows.append({"kind": kind, "target": 0, "lines": [
-                f"<b>{coin}</b> {'🟢' if w['side']=='LONG' else '🔴'} {w['side']} → {KIND_ICON[kind]} <b>{text}</b>"]})
+                f"<b>{coin}</b> {side_icon} {w['side']} → {KIND_ICON[kind]} <b>{text}</b>"]})
             continue
 
+        lev = my_leverage(coin, w)
+        lev_label = f"{w['lev_type']} {lev}x"
         allowed = target * frac
         if 0 < frac < 1:
             allowed = min(target, max(allowed, MIN_NOTIONAL))
@@ -214,22 +233,23 @@ def analyze(whale, prev_state, targets, my_pos):
         if opposite:
             kind, text = "ZAMKNIJ", f"ZAMKNIJ przeciwną pozycję (${fmt_usd(mine['value'])})"
         elif held > target * (1 + REBALANCE_BAND):
-            kind, text = "REDUKUJ", f"REDUKUJ o ${fmt_usd(held - target)} do ${fmt_usd(target)}"
+            kind, text = "REDUKUJ", f"REDUKUJ pozycję o ${fmt_usd(held - target)} do ${fmt_usd(target)}"
         elif allowed - held >= max(MIN_NOTIONAL, REBALANCE_BAND * target):
             delta = allowed - held
             kind = "DOKUP" if held > 0 else "OTWÓRZ"
-            text = f"{kind} ${fmt_usd(delta)}"
+            text = f"{kind} pozycję ${fmt_usd(delta)} (margin ${fmt_m(delta / lev)})"
         else:
             kind = "TRZYMAJ" if held > 0 else "CZEKAJ"
             text = kind
 
+        margin = target / lev
         s = stop_pct(coin)
         stop_px = w["price"] * (1 - s) if w["side"] == "LONG" else w["price"] * (1 + s)
         qty = target / w["price"] if w["price"] else 0
         lines = [
-            f"<b>{coin}</b> {'🟢' if w['side']=='LONG' else '🔴'} {w['side']} → {KIND_ICON[kind]} <b>{text}</b>",
-            f"• cel ${fmt_usd(target)} ({qty:.4g} szt.) | cena ${fmt_price(w['price'])} | wieloryb {edge:+.1f}% (wej. ${fmt_price(w['entry'])})",
-            f"• stop ${fmt_price(stop_px)} (−{s*100:.0f}%) | wieloryb: {change}",
+            f"<b>{coin}</b> {side_icon} {w['side']} ({lev_label}) → {KIND_ICON[kind]} <b>{text}</b>",
+            f"• cena: ${fmt_price(w['price'])} | cel: ${fmt_usd(target)} (margin ${fmt_m(margin)}, {qty:.4g} szt.) | stop loss: ${fmt_price(stop_px)} (−{s*100:.0f}%)",
+            f"• wieloryb: {w['lev_type']} {w['lev']}x, {edge:+.1f}% od wej. ${fmt_price(w['entry'])}, {change}",
         ]
         if kind in ("CZEKAJ", "OTWÓRZ", "DOKUP", "TRZYMAJ") and reason:
             if kind == "CZEKAJ" and edge > CHASE_MAX:
@@ -245,7 +265,7 @@ def analyze(whale, prev_state, targets, my_pos):
             continue
         mine = my_pos.get(coin)
         if mine:
-            text = f"ZAMKNIJ ${fmt_usd(mine['value'])} (wieloryb zamknął)"
+            text = f"ZAMKNIJ pozycję ${fmt_usd(mine['value'])} (wieloryb zamknął)"
         else:
             text = "wieloryb zamknął – jeśli masz tę pozycję, zamknij"
         rows.append({"kind": "ZAMKNIJ", "target": 0, "lines": [f"<b>{coin}</b> → 🏁 <b>{text}</b>"]})
@@ -321,19 +341,21 @@ def main():
         save_state(whale)
         return
 
-    targets, gross_lev = compute_targets(whale, w_equity, w_margin_pct, my_equity)
+    targets = compute_targets(whale, my_equity)
     rows = analyze(whale, prev_state, targets, my_pos)
 
     gross = sum(targets.values())
     net = sum(t if whale[c]["side"] == "LONG" else -t for c, t in targets.items())
     risk = sum(t * stop_pct(c) for c, t in targets.items())
+    margin_total = sum(t / my_leverage(c, whale[c]) for c, t in targets.items())
     w_gross = sum(p["value"] for p in whale.values())
     header += [
         f"💼 Twoje equity: ${fmt_usd(my_equity)}",
         f"🐋 Wieloryb: equity ${fmt_usd(w_equity)} | margin {w_margin_pct:.1f}% | ekspozycja {w_gross / w_equity:.2f}x" if w_equity > 0
         else "🐋 Wieloryb: brak danych o equity",
-        f"🎯 Twój plan: ${fmt_usd(gross)} łącznie ({gross / my_equity:.2f}x), netto {'LONG' if net >= 0 else 'SHORT'} ${fmt_usd(abs(net))}",
-        f"🧯 Strata, jeśli wszystkie stopy zadziałają: ${fmt_usd(risk)} ({risk / my_equity * 100:.1f}% equity)",
+        f"🛡️ Margin z portfela: ${fmt_m(margin_total)} z ${fmt_usd(my_equity)} ({margin_total / my_equity * 100:.0f}%, limit {MARGIN_BUDGET*100:.0f}%) | wolne ${fmt_m(my_equity - margin_total)}",
+        f"🎯 Pozycje łącznie: ${fmt_usd(gross)} ({gross / my_equity:.2f}x equity), netto {'LONG' if net >= 0 else 'SHORT'} ${fmt_usd(abs(net))}",
+        f"🧯 Strata, jeśli wszystkie stopy zadziałają: ${fmt_usd(risk)} ({risk / my_equity * 100:.1f}% equity, limit {MAX_TOTAL_RISK*100:.0f}%)",
     ] + notes
 
     body = [f"<b>REKOMENDACJE ({len(targets)} z {len(whale)} pozycji wieloryba):</b>"]
