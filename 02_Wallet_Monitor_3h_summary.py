@@ -228,21 +228,22 @@ def analyze(whale, prev_state, targets, my_pos):
             kind = "TRZYMAJ" if held > 0 else "CZEKAJ"
             text = kind
 
-        margin = target / lev
         s = stop_pct(coin, lev)
-        stop_px = w["price"] * (1 - s) if w["side"] == "LONG" else w["price"] * (1 + s)
-        qty = target / w["price"] if w["price"] else 0
+        ref_px = w["price"]                              # cena, po której realnie wejdziesz
+        if kind == "CZEKAJ" and edge > CHASE_MAX:
+            ref_px = w["entry"] * (1 + PARTIAL_MAX / 100) if w["side"] == "LONG" else w["entry"] * (1 - PARTIAL_MAX / 100)
+        stop_px = ref_px * (1 - s) if w["side"] == "LONG" else ref_px * (1 + s)
+
         lines = [
             f"<b>{coin}</b> {side_icon} {w['side']} ({lev_label}) → {KIND_ICON[kind]} <b>{text}</b>",
-            f"• cena: ${fmt_price(w['price'])} | cel: ${fmt_usd(target)} (margin ${fmt_m(margin)}, {qty:.4g} szt.) | stop loss: ${fmt_price(stop_px)} (−{s*100:g}%)",
-            f"• wieloryb: {w['lev_type']} {w['lev']}x, {edge:+.1f}% od wej. ${fmt_price(w['entry'])}, {change}",
+            f"• cena: ${fmt_price(w['price'])} | cel: ${fmt_usd(target)} | stop loss: ${fmt_price(stop_px)} (−{s*100:g}%)",
         ]
         if kind in ("CZEKAJ", "OTWÓRZ", "DOKUP", "TRZYMAJ"):
             if kind == "CZEKAJ" and edge > CHASE_MAX:
-                lvl = w["entry"] * (1 + PARTIAL_MAX / 100) if w["side"] == "LONG" else w["entry"] * (1 - PARTIAL_MAX / 100)
                 sign = "≤" if w["side"] == "LONG" else "≥"
-                reason += f"; wejście gdy cena {sign} ${fmt_price(lvl)}"
+                reason += f"; wejście gdy cena {sign} ${fmt_price(ref_px)}"
             lines.append(f"• {zicon} {reason}")
+        lines.append(f"• 🐋 wieloryb: {w['lev_type']} {w['lev']}x, {edge:+.1f}% od wej. ${fmt_price(w['entry'])}, {change}")
         lines += [f"• {x}" for x in extra]
         rows.append({"kind": kind, "target": target, "lines": lines})
 
@@ -312,7 +313,7 @@ def main():
     my_pos = {c: p for c, p in pos.items() if c in WATCHED}
 
     now = datetime.now(timezone.utc).strftime("%d.%m.%Y, %H:%M UTC")
-    header = [f"🧭 <b>COPY ADVISOR</b>",
+    header = ["🧭 <b>COPY ADVISOR</b>",
               f"🐋 <code>{WHALE_ADDRESS[:6]}...{WHALE_ADDRESS[-4:]}</code>",
               f"🕒 {now}"]
 
@@ -328,10 +329,9 @@ def main():
     gross = sum(targets.values())
     net = sum(t if whale[c]["side"] == "LONG" else -t for c, t in targets.items())
     risk = sum(t * stop_pct(c, whale[c]["lev"]) for c, t in targets.items())
-    w_gross = sum(p["value"] for p in whale.values())
     header += [
         f"💼 Twoje Account Equity (Perpetual): ${fmt_m(my_equity)}",
-        f"🐋 Wieloryb: equity ${fmt_usd(w_equity)} | margin {w_margin_pct:.1f}% | ekspozycja {w_gross / w_equity:.2f}x" if w_equity > 0
+        f"🐋 Wieloryb: equity ${fmt_usd(w_equity)} | margin {w_margin_pct:.1f}%" if w_equity > 0
         else "🐋 Wieloryb: brak danych o equity",
         f"🎯 Pozycje łącznie: ${fmt_usd(gross)} ({gross / my_equity:.2f}x equity), netto {'LONG' if net >= 0 else 'SHORT'} ${fmt_usd(abs(net))}",
         f"🧯 Strata, jeśli wszystkie stopy zadziałają: ${fmt_usd(risk)} ({risk / my_equity * 100:.1f}% equity)",
