@@ -15,7 +15,6 @@ def need(name):
 # ---------------- konfiguracja wyłącznie ze zmiennych vars.*
 WHALE_ADDRESS = need("WHALE_ADDRESS")
 MY_ADDRESS = need("MY_ADDRESS")                    # Twój adres publiczny (NIE klucz prywatny)
-DEPOSIT_USD = float(need("DEPOSIT_USD"))
 TELEGRAM_TOKEN = need("TELEGRAM_TOKEN")
 TELEGRAM_CHAT_ID = need("TELEGRAM_CHAT_ID")
 TELEGRAM_THREAD = int(need("TELEGRAM_THREAD_BEST"))
@@ -31,13 +30,12 @@ WATCHED = {
 }
 
 # ---------------- parametry strategii (do dostrojenia)
-CAPITAL_USE = 0.95           # jaka część equity jest rozdzielana jako margin (0.95 = 95% kapitału)
+CAPITAL_USE = 0.95           # jaka część Account Equity jest rozdzielana jako margin (0.95 = 95%)
 MIN_NOTIONAL = 11.0          # min. wartość pozycji wymagana przez giełdę (~10 USD + zapas)
 CHASE_MAX = 6.0              # wieloryb w zysku > 6% => nie goń ceny
 PARTIAL_MAX = 2.0            # 2-6% => wejście częściowe (50%)
 UNDERWATER_MAX = -6.0        # wieloryb pod wodą głębiej niż -6% => nie wchodź
 REBALANCE_BAND = 0.25        # nie korygujemy odchyleń mniejszych niż 25% celu
-HALT_DRAWDOWN = 0.15         # equity < 85% depozytu => STOP
 LIQ_BUFFER = 0.5             # stop nie dalej niż 0.5 / lewar od ceny (połowa dystansu do likwidacji)
 DEFAULT_STOP = 0.06
 COIN_STOP = {                # bazowy dystans stopa od ceny wejścia (dostosuj do zmienności)
@@ -119,7 +117,7 @@ def whale_edge(w):
 
 def compute_targets(whale, my_equity):
     """Zwraca {coin: wartość pozycji w USD}.
-    Kapitał (CAPITAL_USE) rozdzielony jako margin proporcjonalnie do marginu wieloryba;
+    Account Equity (CAPITAL_USE) rozdzielone jako margin proporcjonalnie do marginu wieloryba;
     pozycja = margin x lewar wieloryba."""
     kept = {c for c in whale if whale[c]["margin"] > 0}
     budget = my_equity * CAPITAL_USE
@@ -305,26 +303,21 @@ def main():
     whale = {c: p for c, p in whale_all.items() if c in WATCHED}
     w_margin_pct = w_margin / w_equity * 100 if w_equity > 0 else 0.0
 
-    my_equity, my_pos, notes = DEPOSIT_USD, {}, []
     m_states, m_err = fetch_all(MY_ADDRESS)
     if m_err:
-        notes.append("⚠️ nie udało się pobrać Twojego konta – zakładam brak pozycji")
-    else:
-        eq, _, pos = parse(m_states)
-        my_pos = {c: p for c, p in pos.items() if c in WATCHED}
-        if eq > 0:
-            my_equity = eq
-        else:
-            notes.append("ℹ️ Twoje equity na perpach = 0 – plan liczony od DEPOSIT_USD")
+        send_telegram("⚠️ <b>Copy Advisor</b>: nie udało się pobrać Twojego konta – brak rekomendacji.\n"
+                      + "\n".join(m_err))
+        raise SystemExit("; ".join(m_err))
+    my_equity, _, pos = parse(m_states)
+    my_pos = {c: p for c, p in pos.items() if c in WATCHED}
 
     now = datetime.now(timezone.utc).strftime("%d.%m.%Y, %H:%M UTC")
-    header = [f"🧭 <b>COPY ADVISOR</b> | depozyt ${fmt_usd(DEPOSIT_USD)}",
+    header = [f"🧭 <b>COPY ADVISOR</b>",
               f"🐋 <code>{WHALE_ADDRESS[:6]}...{WHALE_ADDRESS[-4:]}</code>",
               f"🕒 {now}"]
 
-    if my_equity < DEPOSIT_USD * (1 - HALT_DRAWDOWN):
-        header += ["", f"🛑 <b>STOP:</b> equity ${fmt_usd(my_equity)} (spadek ≥ {HALT_DRAWDOWN*100:.0f}% od depozytu). "
-                       "Zamknij wszystko i zrób pauzę min. 24h; nie dokupuj."]
+    if my_equity <= 0:
+        header += ["", "ℹ️ Twoje Account Equity (Perpetual) wynosi $0 – wpłać środki na konto perp. Brak rekomendacji."]
         send_telegram("\n".join(header))
         save_state(whale)
         return
@@ -337,12 +330,12 @@ def main():
     risk = sum(t * stop_pct(c, whale[c]["lev"]) for c, t in targets.items())
     w_gross = sum(p["value"] for p in whale.values())
     header += [
-        f"💼 Twoje equity: ${fmt_usd(my_equity)}",
+        f"💼 Twoje Account Equity (Perpetual): ${fmt_m(my_equity)}",
         f"🐋 Wieloryb: equity ${fmt_usd(w_equity)} | margin {w_margin_pct:.1f}% | ekspozycja {w_gross / w_equity:.2f}x" if w_equity > 0
         else "🐋 Wieloryb: brak danych o equity",
         f"🎯 Pozycje łącznie: ${fmt_usd(gross)} ({gross / my_equity:.2f}x equity), netto {'LONG' if net >= 0 else 'SHORT'} ${fmt_usd(abs(net))}",
         f"🧯 Strata, jeśli wszystkie stopy zadziałają: ${fmt_usd(risk)} ({risk / my_equity * 100:.1f}% equity)",
-    ] + notes
+    ]
 
     body = [f"<b>REKOMENDACJE ({len(targets)} z {len(whale)} pozycji wieloryba):</b>"]
     for i, r in enumerate(rows, 1):
