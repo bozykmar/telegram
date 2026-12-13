@@ -17,7 +17,7 @@ WHALE_ADDRESS = need("WHALE_ADDRESS")
 MY_ADDRESS = need("MY_ADDRESS")                    # Twój adres publiczny (NIE klucz prywatny)
 TELEGRAM_TOKEN = need("TELEGRAM_TOKEN")
 TELEGRAM_CHAT_ID = need("TELEGRAM_CHAT_ID")
-TELEGRAM_THREAD = int(need("TELEGRAM_THREAD_BEST"))
+TELEGRAM_THREAD = int(need("TELEGRAM_THREAD_BEST_SUMMARY"))
 
 HL_URL = "https://api.hyperliquid.xyz/info"
 STATE_FILE = "02_wallet_monitor_3h_summary.json"
