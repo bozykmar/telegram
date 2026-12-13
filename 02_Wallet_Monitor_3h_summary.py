@@ -30,7 +30,7 @@ WATCHED = {
 }
 
 # ---------------- parametry strategii (do dostrojenia)
-CAPITAL_USE = 0.95           # jaka część Account Equity jest rozdzielana jako margin (0.95 = 95%)
+CAPITAL_USE = 0.95           # jaka część kapitału (Perp + Spot) jest rozdzielana jako margin
 MIN_NOTIONAL = 11.0          # min. wartość pozycji wymagana przez giełdę (~10 USD + zapas)
 CHASE_MAX = 6.0              # wieloryb w zysku > 6% => nie goń ceny
 PARTIAL_MAX = 2.0            # 2-6% => wejście częściowe (50%)
@@ -63,6 +63,16 @@ def fetch_all(address):
         except Exception as e:
             errors.append(f"dex '{dex or 'main'}': {e}")
     return states, errors
+
+
+def fetch_spot_usdc(address):
+    """Saldo USDC na koncie Spot (wolne środki poza perpami)."""
+    r = requests.post(HL_URL, json={"type": "spotClearinghouseState", "user": address}, timeout=20)
+    r.raise_for_status()
+    for b in r.json().get("balances", []):
+        if b.get("coin") == "USDC":
+            return float(b.get("total", 0) or 0)
+    return 0.0
 
 
 def parse(states):
@@ -117,7 +127,7 @@ def whale_edge(w):
 
 def compute_targets(whale, my_equity):
     """Zwraca {coin: wartość pozycji w USD}.
-    Account Equity (CAPITAL_USE) rozdzielone jako margin proporcjonalnie do marginu wieloryba;
+    Kapitał łączny (CAPITAL_USE) rozdzielony jako margin proporcjonalnie do marginu wieloryba;
     pozycja = margin x lewar wieloryba."""
     kept = {c for c in whale if whale[c]["margin"] > 0}
     budget = my_equity * CAPITAL_USE
@@ -305,11 +315,17 @@ def main():
     w_margin_pct = w_margin / w_equity * 100 if w_equity > 0 else 0.0
 
     m_states, m_err = fetch_all(MY_ADDRESS)
+    try:
+        spot_usdc = fetch_spot_usdc(MY_ADDRESS)
+    except Exception as e:
+        m_err.append(f"spot: {e}")
+        spot_usdc = 0.0
     if m_err:
         send_telegram("⚠️ <b>Copy Advisor</b>: nie udało się pobrać Twojego konta – brak rekomendacji.\n"
                       + "\n".join(m_err))
         raise SystemExit("; ".join(m_err))
-    my_equity, _, pos = parse(m_states)
+    perp_equity, _, pos = parse(m_states)
+    my_equity = perp_equity + spot_usdc                 # kapitał łączny: zainwestowany + wolny
     my_pos = {c: p for c, p in pos.items() if c in WATCHED}
 
     now = datetime.now(timezone.utc).strftime("%d.%m.%Y, %H:%M UTC")
@@ -318,7 +334,7 @@ def main():
               f"🕒 {now}"]
 
     if my_equity <= 0:
-        header += ["", "ℹ️ Twoje Account Equity (Perpetual) wynosi $0 – wpłać środki na konto perp. Brak rekomendacji."]
+        header += ["", "ℹ️ Twój kapitał (Perp + Spot) wynosi $0 – wpłać środki. Brak rekomendacji."]
         send_telegram("\n".join(header))
         save_state(whale)
         return
@@ -330,12 +346,17 @@ def main():
     net = sum(t if whale[c]["side"] == "LONG" else -t for c, t in targets.items())
     risk = sum(t * stop_pct(c, whale[c]["lev"]) for c, t in targets.items())
     header += [
-        f"💼 Twoje Account Equity (Perpetual): ${fmt_m(my_equity)}",
+        f"💼 Twój kapitał łącznie: ${fmt_m(my_equity)} (Perp ${fmt_m(perp_equity)} + Spot ${fmt_m(spot_usdc)})",
         f"🐋 Wieloryb: equity ${fmt_usd(w_equity)} | margin {w_margin_pct:.1f}%" if w_equity > 0
         else "🐋 Wieloryb: brak danych o equity",
-        f"🎯 Pozycje łącznie: ${fmt_usd(gross)} ({gross / my_equity:.2f}x equity), netto {'LONG' if net >= 0 else 'SHORT'} ${fmt_usd(abs(net))}",
-        f"🧯 Strata, jeśli wszystkie stopy zadziałają: ${fmt_usd(risk)} ({risk / my_equity * 100:.1f}% equity)",
+        f"🎯 Pozycje łącznie: ${fmt_usd(gross)} ({gross / my_equity:.2f}x kapitału), netto {'LONG' if net >= 0 else 'SHORT'} ${fmt_usd(abs(net))}",
+        f"🧯 Strata, jeśli wszystkie stopy zadziałają: ${fmt_usd(risk)} ({risk / my_equity * 100:.1f}% kapitału)",
     ]
+
+    needed_margin = sum(t / whale[c]["lev"] for c, t in targets.items())
+    transfer = min(needed_margin - perp_equity, spot_usdc)
+    if transfer >= 1:
+        header.append(f"➡️ Przenieś ze Spot na Perps: ${fmt_m(transfer)} (margin pod pozycje)")
 
     body = [f"<b>REKOMENDACJE ({len(targets)} z {len(whale)} pozycji wieloryba):</b>"]
     for i, r in enumerate(rows, 1):
