@@ -237,7 +237,6 @@ def analyze(whale, prev_state, targets, my_pos):
                 kind, text = "POMIŃ", "POMIŃ (po skalowaniu poniżej $11)"
             rows.append({"kind": kind, "target": 0, "lines": [
                 f"<b>{coin}</b> - {side_icon} <b>{w['side']}</b>",
-                "",
                 f"{KIND_ICON[kind]} <b>{text}</b>"]})
             continue
 
@@ -272,7 +271,6 @@ def analyze(whale, prev_state, targets, my_pos):
 
         lines = [
             f"<b>{coin}</b> - {side_icon} <b>{w['side']} ({lev_label})</b>",
-            "",
             action,
             f"• Market Price: ${fmt_price(w['price'])} | <b>Size: ${fmt_usd(size_shown)}</b> | SL Price: ${fmt_price(stop_px)} (−{s*100:g}%)",
         ]
@@ -294,7 +292,7 @@ def analyze(whale, prev_state, targets, my_pos):
         else:
             text = "wieloryb zamknął – jeśli masz tę pozycję, zamknij"
         rows.append({"kind": "ZAMKNIJ", "target": 0, "lines": [
-            f"<b>{coin}</b>", "", f"{KIND_ICON['ZAMKNIJ']} <b>{text}</b>"]})
+            f"<b>{coin}</b>", f"{KIND_ICON['ZAMKNIJ']} <b>{text}</b>"]})
 
     rows.sort(key=lambda r: -r["target"])               # od największej pozycji; bez celu na końcu
     return rows
