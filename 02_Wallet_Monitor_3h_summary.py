@@ -274,7 +274,7 @@ def analyze(whale, prev_state, targets, my_pos):
             action,
             f"• Market Price: ${fmt_price(w['price'])} | <b>Size: ${fmt_usd(size_shown)}</b> | SL Price: ${fmt_price(stop_px)} (−{s*100:g}%)",
         ]
-        if kind in ("CZEKAJ", "OTWÓRZ", "DOKUP", "TRZYMAJ"):
+        if kind in ("CZEKAJ", "OTWÓRZ", "DOKUP"):        # ocena strefy wejścia tylko przy wchodzeniu w pozycję
             if kind == "CZEKAJ" and edge > CHASE_MAX:
                 sign = "≤" if w["side"] == "LONG" else "≥"
                 reason += f"; wejście gdy cena {sign} ${fmt_price(ref_px)}"
