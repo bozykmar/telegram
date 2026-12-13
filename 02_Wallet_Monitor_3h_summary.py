@@ -23,6 +23,7 @@ HL_URL = "https://api.hyperliquid.xyz/info"
 STATE_FILE = "02_wallet_monitor_3h_summary.json"
 DEXES = ("", "xyz")
 TELEGRAM_LIMIT = 3900
+UNIFIED_MODES = ("unifiedAccount", "portfolioMargin")   # Spot i Perp to jedno wspólne saldo
 
 WATCHED = {
     "xyz:XYZ100", "xyz:NVDA", "xyz:ANT", "xyz:SP500", "xyz:AAPL", "BTC",
@@ -30,7 +31,7 @@ WATCHED = {
 }
 
 # ---------------- parametry strategii (do dostrojenia)
-CAPITAL_USE = 0.95           # jaka część kapitału (Perp + Spot) jest rozdzielana jako margin
+CAPITAL_USE = 0.95           # jaka część kapitału jest rozdzielana jako margin
 MIN_NOTIONAL = 11.0          # min. wartość pozycji wymagana przez giełdę (~10 USD + zapas)
 CHASE_MAX = 6.0              # wieloryb w zysku > 6% => nie goń ceny
 PARTIAL_MAX = 2.0            # 2-6% => wejście częściowe (50%)
@@ -66,13 +67,20 @@ def fetch_all(address):
 
 
 def fetch_spot_usdc(address):
-    """Saldo USDC na koncie Spot (wolne środki poza perpami)."""
+    """Saldo USDC na koncie Spot."""
     r = requests.post(HL_URL, json={"type": "spotClearinghouseState", "user": address}, timeout=20)
     r.raise_for_status()
     for b in r.json().get("balances", []):
         if b.get("coin") == "USDC":
             return float(b.get("total", 0) or 0)
     return 0.0
+
+
+def fetch_account_mode(address):
+    """Tryb konta: unifiedAccount / portfolioMargin (wspólne saldo) albo disabled / default (osobne salda)."""
+    r = requests.post(HL_URL, json={"type": "userAbstraction", "user": address}, timeout=20)
+    r.raise_for_status()
+    return str(r.json())
 
 
 def parse(states):
@@ -217,7 +225,8 @@ def analyze(whale, prev_state, targets, my_pos):
             else:
                 kind, text = "POMIŃ", "POMIŃ (po skalowaniu poniżej $11)"
             rows.append({"kind": kind, "target": 0, "lines": [
-                f"<b>{coin}</b> {side_icon} {w['side']} → {KIND_ICON[kind]} <b>{text}</b>"]})
+                f"<b>{coin}</b> {side_icon} {w['side']}",
+                f"{KIND_ICON[kind]} <b>{text}</b>"]})
             continue
 
         lev = w["lev"]                                   # lewar kopiowany od wieloryba
@@ -245,7 +254,8 @@ def analyze(whale, prev_state, targets, my_pos):
         stop_px = ref_px * (1 - s) if w["side"] == "LONG" else ref_px * (1 + s)
 
         lines = [
-            f"<b>{coin}</b> {side_icon} {w['side']} ({lev_label}) → {KIND_ICON[kind]} <b>{text}</b>",
+            f"<b>{coin}</b> {side_icon} {w['side']} ({lev_label})",
+            f"{KIND_ICON[kind]} <b>{text}</b>",
             f"• cena: ${fmt_price(w['price'])} | cel: ${fmt_usd(target)} | stop loss: ${fmt_price(stop_px)} (−{s*100:g}%)",
         ]
         if kind in ("CZEKAJ", "OTWÓRZ", "DOKUP", "TRZYMAJ"):
@@ -265,7 +275,8 @@ def analyze(whale, prev_state, targets, my_pos):
             text = f"ZAMKNIJ pozycję ${fmt_usd(mine['value'])} (wieloryb zamknął)"
         else:
             text = "wieloryb zamknął – jeśli masz tę pozycję, zamknij"
-        rows.append({"kind": "ZAMKNIJ", "target": 0, "lines": [f"<b>{coin}</b> → 🏁 <b>{text}</b>"]})
+        rows.append({"kind": "ZAMKNIJ", "target": 0, "lines": [
+            f"<b>{coin}</b>", f"{KIND_ICON['ZAMKNIJ']} <b>{text}</b>"]})
 
     rows.sort(key=lambda r: -r["target"])               # od największej pozycji; bez celu na końcu
     return rows
@@ -315,18 +326,26 @@ def main():
     w_margin_pct = w_margin / w_equity * 100 if w_equity > 0 else 0.0
 
     m_states, m_err = fetch_all(MY_ADDRESS)
+    spot_usdc, mode = 0.0, ""
     try:
         spot_usdc = fetch_spot_usdc(MY_ADDRESS)
+        mode = fetch_account_mode(MY_ADDRESS)
     except Exception as e:
-        m_err.append(f"spot: {e}")
-        spot_usdc = 0.0
+        m_err.append(f"spot/tryb konta: {e}")
     if m_err:
         send_telegram("⚠️ <b>Copy Advisor</b>: nie udało się pobrać Twojego konta – brak rekomendacji.\n"
                       + "\n".join(m_err))
         raise SystemExit("; ".join(m_err))
     perp_equity, _, pos = parse(m_states)
-    my_equity = perp_equity + spot_usdc                 # kapitał łączny: zainwestowany + wolny
     my_pos = {c: p for c, p in pos.items() if c in WATCHED}
+
+    unified = mode in UNIFIED_MODES
+    if unified:
+        my_equity = spot_usdc                           # wspólne saldo: Spot USDC zawiera już zabezpieczenie perpów
+        capital_line = f"💼 Twój kapitał łącznie: ${fmt_m(my_equity)} (konto Unified – Spot i Perp to jedno saldo)"
+    else:
+        my_equity = perp_equity + spot_usdc             # osobne salda: zainwestowane + wolne
+        capital_line = f"💼 Twój kapitał łącznie: ${fmt_m(my_equity)} (Perp ${fmt_m(perp_equity)} + Spot ${fmt_m(spot_usdc)})"
 
     now = datetime.now(timezone.utc).strftime("%d.%m.%Y, %H:%M UTC")
     header = ["🧭 <b>COPY ADVISOR</b>",
@@ -334,7 +353,7 @@ def main():
               f"🕒 {now}"]
 
     if my_equity <= 0:
-        header += ["", "ℹ️ Twój kapitał (Perp + Spot) wynosi $0 – wpłać środki. Brak rekomendacji."]
+        header += ["", "ℹ️ Twój kapitał wynosi $0 – wpłać środki. Brak rekomendacji."]
         send_telegram("\n".join(header))
         save_state(whale)
         return
@@ -346,17 +365,18 @@ def main():
     net = sum(t if whale[c]["side"] == "LONG" else -t for c, t in targets.items())
     risk = sum(t * stop_pct(c, whale[c]["lev"]) for c, t in targets.items())
     header += [
-        f"💼 Twój kapitał łącznie: ${fmt_m(my_equity)} (Perp ${fmt_m(perp_equity)} + Spot ${fmt_m(spot_usdc)})",
+        capital_line,
         f"🐋 Wieloryb: equity ${fmt_usd(w_equity)} | margin {w_margin_pct:.1f}%" if w_equity > 0
         else "🐋 Wieloryb: brak danych o equity",
         f"🎯 Pozycje łącznie: ${fmt_usd(gross)} ({gross / my_equity:.2f}x kapitału), netto {'LONG' if net >= 0 else 'SHORT'} ${fmt_usd(abs(net))}",
         f"🧯 Strata, jeśli wszystkie stopy zadziałają: ${fmt_usd(risk)} ({risk / my_equity * 100:.1f}% kapitału)",
     ]
 
-    needed_margin = sum(t / whale[c]["lev"] for c, t in targets.items())
-    transfer = min(needed_margin - perp_equity, spot_usdc)
-    if transfer >= 1:
-        header.append(f"➡️ Przenieś ze Spot na Perps: ${fmt_m(transfer)} (margin pod pozycje)")
+    if not unified:                                     # w trybie Unified nic się nie przenosi
+        needed_margin = sum(t / whale[c]["lev"] for c, t in targets.items())
+        transfer = min(needed_margin - perp_equity, spot_usdc)
+        if transfer >= 1:
+            header.append(f"➡️ Przenieś ze Spot na Perps: ${fmt_m(transfer)} (margin pod pozycje)")
 
     body = [f"<b>REKOMENDACJE ({len(targets)} z {len(whale)} pozycji wieloryba):</b>"]
     for i, r in enumerate(rows, 1):
