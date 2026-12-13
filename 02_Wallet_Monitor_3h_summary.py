@@ -107,6 +107,8 @@ def parse(states):
                 "price": value / size if size else 0.0,
                 "lev": lev_val,
                 "lev_type": str(lev.get("type", "cross")).capitalize(),
+                "upnl": float(p.get("unrealizedPnl", 0) or 0),
+                "roe": float(p.get("returnOnEquity", 0) or 0) * 100,
             }
     return equity, margin, positions
 
@@ -171,6 +173,15 @@ def fmt_m(v):
     return f"{v:,.1f}".replace(",", " ").replace(".", ",")
 
 
+def fmt_signed_usd(v):
+    s = f"{abs(v):,.2f}".replace(",", " ").replace(".", ",")
+    return f"{'+' if v >= 0 else '−'}${s}"
+
+
+def fmt_pct(v):
+    return f"{v:+.1f}%".replace("-", "−").replace(".", ",")
+
+
 def fmt_price(v):
     if v >= 1000:
         return f"{v:,.0f}".replace(",", " ")
@@ -225,7 +236,8 @@ def analyze(whale, prev_state, targets, my_pos):
             else:
                 kind, text = "POMIŃ", "POMIŃ (po skalowaniu poniżej $11)"
             rows.append({"kind": kind, "target": 0, "lines": [
-                f"<b>{coin}</b> {side_icon} {w['side']}",
+                f"<b>{coin}</b> - {side_icon} <b>{w['side']}</b>",
+                "",
                 f"{KIND_ICON[kind]} <b>{text}</b>"]})
             continue
 
@@ -253,10 +265,16 @@ def analyze(whale, prev_state, targets, my_pos):
             ref_px = w["entry"] * (1 + PARTIAL_MAX / 100) if w["side"] == "LONG" else w["entry"] * (1 - PARTIAL_MAX / 100)
         stop_px = ref_px * (1 - s) if w["side"] == "LONG" else ref_px * (1 + s)
 
+        action = f"{KIND_ICON[kind]} <b>{text}</b>"
+        if mine:                                         # uPnL tylko gdy masz otwartą pozycję
+            action += f" | uPnL: {fmt_signed_usd(mine['upnl'])} ({fmt_pct(mine['roe'])})"
+        size_shown = mine["value"] if mine else target   # Size: obecna pozycja, a bez niej cel
+
         lines = [
-            f"<b>{coin}</b> {side_icon} {w['side']} ({lev_label})",
-            f"{KIND_ICON[kind]} <b>{text}</b>",
-            f"• cena: ${fmt_price(w['price'])} | cel: ${fmt_usd(target)} | stop loss: ${fmt_price(stop_px)} (−{s*100:g}%)",
+            f"<b>{coin}</b> - {side_icon} <b>{w['side']} ({lev_label})</b>",
+            "",
+            action,
+            f"• Market Price: ${fmt_price(w['price'])} | <b>Size: ${fmt_usd(size_shown)}</b> | SL Price: ${fmt_price(stop_px)} (−{s*100:g}%)",
         ]
         if kind in ("CZEKAJ", "OTWÓRZ", "DOKUP", "TRZYMAJ"):
             if kind == "CZEKAJ" and edge > CHASE_MAX:
@@ -276,16 +294,17 @@ def analyze(whale, prev_state, targets, my_pos):
         else:
             text = "wieloryb zamknął – jeśli masz tę pozycję, zamknij"
         rows.append({"kind": "ZAMKNIJ", "target": 0, "lines": [
-            f"<b>{coin}</b>", f"{KIND_ICON['ZAMKNIJ']} <b>{text}</b>"]})
+            f"<b>{coin}</b>", "", f"{KIND_ICON['ZAMKNIJ']} <b>{text}</b>"]})
 
     rows.sort(key=lambda r: -r["target"])               # od największej pozycji; bez celu na końcu
     return rows
 
 
 # ---------------- Telegram
-def split_message(text, limit=TELEGRAM_LIMIT):
+def split_message(blocks, limit=TELEGRAM_LIMIT):
+    """Składa bloki (np. pozycje) w wiadomości do limitu znaków; blok nigdy nie jest rozcinany."""
     chunks, current = [], ""
-    for block in text.split("\n\n"):
+    for block in blocks:
         candidate = f"{current}\n\n{block}" if current else block
         if len(candidate) > limit and current:
             chunks.append(current)
@@ -297,9 +316,11 @@ def split_message(text, limit=TELEGRAM_LIMIT):
     return chunks
 
 
-def send_telegram(text):
+def send_telegram(blocks):
+    if isinstance(blocks, str):
+        blocks = [blocks]
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-    for chunk in split_message(text):
+    for chunk in split_message(blocks):
         payload = {"chat_id": TELEGRAM_CHAT_ID, "message_thread_id": TELEGRAM_THREAD,
                    "text": chunk, "parse_mode": "HTML", "disable_web_page_preview": True}
         r = requests.post(url, json=payload, timeout=15)
@@ -378,11 +399,12 @@ def main():
         if transfer >= 1:
             header.append(f"➡️ Przenieś ze Spot na Perps: ${fmt_m(transfer)} (margin pod pozycje)")
 
-    body = [f"<b>REKOMENDACJE ({len(targets)} z {len(whale)} pozycji wieloryba):</b>"]
+    blocks = ["\n".join(header),
+              f"<b>REKOMENDACJE ({len(targets)} z {len(whale)} pozycji wieloryba):</b>"]
     for i, r in enumerate(rows, 1):
-        body += ["", f"{i}. " + r["lines"][0]] + r["lines"][1:]
+        blocks.append(f"{i}. " + "\n".join(r["lines"]))
 
-    send_telegram("\n".join(header) + "\n\n" + "\n".join(body))
+    send_telegram(blocks)
     save_state(whale)
 
 
