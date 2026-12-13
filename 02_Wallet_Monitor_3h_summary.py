@@ -21,6 +21,7 @@ TELEGRAM_THREAD = int(need("TELEGRAM_THREAD_BEST_SUMMARY"))
 
 HL_URL = "https://api.hyperliquid.xyz/info"
 STATE_FILE = "02_wallet_monitor_3h_summary.json"
+PLAN_FILE = "rebalance_plan.json"                  # plan dla 03_Rebalance.py (nie jest commitowany)
 DEXES = ("", "xyz")
 TELEGRAM_LIMIT = 3900
 UNIFIED_MODES = ("unifiedAccount", "portfolioMargin")   # Spot i Perp to jedno wspólne saldo
@@ -124,6 +125,20 @@ def save_state(whale):
     data = {c: {"side": w["side"], "size": w["size"], "entry": w["entry"]} for c, w in whale.items()}
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
+
+
+def write_plan(rows, my_equity):
+    """Zapisuje listę akcji (OTWÓRZ / DOKUP / REDUKUJ / ZAMKNIJ) dla 03_Rebalance.py – dokładnie to, co jest w raporcie."""
+    now = datetime.now(timezone.utc)
+    actions = [{"coin": r["coin"], **r["act"]} for r in rows if r.get("act")]
+    if not actions:                                     # brak akcji = brak pliku, więc krok rebalancingu się nie uruchomi
+        if os.path.exists(PLAN_FILE):
+            os.remove(PLAN_FILE)
+        return
+    plan = {"id": now.strftime("%Y%m%d-%H%M"), "created": now.isoformat(timespec="seconds"),
+            "equity": my_equity, "actions": actions}
+    with open(PLAN_FILE, "w", encoding="utf-8") as f:
+        json.dump(plan, f, indent=2)
 
 
 # ---------------- logika
@@ -231,11 +246,13 @@ def analyze(whale, prev_state, targets, my_pos):
         side_icon = "🟢" if w["side"] == "LONG" else "🔴"
 
         if target is None:
+            act = None
             if mine:
                 kind, text = "ZAMKNIJ", f"ZAMKNIJ pozycję ${fmt_usd(mine['value'])} (poza planem – za mała)"
+                act = {"kind": kind, "side": mine["side"], "notional": mine["value"], "price": mine["price"]}
             else:
                 kind, text = "POMIŃ", "POMIŃ (po skalowaniu poniżej $11)"
-            rows.append({"kind": kind, "target": 0, "lines": [
+            rows.append({"kind": kind, "target": 0, "coin": coin, "act": act, "lines": [
                 f"<b>{coin}</b> - {side_icon} <b>{w['side']}</b>",
                 f"{KIND_ICON[kind]} <b>{text}</b>"]})
             continue
@@ -246,6 +263,7 @@ def analyze(whale, prev_state, targets, my_pos):
         if 0 < frac < 1:
             allowed = min(target, max(allowed, MIN_NOTIONAL))
 
+        delta = 0.0
         if opposite:
             kind, text = "ZAMKNIJ", f"ZAMKNIJ przeciwną pozycję (${fmt_usd(mine['value'])})"
         elif held > target * (1 + REBALANCE_BAND):
@@ -264,6 +282,16 @@ def analyze(whale, prev_state, targets, my_pos):
             ref_px = w["entry"] * (1 + PARTIAL_MAX / 100) if w["side"] == "LONG" else w["entry"] * (1 - PARTIAL_MAX / 100)
         stop_px = ref_px * (1 - s) if w["side"] == "LONG" else ref_px * (1 + s)
 
+        act = None                                       # akcja do wykonania przez 03_Rebalance.py
+        if kind == "ZAMKNIJ":
+            act = {"kind": kind, "side": mine["side"], "notional": mine["value"], "price": mine["price"]}
+        elif kind == "REDUKUJ":
+            act = {"kind": kind, "side": mine["side"], "notional": held - target, "price": mine["price"],
+                   "held": held}
+        elif kind in ("OTWÓRZ", "DOKUP"):
+            act = {"kind": kind, "side": w["side"], "notional": delta, "price": w["price"], "held": held,
+                   "lev": lev, "lev_type": w["lev_type"], "stop_px": stop_px}
+
         action = f"{KIND_ICON[kind]} <b>{text}</b>"
         if mine:                                         # uPnL tylko gdy masz otwartą pozycję
             action += f" | uPnL: {fmt_signed_usd(mine['upnl'])} ({fmt_pct(mine['roe'])})"
@@ -281,17 +309,19 @@ def analyze(whale, prev_state, targets, my_pos):
             lines.append(f"• {zicon} {reason}")
         lines.append(f"• 🐋 wieloryb: {w['lev_type']} {w['lev']}x, {edge:+.1f}% od wej. ${fmt_price(w['entry'])}, {change}")
         lines += [f"• {x}" for x in extra]
-        rows.append({"kind": kind, "target": target, "lines": lines})
+        rows.append({"kind": kind, "target": target, "coin": coin, "act": act, "lines": lines})
 
     for coin, p in prev_state.items():
         if coin in whale or coin not in WATCHED:
             continue
         mine = my_pos.get(coin)
+        act = None
         if mine:
             text = f"ZAMKNIJ pozycję ${fmt_usd(mine['value'])} (wieloryb zamknął)"
+            act = {"kind": "ZAMKNIJ", "side": mine["side"], "notional": mine["value"], "price": mine["price"]}
         else:
             text = "wieloryb zamknął – jeśli masz tę pozycję, zamknij"
-        rows.append({"kind": "ZAMKNIJ", "target": 0, "lines": [
+        rows.append({"kind": "ZAMKNIJ", "target": 0, "coin": coin, "act": act, "lines": [
             f"<b>{coin}</b>", f"{KIND_ICON['ZAMKNIJ']} <b>{text}</b>"]})
 
     rows.sort(key=lambda r: -r["target"])               # od największej pozycji; bez celu na końcu
@@ -374,6 +404,7 @@ def main():
     if my_equity <= 0:
         header += ["", "ℹ️ Twój kapitał wynosi $0 – wpłać środki. Brak rekomendacji."]
         send_telegram("\n".join(header))
+        write_plan([], my_equity)
         save_state(whale)
         return
 
@@ -403,6 +434,7 @@ def main():
         blocks.append(f"{i}. " + "\n".join(r["lines"]))
 
     send_telegram(blocks)
+    write_plan(rows, my_equity)                         # plan trafia do 03_Rebalance.py dopiero po wysłaniu raportu
     save_state(whale)
 
 
