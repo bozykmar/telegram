@@ -2,8 +2,8 @@ name: 02 Wallet Monitor 3h
 
 on:
   schedule:
-    # Co 3 godziny, czas UTC (00:00, 03:00, 06:00, ... UTC)
-    - cron: '0 */3 * * *'
+    # Co 3 godziny: 9:10, 12:10, 15:10, 18:10, 21:10, 0:10, 3:10, 6:10 (czas PL, zima = UTC+1)
+    - cron: '10 2-23/3 * * *'
   workflow_dispatch:
 
 permissions:
