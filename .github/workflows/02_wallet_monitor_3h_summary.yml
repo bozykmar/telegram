@@ -54,15 +54,15 @@ jobs:
             exit 1
           fi
 
-      # Uruchamia się tylko wtedy, gdy raport wygenerował akcje do wykonania (plik rebalance_plan.json).
-      - name: Run 03_Rebalance (plan do akceptacji w Telegramie)
-        if: ${{ hashFiles('rebalance_plan.json') != '' }}
+      # Uruchamia się tylko wtedy, gdy raport wygenerował akcje do wykonania (plik 02_Wallet_Monitor_Rebalance.json).
+      - name: Run 02_Wallet_Monitor_Rebalance (plan do akceptacji w Telegramie)
+        if: ${{ hashFiles('02_Wallet_Monitor_Rebalance.json') != '' }}
         env:
           TELEGRAM_TOKEN: ${{ vars.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
           TELEGRAM_THREAD_BEST_SUMMARY: ${{ vars.TELEGRAM_THREAD_BEST_SUMMARY }}
-          TELEGRAM_APPROVER_ID: ${{ vars.TELEGRAM_APPROVER_ID }}
+          TELEGRAM_CHAT_ID_PRIVATE: ${{ vars.TELEGRAM_CHAT_ID_PRIVATE }}
           MY_ADDRESS: ${{ vars.MY_ADDRESS }}
           HL_AGENT_KEY: ${{ secrets.HL_AGENT_KEY }}
           DRY_RUN: ${{ inputs.dry_run }}
-        run: python 03_Rebalance.py
+        run: python 02_Wallet_Monitor_Rebalance.py
