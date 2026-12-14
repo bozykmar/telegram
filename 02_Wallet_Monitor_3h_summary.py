@@ -31,6 +31,7 @@ WATCHED = {
 }
 
 # ---------------- parametry strategii (do dostrojenia)
+CAPITAL_USE = 0.95           # jaka część kapitału jest rozdzielana jako margin
 MIN_NOTIONAL = 11.0          # min. wartość pozycji wymagana przez giełdę (~10 USD + zapas)
 CHASE_MAX = 6.0              # wieloryb w zysku > 6% => nie goń ceny
 PARTIAL_MAX = 2.0            # 2-6% => wejście częściowe (50%)
@@ -134,13 +135,24 @@ def whale_edge(w):
     return -e if w["side"] == "SHORT" else e
 
 
-def compute_targets(whale, w_equity, my_equity):
-    """Zwraca {coin: docelowa wartość pozycji w USD} jako 1:1 rebalancing względem portfela wieloryba.
-    Jeśli wieloryb ma X% swojego equity w danej pozycji, Twój portfel dostaje dokładnie X% Twojego equity."""
-    if w_equity <= 0 or my_equity <= 0:
-        return {}
-    scale = my_equity / w_equity
-    return {c: w["value"] * scale for c, w in whale.items() if w["value"] > 0}
+def compute_targets(whale, my_equity):
+    """Zwraca {coin: docelowa wartość pozycji w USD (zlewarowana)}.
+    Udział każdego waloru w Twoim portfelu (Target / suma Targetów) jest równy udziałowi
+    u wieloryba (Position Value / suma Position Value) przy wykorzystaniu CAPITAL_USE Twojego kapitału.
+    Pozycje poniżej MIN_NOTIONAL są odrzucane, a ich udział przechodzi na pozostałe."""
+    kept = {c for c in whale if whale[c]["value"] > 0}
+    budget = my_equity * CAPITAL_USE
+    while kept:
+        vsum = sum(whale[c]["value"] for c in kept)
+        shares = {c: whale[c]["value"] / vsum for c in kept}
+        margin_per_usd = sum(shares[c] / whale[c]["lev"] for c in kept)
+        total_notional = budget / margin_per_usd if margin_per_usd > 0 else 0.0
+        targets = {c: total_notional * shares[c] for c in kept}
+        worst = min(targets, key=targets.get)
+        if targets[worst] >= MIN_NOTIONAL:
+            return targets
+        kept.discard(worst)
+    return {}
 
 
 def entry_zone(edge):
@@ -229,8 +241,8 @@ def analyze(whale, prev_state, targets, my_pos):
         side_icon = "🟢" if w["side"] == "LONG" else "🔴"
 
         if target < MIN_NOTIONAL and not mine:
-            kind, text = "POMIŃ", f"POMIŃ (Target ${fmt_usd(target)} poniżej min. ${fmt_usd(MIN_NOTIONAL)})"
-            rows.append({"kind": kind, "target": target, "lines": [
+            kind, text = "POMIŃ", f"POMIŃ (po skalowaniu poniżej ${fmt_usd(MIN_NOTIONAL)})"
+            rows.append({"kind": kind, "target": 0, "lines": [
                 f"<b>{coin}</b> - {side_icon} <b>{w['side']}</b>",
                 f"{KIND_ICON[kind]} {text}"]})
             continue
@@ -244,7 +256,7 @@ def analyze(whale, prev_state, targets, my_pos):
         if opposite:
             kind, text = "ZAMKNIJ", f"ZAMKNIJ przeciwną pozycję (${fmt_usd(mine['value'])})"
         elif held > 0 and target < MIN_NOTIONAL:
-            kind, text = "ZAMKNIJ", f"ZAMKNIJ pozycję ${fmt_usd(held)} (Target poniżej min. ${fmt_usd(MIN_NOTIONAL)})"
+            kind, text = "ZAMKNIJ", f"ZAMKNIJ pozycję ${fmt_usd(held)} (poza planem – za mała)"
         elif held > target * (1 + REBALANCE_BAND):
             kind, text = "REDUKUJ", f"REDUKUJ o ${fmt_usd(held - target)}"
         elif held > 0 and target > held * (1 + REBALANCE_BAND):
@@ -384,7 +396,7 @@ def main():
         save_state(whale)
         return
 
-    targets = compute_targets(whale, w_equity, my_equity)
+    targets = compute_targets(whale, my_equity)
     rows = analyze(whale, prev_state, targets, my_pos)
 
     active_targets = {c: t for c, t in targets.items() if t >= MIN_NOTIONAL}
