@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import secrets
 from datetime import datetime, timezone
 import requests
 
@@ -21,6 +22,7 @@ TELEGRAM_THREAD = int(need("TELEGRAM_THREAD_BEST_SUMMARY"))
 
 HL_URL = "https://api.hyperliquid.xyz/info"
 STATE_FILE = "02_wallet_monitor_3h_summary.json"
+PLAN_FILE = "02_Wallet_Monitor_Rebalance.json"
 DEXES = ("", "xyz")
 TELEGRAM_LIMIT = 3900
 UNIFIED_MODES = ("unifiedAccount", "portfolioMargin")   # Spot i Perp to jedno wspólne saldo
@@ -126,6 +128,22 @@ def save_state(whale):
         json.dump(data, f, indent=2)
 
 
+def save_plan(actions, equity):
+    """Zapisuje 02_Wallet_Monitor_Rebalance.json dla 02_Wallet_Monitor_Rebalance.py albo usuwa stary, gdy brak akcji."""
+    if not actions:
+        if os.path.exists(PLAN_FILE):
+            os.remove(PLAN_FILE)
+        return
+    plan = {
+        "id": secrets.token_hex(4),
+        "created": datetime.now(timezone.utc).isoformat(),
+        "equity": equity,
+        "actions": actions,
+    }
+    with open(PLAN_FILE, "w", encoding="utf-8") as f:
+        json.dump(plan, f, indent=2)
+
+
 # ---------------- logika
 def whale_edge(w):
     """% ruchu ceny od średniej ceny wejścia wieloryba, na korzyść jego kierunku."""
@@ -165,7 +183,7 @@ def entry_zone(edge):
     return 0.0, "⛔", f"wieloryb mocno pod wodą ({edge:+.1f}%) – poczekaj na odbicie"
 
 
-KIND_ICON = {"ZAMKNIJ": "🏁", "REDUKUJ": "➖", "OTWÓRZ": "✅", "DOŁÓŻ": "➕",
+KIND_ICON = {"ZAMKNIJ": "🏁", "SPRZEDAJ": "➖", "OTWÓRZ": "✅", "DOKUP": "➕",
              "CZEKAJ": "⏳", "TRZYMAJ": "🔒", "POMIŃ": "▫️"}
 
 
@@ -194,43 +212,46 @@ def fmt_price(v):
     return f"{v:.4f}".replace(".", ",")
 
 
+def fmt_delta_badge(delta):
+    """Strzałka w górę / dół / dwie kreski + kwota w dolarach (pogrubiona)."""
+    if delta >= 0.5:
+        return f"<b>⬆️ ${fmt_usd(delta)}</b>"
+    if delta <= -0.5:
+        return f"<b>⬇️ ${fmt_usd(abs(delta))}</b>"
+    return "<b>⏸ $0</b>"
+
+
 def analyze(whale, prev_state, targets, my_pos):
     baseline = not prev_state
-    rows = []
+    rows, plan_actions = [], []
 
     for coin, w in whale.items():
         prev = prev_state.get(coin)
         edge = whale_edge(w)
         frac, zicon, reason = entry_zone(edge)
         change = "⏸ bez zmian"
-        short_change = "⏸ 0%"
         extra = []
 
         if prev is None:
             if baseline:
                 change = "ℹ️ pierwszy odczyt"
-                short_change = "ℹ️"
             else:
                 change = "🆕 nowa u wieloryba"
-                short_change = "🆕 nowa"
                 if frac > 0:
                     frac, zicon = 0.5, "🟡"
                     reason = "nowa pozycja u wieloryba – wejście połową, resztę przy kolejnym raporcie, jeśli ją utrzyma"
         elif prev["side"] != w["side"]:
             change = "🔄 odwrócony kierunek"
-            short_change = "🔄 flip"
             frac, zicon = 0.0, "⛔"
             reason = "wieloryb odwrócił kierunek – zamknij starą, nową po potwierdzeniu w kolejnym raporcie"
         else:
             diff = (w["size"] - prev["size"]) / prev["size"] * 100 if prev["size"] > 0 else 0.0
             if diff <= -10:
                 change = f"⬇️ redukcja {diff:+.0f}%"
-                short_change = f"⬇️ {diff:+.0f}%"
                 frac, zicon = 0.0, "⛔"
                 reason = "wieloryb redukuje – nie dokupuj"
             elif diff >= 10:
                 change = f"⬆️ dokłada {diff:+.0f}%"
-                short_change = f"⬆️ {diff:+.0f}%"
                 if edge < 0:
                     extra.append("⚠️ wieloryb uśrednia stratę – nie rób tego samego")
 
@@ -253,33 +274,63 @@ def analyze(whale, prev_state, targets, my_pos):
         if 0 < frac < 1:
             allowed = min(target, max(allowed, MIN_NOTIONAL))
 
+        s = stop_pct(coin, lev)
+        ref_px = w["price"]                              # cena, po której realnie wejdziesz
+        stop_px = ref_px * (1 - s) if w["side"] == "LONG" else ref_px * (1 + s)
+
         if opposite:
             kind, text = "ZAMKNIJ", f"ZAMKNIJ przeciwną pozycję (${fmt_usd(mine['value'])})"
+            plan_actions.append({
+                "coin": coin, "kind": "ZAMKNIJ", "side": mine["side"],
+                "notional": mine["value"], "held": mine["value"], "price": w["price"],
+            })
         elif held > 0 and target < MIN_NOTIONAL:
             kind, text = "ZAMKNIJ", f"ZAMKNIJ pozycję ${fmt_usd(held)} (poza planem – za mała)"
+            plan_actions.append({
+                "coin": coin, "kind": "ZAMKNIJ", "side": mine["side"],
+                "notional": held, "held": held, "price": w["price"],
+            })
         elif held > target * (1 + REBALANCE_BAND):
-            kind, text = "REDUKUJ", f"REDUKUJ o ${fmt_usd(held - target)}"
+            delta = held - target
+            kind = "SPRZEDAJ"
+            note = f" (min. ${fmt_usd(MIN_NOTIONAL)})" if delta < MIN_NOTIONAL else ""
+            text = f"SPRZEDAJ{note}"
+            if delta >= MIN_NOTIONAL:
+                plan_actions.append({
+                    "coin": coin, "kind": "SPRZEDAJ", "side": mine["side"],
+                    "notional": delta, "held": held, "price": w["price"],
+                })
         elif held > 0 and target > held * (1 + REBALANCE_BAND):
             delta = target - held
-            kind = "DOŁÓŻ"
+            kind = "DOKUP"
             note = f" (min. ${fmt_usd(MIN_NOTIONAL)})" if delta < MIN_NOTIONAL else ""
-            text = f"DOŁÓŻ +${fmt_usd(delta)}{note}"
+            text = f"DOKUP{note}"
+            if delta >= MIN_NOTIONAL:
+                plan_actions.append({
+                    "coin": coin, "kind": "DOKUP", "side": w["side"],
+                    "notional": delta, "held": held, "price": w["price"],
+                    "lev": lev, "lev_type": w["lev_type"], "stop_px": stop_px,
+                })
         elif held == 0 and allowed >= MIN_NOTIONAL:
             kind = "OTWÓRZ"
-            text = f"OTWÓRZ ${fmt_usd(allowed)} (margin ${fmt_m(allowed / lev)})"
+            text = f"OTWÓRZ (margin ${fmt_m(allowed / lev)})"
+            plan_actions.append({
+                "coin": coin, "kind": "OTWÓRZ", "side": w["side"],
+                "notional": allowed, "held": 0.0, "price": w["price"],
+                "lev": lev, "lev_type": w["lev_type"], "stop_px": stop_px,
+            })
         else:
             kind = "TRZYMAJ" if held > 0 else "CZEKAJ"
             text = kind
 
-        s = stop_pct(coin, lev)
-        ref_px = w["price"]                              # cena, po której realnie wejdziesz
         if kind == "CZEKAJ" and edge > CHASE_MAX:
             ref_px = w["entry"] * (1 + PARTIAL_MAX / 100) if w["side"] == "LONG" else w["entry"] * (1 - PARTIAL_MAX / 100)
-        stop_px = ref_px * (1 - s) if w["side"] == "LONG" else ref_px * (1 + s)
+            stop_px = ref_px * (1 - s) if w["side"] == "LONG" else ref_px * (1 + s)
 
         pos_val = mine["value"] if mine else 0.0
+        delta_usd = -pos_val if opposite else (target - pos_val)
         header_line = f"<b>{coin}</b> - {side_icon} <b>{w['side']} ({lev_label})</b> - Position: ${fmt_usd(pos_val)}"
-        action = f"{KIND_ICON[kind]} {text} | {short_change} | <b>Target: ${fmt_usd(target)}</b>"
+        action = f"{KIND_ICON[kind]} {text} | {fmt_delta_badge(delta_usd)} | <b>Target: ${fmt_usd(target)}</b>"
 
         if mine:
             my_line = (f"• Entry Avg: ${fmt_price(mine['entry'])} | "
@@ -308,13 +359,17 @@ def analyze(whale, prev_state, targets, my_pos):
         mine = my_pos.get(coin)
         if mine:
             text = f"ZAMKNIJ pozycję ${fmt_usd(mine['value'])} (wieloryb zamknął)"
+            plan_actions.append({
+                "coin": coin, "kind": "ZAMKNIJ", "side": mine["side"],
+                "notional": mine["value"], "held": mine["value"], "price": mine["price"],
+            })
         else:
             text = "wieloryb zamknął – jeśli masz tę pozycję, zamknij"
         rows.append({"kind": "ZAMKNIJ", "target": 0, "lines": [
             f"<b>{coin}</b>", f"{KIND_ICON['ZAMKNIJ']} <b>{text}</b>"]})
 
     rows.sort(key=lambda r: -r["target"])               # od największej pozycji; bez celu na końcu
-    return rows
+    return rows, plan_actions
 
 
 # ---------------- Telegram
@@ -394,10 +449,11 @@ def main():
         header += ["", "ℹ️ Twój kapitał wynosi $0 – wpłać środki. Brak rekomendacji."]
         send_telegram("\n".join(header))
         save_state(whale)
+        save_plan([], 0.0)
         return
 
     targets = compute_targets(whale, my_equity)
-    rows = analyze(whale, prev_state, targets, my_pos)
+    rows, plan_actions = analyze(whale, prev_state, targets, my_pos)
 
     active_targets = {c: t for c, t in targets.items() if t >= MIN_NOTIONAL}
     gross = sum(active_targets.values())
@@ -424,6 +480,7 @@ def main():
 
     send_telegram(blocks)
     save_state(whale)
+    save_plan(plan_actions, my_equity)
 
 
 if __name__ == "__main__":
