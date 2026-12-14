@@ -35,6 +35,7 @@ WATCHED = {
 # ---------------- parametry strategii (do dostrojenia)
 CAPITAL_USE = 0.95           # jaka część kapitału jest rozdzielana jako margin
 MIN_NOTIONAL = 11.0          # min. wartość pozycji wymagana przez giełdę (~10 USD + zapas)
+MIN_ROUND_USD = 5.5          # poniżej $5.50 pomijamy DOKUP/SPRZEDAJ; $5.50-$11 zaokrąglamy do $11
 CHASE_MAX = 6.0              # wieloryb w zysku > 6% => nie goń ceny
 PARTIAL_MAX = 2.0            # 2-6% => wejście częściowe (50%)
 UNDERWATER_MAX = -6.0        # wieloryb pod wodą głębiej niż -6% => nie wchodź
@@ -133,6 +134,7 @@ def save_plan(actions, equity):
     if not actions:
         if os.path.exists(PLAN_FILE):
             os.remove(PLAN_FILE)
+        print("Brak akcji do rebalancingu – plik planu nie został utworzony.")
         return
     plan = {
         "id": secrets.token_hex(4),
@@ -142,6 +144,7 @@ def save_plan(actions, equity):
     }
     with open(PLAN_FILE, "w", encoding="utf-8") as f:
         json.dump(plan, f, indent=2)
+    print(f"Zapisano plan rebalancingu ({len(actions)} akcji) do {PLAN_FILE}.")
 
 
 # ---------------- logika
@@ -183,7 +186,7 @@ def entry_zone(edge):
     return 0.0, "⛔", f"wieloryb mocno pod wodą ({edge:+.1f}%) – poczekaj na odbicie"
 
 
-KIND_ICON = {"ZAMKNIJ": "🏁", "SPRZEDAJ": "➖", "OTWÓRZ": "✅", "DOKUP": "➕",
+KIND_ICON = {"ZAMKNIJ": "🏁", "SPRZEDAJ": "🔴➖", "OTWÓRZ": "✅", "DOKUP": "🟢➕",
              "CZEKAJ": "⏳", "TRZYMAJ": "🔒", "POMIŃ": "▫️"}
 
 
@@ -278,6 +281,7 @@ def analyze(whale, prev_state, targets, my_pos):
         ref_px = w["price"]                              # cena, po której realnie wejdziesz
         stop_px = ref_px * (1 - s) if w["side"] == "LONG" else ref_px * (1 + s)
 
+        order_delta = None
         if opposite:
             kind, text = "ZAMKNIJ", f"ZAMKNIJ przeciwną pozycję (${fmt_usd(mine['value'])})"
             plan_actions.append({
@@ -290,30 +294,26 @@ def analyze(whale, prev_state, targets, my_pos):
                 "coin": coin, "kind": "ZAMKNIJ", "side": mine["side"],
                 "notional": held, "held": held, "price": w["price"],
             })
-        elif held > target * (1 + REBALANCE_BAND):
-            delta = held - target
-            kind = "SPRZEDAJ"
-            note = f" (min. ${fmt_usd(MIN_NOTIONAL)})" if delta < MIN_NOTIONAL else ""
-            text = f"SPRZEDAJ{note}"
-            if delta >= MIN_NOTIONAL:
-                plan_actions.append({
-                    "coin": coin, "kind": "SPRZEDAJ", "side": mine["side"],
-                    "notional": delta, "held": held, "price": w["price"],
-                })
-        elif held > 0 and target > held * (1 + REBALANCE_BAND):
-            delta = target - held
-            kind = "DOKUP"
-            note = f" (min. ${fmt_usd(MIN_NOTIONAL)})" if delta < MIN_NOTIONAL else ""
-            text = f"DOKUP{note}"
-            if delta >= MIN_NOTIONAL:
-                plan_actions.append({
-                    "coin": coin, "kind": "DOKUP", "side": w["side"],
-                    "notional": delta, "held": held, "price": w["price"],
-                    "lev": lev, "lev_type": w["lev_type"], "stop_px": stop_px,
-                })
+        elif held > target * (1 + REBALANCE_BAND) and (held - target) >= MIN_ROUND_USD:
+            delta = max(MIN_NOTIONAL, held - target)
+            order_delta = -delta
+            kind, text = "SPRZEDAJ", "SPRZEDAJ"
+            plan_actions.append({
+                "coin": coin, "kind": "SPRZEDAJ", "side": mine["side"],
+                "notional": delta, "held": held, "price": w["price"],
+            })
+        elif held > 0 and target > held * (1 + REBALANCE_BAND) and (target - held) >= MIN_ROUND_USD:
+            delta = max(MIN_NOTIONAL, target - held)
+            order_delta = delta
+            kind, text = "DOKUP", "DOKUP"
+            plan_actions.append({
+                "coin": coin, "kind": "DOKUP", "side": w["side"],
+                "notional": delta, "held": held, "price": w["price"],
+                "lev": lev, "lev_type": w["lev_type"], "stop_px": stop_px,
+            })
         elif held == 0 and allowed >= MIN_NOTIONAL:
-            kind = "OTWÓRZ"
-            text = f"OTWÓRZ (margin ${fmt_m(allowed / lev)})"
+            order_delta = allowed
+            kind, text = "OTWÓRZ", f"OTWÓRZ (margin ${fmt_m(allowed / lev)})"
             plan_actions.append({
                 "coin": coin, "kind": "OTWÓRZ", "side": w["side"],
                 "notional": allowed, "held": 0.0, "price": w["price"],
@@ -328,7 +328,7 @@ def analyze(whale, prev_state, targets, my_pos):
             stop_px = ref_px * (1 - s) if w["side"] == "LONG" else ref_px * (1 + s)
 
         pos_val = mine["value"] if mine else 0.0
-        delta_usd = -pos_val if opposite else (target - pos_val)
+        delta_usd = order_delta if order_delta is not None else (-pos_val if opposite else (target - pos_val))
         header_line = f"<b>{coin}</b> - {side_icon} <b>{w['side']} ({lev_label})</b> - Position: ${fmt_usd(pos_val)}"
         action = f"{KIND_ICON[kind]} {text} | {fmt_delta_badge(delta_usd)} | <b>Target: ${fmt_usd(target)}</b>"
 
