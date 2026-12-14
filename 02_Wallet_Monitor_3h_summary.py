@@ -224,11 +224,30 @@ def fmt_delta_badge(delta):
     return "<b>⏸ $0</b>"
 
 
-def analyze(whale, prev_state, targets, my_pos):
+def analyze(whale, prev_state, targets, my_pos, my_equity, my_margin):
     baseline = not prev_state
     rows, plan_actions = [], []
 
+    # Wolny margin w limicie CAPITAL_USE (0.95) + margin zwolniony przez ZAMKNIJ/SPRZEDAJ
+    free_margin = max(0.0, my_equity * CAPITAL_USE - my_margin)
     for coin, w in whale.items():
+        mine = my_pos.get(coin)
+        if not mine:
+            continue
+        target = targets.get(coin, 0.0)
+        if mine["side"] != w["side"] or target < MIN_NOTIONAL:
+            free_margin += mine["margin"]
+        elif mine["value"] > target * (1 + REBALANCE_BAND) and (mine["value"] - target) >= MIN_ROUND_USD:
+            delta = min(mine["value"], max(MIN_NOTIONAL, mine["value"] - target))
+            free_margin += delta / max(1, mine["lev"])
+    for coin in prev_state:
+        if coin not in whale and coin in my_pos:
+            free_margin += my_pos[coin]["margin"]
+
+    # Przetwarzamy od największego Target, żeby najważniejsze pozycje miały pierwszeństwo do wolnego marginu
+    ordered_whale = sorted(whale.items(), key=lambda kv: -targets.get(kv[0], 0.0))
+
+    for coin, w in ordered_whale:
         prev = prev_state.get(coin)
         edge = whale_edge(w)
         frac, zicon, reason = entry_zone(edge)
@@ -304,21 +323,33 @@ def analyze(whale, prev_state, targets, my_pos):
             })
         elif held > 0 and target > held * (1 + REBALANCE_BAND) and (target - held) >= MIN_ROUND_USD:
             delta = max(MIN_NOTIONAL, target - held)
-            order_delta = delta
-            kind, text = "DOKUP", "DOKUP"
-            plan_actions.append({
-                "coin": coin, "kind": "DOKUP", "side": w["side"],
-                "notional": delta, "held": held, "price": w["price"],
-                "lev": lev, "lev_type": w["lev_type"], "stop_px": stop_px,
-            })
+            req_margin = delta / lev
+            if free_margin >= req_margin:
+                free_margin -= req_margin
+                order_delta = delta
+                kind, text = "DOKUP", "DOKUP"
+                plan_actions.append({
+                    "coin": coin, "kind": "DOKUP", "side": w["side"],
+                    "notional": delta, "held": held, "price": w["price"],
+                    "lev": lev, "lev_type": w["lev_type"], "stop_px": stop_px,
+                })
+            else:
+                kind, text = "TRZYMAJ", "TRZYMAJ"
+                extra.append(f"⚠️ brak wolnego marginu na DOKUP ${fmt_usd(delta)} (potrzeba ${fmt_m(req_margin)}, wolne ${fmt_m(free_margin)})")
         elif held == 0 and allowed >= MIN_NOTIONAL:
-            order_delta = allowed
-            kind, text = "OTWÓRZ", f"OTWÓRZ (margin ${fmt_m(allowed / lev)})"
-            plan_actions.append({
-                "coin": coin, "kind": "OTWÓRZ", "side": w["side"],
-                "notional": allowed, "held": 0.0, "price": w["price"],
-                "lev": lev, "lev_type": w["lev_type"], "stop_px": stop_px,
-            })
+            req_margin = allowed / lev
+            if free_margin >= req_margin:
+                free_margin -= req_margin
+                order_delta = allowed
+                kind, text = "OTWÓRZ", f"OTWÓRZ (margin ${fmt_m(req_margin)})"
+                plan_actions.append({
+                    "coin": coin, "kind": "OTWÓRZ", "side": w["side"],
+                    "notional": allowed, "held": 0.0, "price": w["price"],
+                    "lev": lev, "lev_type": w["lev_type"], "stop_px": stop_px,
+                })
+            else:
+                kind, text = "CZEKAJ", "CZEKAJ"
+                extra.append(f"⚠️ brak wolnego marginu na OTWÓRZ ${fmt_usd(allowed)} (potrzeba ${fmt_m(req_margin)}, wolne ${fmt_m(free_margin)})")
         else:
             kind = "TRZYMAJ" if held > 0 else "CZEKAJ"
             text = kind
@@ -429,7 +460,7 @@ def main():
         send_telegram("⚠️ <b>Copy Advisor</b>: nie udało się pobrać Twojego konta – brak rekomendacji.\n"
                       + "\n".join(m_err))
         raise SystemExit("; ".join(m_err))
-    perp_equity, _, pos = parse(m_states)
+    perp_equity, my_margin, pos = parse(m_states)
     my_pos = {c: p for c, p in pos.items() if c in WATCHED}
 
     unified = mode in UNIFIED_MODES
@@ -453,7 +484,7 @@ def main():
         return
 
     targets = compute_targets(whale, my_equity)
-    rows, plan_actions = analyze(whale, prev_state, targets, my_pos)
+    rows, plan_actions = analyze(whale, prev_state, targets, my_pos, my_equity, my_margin)
 
     active_targets = {c: t for c, t in targets.items() if t >= MIN_NOTIONAL}
     gross = sum(active_targets.values())
