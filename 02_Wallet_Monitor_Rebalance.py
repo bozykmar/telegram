@@ -1,9 +1,9 @@
-"""03_Rebalance.py – wykonuje plan z 02_Wallet_Monitor_3h_summary.py (plik rebalance_plan.json).
+"""02_Wallet_Monitor_Rebalance.py – wykonuje plan z 02_Wallet_Monitor_3h_summary.py (plik 02_Wallet_Monitor_Rebalance.json).
 
 1. Buduje zlecenia z planu i wysyła na Telegram podgląd z przyciskami [Zatwierdź] / [Odrzuć].
 2. Czeka APPROVAL_MINUTES na kliknięcie WYŁĄCZNIE od TELEGRAM_CHAT_ID_PRIVATE. Bez kliknięcia nic nie jest handlowane
    (wyjątek: rodzaje akcji, które sam wpiszesz do AUTO_KINDS – domyślnie żadne).
-3. Po zatwierdzeniu jeszcze raz sprawdza stan konta i cenę, wysyła zlecenia IOC (reduce-only przy redukcji i zamknięciu),
+3. Po zatwierdzeniu jeszcze raz sprawdza stan konta i cenę, wysyła zlecenia IOC (reduce-only przy sprzedaży i zamknięciu),
    ustawia stop loss (tylko własne stopy rozpoznawane po cloid; stopów ustawionych ręcznie nie dotyka) i raportuje wynik.
 Klucz: wyłącznie API wallet (agent), który nie ma prawa do wypłat. Skrypt odmawia pracy z kluczem głównego portfela.
 """
@@ -40,12 +40,12 @@ TELEGRAM_CHAT_ID_PRIVATE = int(need("TELEGRAM_CHAT_ID_PRIVATE"))  # Twoje numery
 DRY_RUN = (os.environ.get("DRY_RUN") or "").strip().lower() == "true"   # ustawiane tylko przy ręcznym uruchomieniu
 
 HL_URL = "https://api.hyperliquid.xyz/info"
-PLAN_FILE = "rebalance_plan.json"
+PLAN_FILE = "02_Wallet_Monitor_Rebalance.json"
 DEXES = ("", "xyz")
 SL_MARK = "0x5afe"                 # prefiks cloid zleceń stop założonych przez ten skrypt (innych nie ruszamy)
 
 # ---------------- zasady bezpieczeństwa (do dostrojenia)
-AUTO_KINDS = set()                 # akcje wykonywane BEZ akceptacji, np. {"ZAMKNIJ", "REDUKUJ"}; puste = wszystko po akceptacji
+AUTO_KINDS = set()                 # akcje wykonywane BEZ akceptacji, np. {"ZAMKNIJ", "SPRZEDAJ"}; puste = wszystko po akceptacji
 APPROVAL_MINUTES = 25              # tyle czeka na Twoją decyzję w Telegramie
 PLAN_MAX_AGE_MIN = 60              # starszego planu nie wykonujemy
 MAX_SLIPPAGE = 0.01                # zlecenia IOC z limitem: cena rynkowa ± 1%
@@ -54,8 +54,8 @@ MAX_PRICE_DRIFT = 0.015            # otwarcie/dokupienie pomijamy, gdy cena ucie
 MIN_ORDER_USD = 10.5               # minimalna wartość zlecenia na giełdzie to 10 USD (+ zapas)
 MAX_GROSS_X = 15.0                 # bezpiecznik: plan otwarć/dokupień > 15x kapitału = prawdopodobny błąd danych
 
-PRIORITY = {"ZAMKNIJ": 0, "REDUKUJ": 1, "OTWÓRZ": 2, "DOKUP": 3}   # najpierw zwalniamy margin, potem wchodzimy
-KIND_ICON = {"ZAMKNIJ": "🏁", "REDUKUJ": "➖", "OTWÓRZ": "✅", "DOKUP": "➕"}
+PRIORITY = {"ZAMKNIJ": 0, "SPRZEDAJ": 1, "OTWÓRZ": 2, "DOKUP": 3}   # najpierw zwalniamy margin, potem wchodzimy
+KIND_ICON = {"ZAMKNIJ": "🏁", "SPRZEDAJ": "➖", "OTWÓRZ": "✅", "DOKUP": "➕"}
 
 
 # ---------------- formatowanie
@@ -138,14 +138,14 @@ def send(text, markup=None):
 def alert(text):
     try:
         send(text)
-    except Exception as e:                      # alarm nie może przykryć właściwego błędu
+    except Exception as e:
         print("Nie udało się wysłać alarmu:", type(e).__name__)
 
 
 def answer(callback_id, text, show_alert=False):
     try:
         tg("answerCallbackQuery", callback_query_id=callback_id, text=text, show_alert=show_alert)
-    except Exception as e:                      # np. zbyt stare kliknięcie – nie może zatrzymać przebiegu
+    except Exception as e:
         print("answerCallbackQuery:", type(e).__name__)
 
 
@@ -184,7 +184,7 @@ def wait_for_decision(plan_id, offset, deadline):
             answer(cq["id"], "Zatwierdzono – wykonuję." if approved else "Odrzucono.")
             return approved
         if not updates and time.time() - started < 2:
-            time.sleep(2)                       # zabezpieczenie przed pętlą, gdyby serwer odpowiadał od razu
+            time.sleep(2)
 
 
 def remove_buttons(message_id):
@@ -304,25 +304,25 @@ def build_orders(actions, positions, mids, info):
                     skipped.append((a, f"minimalne zlecenie to ~${MIN_ORDER_USD:g} – za mało przy tym kroku wielkości"))
                     continue
             side = a["side"]
-        else:                                           # REDUKUJ / ZAMKNIJ
+        else:                                           # SPRZEDAJ / ZAMKNIJ
             if not pos or pos["side"] != a["side"]:
                 skipped.append((a, "brak takiej pozycji – plan nieaktualny"))
                 continue
             is_buy = pos["side"] == "SHORT"
             sz = pos["size"]
-            if kind == "REDUKUJ":
+            if kind == "SPRZEDAJ":
                 part = size_down(a["notional"] / mid, sz_dec)
                 if part < pos["size"] * 0.95:
                     if part * mid < MIN_ORDER_USD:
-                        skipped.append((a, f"redukcja poniżej ${MIN_ORDER_USD:g} – pomijam"))
+                        skipped.append((a, f"sprzedaż poniżej ${MIN_ORDER_USD:g} – pomijam"))
                         continue
-                    sz = part                           # częściowa redukcja; w przeciwnym razie zamykamy całość
+                    sz = part
             side = pos["side"]
 
         px = round_px(mid * (1 + MAX_SLIPPAGE) if is_buy else mid * (1 - MAX_SLIPPAGE), sz_dec)
         orders.append({
             "a": a, "coin": coin, "kind": kind, "side": side, "is_buy": is_buy, "sz": sz, "px": px, "mid": mid,
-            "reduce_only": kind in ("REDUKUJ", "ZAMKNIJ"), "lev": a.get("lev"),
+            "reduce_only": kind in ("SPRZEDAJ", "ZAMKNIJ"), "lev": a.get("lev"),
             "cross": a.get("lev_type") == "Cross", "lev_type": a.get("lev_type"), "stop_px": a.get("stop_px"),
         })
     return orders, skipped
@@ -339,7 +339,7 @@ def parse_fill(resp, want_sz):
     if "filled" in st:
         sz, px = float(st["filled"]["totalSz"]), float(st["filled"]["avgPx"])
         return {"ok": True, "sz": sz, "px": px, "partial": sz < want_sz * 0.999}
-    if "resting" in st:                                 # IOC nie powinno czekać w arkuszu – sprzątamy
+    if "resting" in st:
         return {"ok": False, "msg": "zlecenie nie wypełniło się od razu (anulowane)", "oid": st["resting"]["oid"]}
     if "error" in st:
         return {"ok": False, "msg": st["error"]}
@@ -350,7 +350,7 @@ def run_orders(ex, orders):
     results = []
     for o in orders:
         try:
-            if o["kind"] == "OTWÓRZ" and o.get("lev"):   # nowa pozycja = lewar i tryb marginu jak u wieloryba
+            if o["kind"] == "OTWÓRZ" and o.get("lev"):
                 r = ex.update_leverage(int(o["lev"]), o["coin"], o["cross"])
                 if not (isinstance(r, dict) and r.get("status") == "ok"):
                     results.append((o, {"ok": False, "msg": f"nie ustawiono lewaru {o['lev']}x: {str(r)[:200]}"}))
@@ -367,7 +367,6 @@ def run_orders(ex, orders):
 
 
 def own_stops(open_orders, coin):
-    """Tylko stopy założone przez ten skrypt (rozpoznawane po prefiksie cloid)."""
     return [x for x in open_orders
             if x.get("coin") == coin and x.get("isTrigger") and x.get("reduceOnly")
             and str(x.get("cloid") or "").lower().startswith(SL_MARK)]
@@ -386,8 +385,6 @@ def cancel_stops(ex, coin, stops):
 
 
 def sync_stops(ex, results):
-    """Po zleceniach: ustawia (a przy dokupieniu tylko zaciska) stop dla otwartych i zwiększonych pozycji,
-    a po całkowitym zamknięciu usuwa własny stop. Stopów założonych ręcznie nie dotyka."""
     notes = []
     done = [o for o, r in results if r["ok"]]
     if not done:
@@ -399,7 +396,7 @@ def sync_stops(ex, results):
         coin = o["coin"]
         pos = positions.get(coin)
         own = own_stops(open_orders, coin)
-        if o["kind"] in ("ZAMKNIJ", "REDUKUJ"):
+        if o["kind"] in ("ZAMKNIJ", "SPRZEDAJ"):
             if pos is None and own:
                 bad = cancel_stops(ex, coin, own)
                 notes.append(f"🧹 {coin}: " + ("usunięto stary stop po zamknięciu pozycji" if not bad
@@ -413,7 +410,7 @@ def sync_stops(ex, results):
             continue
         long = pos["side"] == "LONG"
         old = [float(x["triggerPx"]) for x in own if float(x.get("triggerPx") or 0) > 0]
-        if o["kind"] == "DOKUP" and old:                # stop tylko się zaciska, nigdy nie luzuje
+        if o["kind"] == "DOKUP" and old:
             desired = max([desired] + old) if long else min([desired] + old)
         if (long and desired >= mid * 0.997) or (not long and desired <= mid * 1.003):
             notes.append(f"⚠️ {coin}: stop ${fmt_price(desired)} jest po złej stronie ceny ${fmt_price(mid)} – "
@@ -432,7 +429,7 @@ def sync_stops(ex, results):
             notes.append(f"⚠️ {coin}: stop nie ustawiony ({type(e).__name__}) – ustaw ręcznie")
             continue
         if st is not None and ("resting" in st or "waitingForTrigger" in st or "filled" in st):
-            bad = cancel_stops(ex, coin, own)           # nowy stop działa; stare własne usuwamy
+            bad = cancel_stops(ex, coin, own)
             notes.append(f"🛡 {coin}: stop ${fmt_price(trigger)} ustawiony" + (" (stary nie usunięty!)" if bad else ""))
         else:
             err = st.get("error") if isinstance(st, dict) else resp
@@ -561,7 +558,7 @@ def main():
     skipped_manual = [s for s in skipped if s[0]["kind"] not in AUTO_KINDS]
 
     all_results = []
-    if auto:                                            # tylko to, co świadomie dopuściłeś w AUTO_KINDS
+    if auto:
         res = run_orders(ex, auto)
         all_results += res
         send(report_text(plan, "🤖 <b>REBALANCING AUTOMATYCZNY</b>", res, skipped_auto, sync_stops(ex, res)))
@@ -570,7 +567,7 @@ def main():
         try:
             decision = wait_for_decision(plan["id"], offset, deadline)
         finally:
-            remove_buttons(message_id)                  # także przy błędzie – nieaktywne przyciski nie mogą wisieć
+            remove_buttons(message_id)
         if decision is True:
             fresh, fresh_skipped = build_orders([o["a"] for o in manual], fetch_positions(MY_ADDRESS),
                                                 fetch_mids(), ex.info)
@@ -586,17 +583,17 @@ def main():
                  f"Nowy plan pojawi się przy następnym raporcie.")
 
     if any(not r["ok"] for _, r in all_results):
-        raise SystemExit(1)                              # czerwony przebieg w Actions = coś wymaga Twojej uwagi
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
     try:
         main()
     except SystemExit as e:
-        if e.code not in (None, 0, 1):                  # komunikat konfiguracyjny -> także na Telegram
+        if e.code not in (None, 0, 1):
             alert(f"⚠️ <b>Rebalancing</b>: {esc(e.code)}")
         raise
     except Exception as e:
-        detail = f"{type(e).__name__}: {str(e)[:300]}"  # bez tracebacku: nie ma w nim tokenów ani klucza
+        detail = f"{type(e).__name__}: {str(e)[:300]}"
         alert(f"⚠️ <b>Rebalancing</b>: błąd – {esc(detail)}")
         raise SystemExit(f"Błąd: {detail}") from None
