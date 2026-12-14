@@ -1,62 +1,62 @@
 {
   "BTC": {
     "side": "SHORT",
-    "size": 55.90818,
-    "entry": 47507.8
+    "size": 79.7353,
+    "entry": 47311.9
   },
   "ETH": {
     "side": "SHORT",
-    "size": 3554.7977,
-    "entry": 1460.54
+    "size": 3612.2549,
+    "entry": 1460.55
   },
   "XRP": {
     "side": "LONG",
-    "size": 8117936.0,
-    "entry": 0.876269
+    "size": 8286768.0,
+    "entry": 0.874233
   },
   "HYPE": {
     "side": "SHORT",
-    "size": 21306.06,
-    "entry": 60.052
+    "size": 14852.68,
+    "entry": 60.1223
   },
   "xyz:XYZ100": {
     "side": "LONG",
-    "size": 666.0408,
-    "entry": 26296.95
+    "size": 638.0594,
+    "entry": 26318.53
   },
   "xyz:NVDA": {
     "side": "SHORT",
-    "size": 92024.49,
-    "entry": 135.647
+    "size": 89166.899,
+    "entry": 135.592
   },
   "xyz:AAPL": {
     "side": "LONG",
-    "size": 24135.913,
-    "entry": 348.04
+    "size": 24176.801,
+    "entry": 348.012
   },
   "xyz:GOOGL": {
     "side": "SHORT",
-    "size": 20621.836,
-    "entry": 282.374
+    "size": 21569.319,
+    "entry": 281.974
   },
   "xyz:CL": {
     "side": "SHORT",
-    "size": 62738.118,
+    "size": 62340.75,
     "entry": 79.949
   },
   "xyz:EWY": {
     "side": "SHORT",
-    "size": 34287.456,
+    "size": 20364.794,
     "entry": 141.051
   },
   "xyz:SP500": {
     "side": "LONG",
-    "size": 1216.248,
-    "entry": 7096.46
+    "size": 711.653,
+    "entry": 7096.875
   },
   "xyz:ANT": {
     "side": "LONG",
-    "size": 66285.88,
-    "entry": 118.857
+    "size": 107709.17,
+    "entry": 121.3156
   }
 }
