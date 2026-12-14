@@ -1,7 +1,7 @@
 """03_Rebalance.py – wykonuje plan z 02_Wallet_Monitor_3h_summary.py (plik rebalance_plan.json).
 
 1. Buduje zlecenia z planu i wysyła na Telegram podgląd z przyciskami [Zatwierdź] / [Odrzuć].
-2. Czeka APPROVAL_MINUTES na kliknięcie WYŁĄCZNIE od TELEGRAM_APPROVER_ID. Bez kliknięcia nic nie jest handlowane
+2. Czeka APPROVAL_MINUTES na kliknięcie WYŁĄCZNIE od TELEGRAM_CHAT_ID_PRIVATE. Bez kliknięcia nic nie jest handlowane
    (wyjątek: rodzaje akcji, które sam wpiszesz do AUTO_KINDS – domyślnie żadne).
 3. Po zatwierdzeniu jeszcze raz sprawdza stan konta i cenę, wysyła zlecenia IOC (reduce-only przy redukcji i zamknięciu),
    ustawia stop loss (tylko własne stopy rozpoznawane po cloid; stopów ustawionych ręcznie nie dotyka) i raportuje wynik.
@@ -36,7 +36,7 @@ HL_AGENT_KEY = need("HL_AGENT_KEY")                      # SEKRET: klucz prywatn
 TELEGRAM_TOKEN = need("TELEGRAM_TOKEN")
 TELEGRAM_CHAT_ID = need("TELEGRAM_CHAT_ID")
 TELEGRAM_THREAD = int(need("TELEGRAM_THREAD_BEST_SUMMARY"))
-TELEGRAM_APPROVER_ID = int(need("TELEGRAM_APPROVER_ID"))  # Twoje numeryczne ID w Telegramie – tylko Ty możesz zatwierdzać
+TELEGRAM_CHAT_ID_PRIVATE = int(need("TELEGRAM_CHAT_ID_PRIVATE"))  # Twoje numeryczne ID w Telegramie – tylko Ty możesz zatwierdzać
 DRY_RUN = (os.environ.get("DRY_RUN") or "").strip().lower() == "true"   # ustawiane tylko przy ręcznym uruchomieniu
 
 HL_URL = "https://api.hyperliquid.xyz/info"
@@ -156,7 +156,7 @@ def flush_updates():
 
 
 def wait_for_decision(plan_id, offset, deadline):
-    """True = zatwierdzono, False = odrzucono, None = czas minął. Zatwierdza wyłącznie TELEGRAM_APPROVER_ID."""
+    """True = zatwierdzono, False = odrzucono, None = czas minął. Zatwierdza wyłącznie TELEGRAM_CHAT_ID_PRIVATE."""
     ok_data, no_data = f"ok:{plan_id}", f"no:{plan_id}"
     while True:
         remaining = deadline - time.time()
@@ -177,7 +177,7 @@ def wait_for_decision(plan_id, offset, deadline):
             if data not in (ok_data, no_data):
                 answer(cq["id"], "Ten plan wygasł.", True)
                 continue
-            if (cq.get("from") or {}).get("id") != TELEGRAM_APPROVER_ID:
+            if (cq.get("from") or {}).get("id") != TELEGRAM_CHAT_ID_PRIVATE:
                 answer(cq["id"], "Brak uprawnień do zatwierdzania.", True)
                 continue
             approved = data == ok_data
