@@ -21,7 +21,6 @@ TELEGRAM_THREAD = int(need("TELEGRAM_THREAD_BEST_SUMMARY"))
 
 HL_URL = "https://api.hyperliquid.xyz/info"
 STATE_FILE = "02_wallet_monitor_3h_summary.json"
-PLAN_FILE = "rebalance_plan.json"                  # plan dla 03_Rebalance.py (nie jest commitowany)
 DEXES = ("", "xyz")
 TELEGRAM_LIMIT = 3900
 UNIFIED_MODES = ("unifiedAccount", "portfolioMargin")   # Spot i Perp to jedno wspólne saldo
@@ -32,7 +31,6 @@ WATCHED = {
 }
 
 # ---------------- parametry strategii (do dostrojenia)
-CAPITAL_USE = 0.95           # jaka część kapitału jest rozdzielana jako margin
 MIN_NOTIONAL = 11.0          # min. wartość pozycji wymagana przez giełdę (~10 USD + zapas)
 CHASE_MAX = 6.0              # wieloryb w zysku > 6% => nie goń ceny
 PARTIAL_MAX = 2.0            # 2-6% => wejście częściowe (50%)
@@ -127,20 +125,6 @@ def save_state(whale):
         json.dump(data, f, indent=2)
 
 
-def write_plan(rows, my_equity):
-    """Zapisuje listę akcji (OTWÓRZ / DOKUP / REDUKUJ / ZAMKNIJ) dla 03_Rebalance.py – dokładnie to, co jest w raporcie."""
-    now = datetime.now(timezone.utc)
-    actions = [{"coin": r["coin"], **r["act"]} for r in rows if r.get("act")]
-    if not actions:                                     # brak akcji = brak pliku, więc krok rebalancingu się nie uruchomi
-        if os.path.exists(PLAN_FILE):
-            os.remove(PLAN_FILE)
-        return
-    plan = {"id": now.strftime("%Y%m%d-%H%M"), "created": now.isoformat(timespec="seconds"),
-            "equity": my_equity, "actions": actions}
-    with open(PLAN_FILE, "w", encoding="utf-8") as f:
-        json.dump(plan, f, indent=2)
-
-
 # ---------------- logika
 def whale_edge(w):
     """% ruchu ceny od średniej ceny wejścia wieloryba, na korzyść jego kierunku."""
@@ -150,20 +134,13 @@ def whale_edge(w):
     return -e if w["side"] == "SHORT" else e
 
 
-def compute_targets(whale, my_equity):
-    """Zwraca {coin: wartość pozycji w USD}.
-    Kapitał łączny (CAPITAL_USE) rozdzielony jako margin proporcjonalnie do marginu wieloryba;
-    pozycja = margin x lewar wieloryba."""
-    kept = {c for c in whale if whale[c]["margin"] > 0}
-    budget = my_equity * CAPITAL_USE
-    while kept:
-        msum = sum(whale[c]["margin"] for c in kept)
-        targets = {c: budget * whale[c]["margin"] / msum * whale[c]["lev"] for c in kept}
-        worst = min(targets, key=targets.get)
-        if targets[worst] >= MIN_NOTIONAL:
-            return targets
-        kept.discard(worst)       # za mała pozycja dla giełdy -> jej margin trafia do pozostałych
-    return {}
+def compute_targets(whale, w_equity, my_equity):
+    """Zwraca {coin: docelowa wartość pozycji w USD} jako 1:1 rebalancing względem portfela wieloryba.
+    Jeśli wieloryb ma X% swojego equity w danej pozycji, Twój portfel dostaje dokładnie X% Twojego equity."""
+    if w_equity <= 0 or my_equity <= 0:
+        return {}
+    scale = my_equity / w_equity
+    return {c: w["value"] * scale for c, w in whale.items() if w["value"] > 0}
 
 
 def entry_zone(edge):
@@ -176,7 +153,7 @@ def entry_zone(edge):
     return 0.0, "⛔", f"wieloryb mocno pod wodą ({edge:+.1f}%) – poczekaj na odbicie"
 
 
-KIND_ICON = {"ZAMKNIJ": "🏁", "REDUKUJ": "➖", "OTWÓRZ": "✅", "DOKUP": "➕",
+KIND_ICON = {"ZAMKNIJ": "🏁", "REDUKUJ": "➖", "OTWÓRZ": "✅", "DOŁÓŻ": "➕",
              "CZEKAJ": "⏳", "TRZYMAJ": "🔒", "POMIŃ": "▫️"}
 
 
@@ -214,47 +191,48 @@ def analyze(whale, prev_state, targets, my_pos):
         edge = whale_edge(w)
         frac, zicon, reason = entry_zone(edge)
         change = "⏸ bez zmian"
+        short_change = "⏸ 0%"
         extra = []
 
         if prev is None:
             if baseline:
                 change = "ℹ️ pierwszy odczyt"
+                short_change = "ℹ️"
             else:
                 change = "🆕 nowa u wieloryba"
+                short_change = "🆕 nowa"
                 if frac > 0:
                     frac, zicon = 0.5, "🟡"
                     reason = "nowa pozycja u wieloryba – wejście połową, resztę przy kolejnym raporcie, jeśli ją utrzyma"
         elif prev["side"] != w["side"]:
             change = "🔄 odwrócony kierunek"
+            short_change = "🔄 flip"
             frac, zicon = 0.0, "⛔"
             reason = "wieloryb odwrócił kierunek – zamknij starą, nową po potwierdzeniu w kolejnym raporcie"
         else:
             diff = (w["size"] - prev["size"]) / prev["size"] * 100 if prev["size"] > 0 else 0.0
             if diff <= -10:
                 change = f"⬇️ redukcja {diff:+.0f}%"
+                short_change = f"⬇️ {diff:+.0f}%"
                 frac, zicon = 0.0, "⛔"
                 reason = "wieloryb redukuje – nie dokupuj"
             elif diff >= 10:
                 change = f"⬆️ dokłada {diff:+.0f}%"
+                short_change = f"⬆️ {diff:+.0f}%"
                 if edge < 0:
                     extra.append("⚠️ wieloryb uśrednia stratę – nie rób tego samego")
 
         mine = my_pos.get(coin)
         held = mine["value"] if mine and mine["side"] == w["side"] else 0.0
         opposite = mine is not None and mine["side"] != w["side"]
-        target = targets.get(coin)
+        target = targets.get(coin, 0.0)
         side_icon = "🟢" if w["side"] == "LONG" else "🔴"
 
-        if target is None:
-            act = None
-            if mine:
-                kind, text = "ZAMKNIJ", f"ZAMKNIJ pozycję ${fmt_usd(mine['value'])} (poza planem – za mała)"
-                act = {"kind": kind, "side": mine["side"], "notional": mine["value"], "price": mine["price"]}
-            else:
-                kind, text = "POMIŃ", "POMIŃ (po skalowaniu poniżej $11)"
-            rows.append({"kind": kind, "target": 0, "coin": coin, "act": act, "lines": [
+        if target < MIN_NOTIONAL and not mine:
+            kind, text = "POMIŃ", f"POMIŃ (Target ${fmt_usd(target)} poniżej min. ${fmt_usd(MIN_NOTIONAL)})"
+            rows.append({"kind": kind, "target": target, "lines": [
                 f"<b>{coin}</b> - {side_icon} <b>{w['side']}</b>",
-                f"{KIND_ICON[kind]} <b>{text}</b>"]})
+                f"{KIND_ICON[kind]} {text}"]})
             continue
 
         lev = w["lev"]                                   # lewar kopiowany od wieloryba
@@ -263,15 +241,20 @@ def analyze(whale, prev_state, targets, my_pos):
         if 0 < frac < 1:
             allowed = min(target, max(allowed, MIN_NOTIONAL))
 
-        delta = 0.0
         if opposite:
             kind, text = "ZAMKNIJ", f"ZAMKNIJ przeciwną pozycję (${fmt_usd(mine['value'])})"
+        elif held > 0 and target < MIN_NOTIONAL:
+            kind, text = "ZAMKNIJ", f"ZAMKNIJ pozycję ${fmt_usd(held)} (Target poniżej min. ${fmt_usd(MIN_NOTIONAL)})"
         elif held > target * (1 + REBALANCE_BAND):
-            kind, text = "REDUKUJ", f"REDUKUJ pozycję o ${fmt_usd(held - target)} do ${fmt_usd(target)}"
-        elif allowed - held >= max(MIN_NOTIONAL, REBALANCE_BAND * target):
-            delta = allowed - held
-            kind = "DOKUP" if held > 0 else "OTWÓRZ"
-            text = f"{kind} pozycję ${fmt_usd(delta)} (margin ${fmt_m(delta / lev)})"
+            kind, text = "REDUKUJ", f"REDUKUJ o ${fmt_usd(held - target)}"
+        elif held > 0 and target > held * (1 + REBALANCE_BAND):
+            delta = target - held
+            kind = "DOŁÓŻ"
+            note = f" (min. ${fmt_usd(MIN_NOTIONAL)})" if delta < MIN_NOTIONAL else ""
+            text = f"DOŁÓŻ +${fmt_usd(delta)}{note}"
+        elif held == 0 and allowed >= MIN_NOTIONAL:
+            kind = "OTWÓRZ"
+            text = f"OTWÓRZ ${fmt_usd(allowed)} (margin ${fmt_m(allowed / lev)})"
         else:
             kind = "TRZYMAJ" if held > 0 else "CZEKAJ"
             text = kind
@@ -282,46 +265,40 @@ def analyze(whale, prev_state, targets, my_pos):
             ref_px = w["entry"] * (1 + PARTIAL_MAX / 100) if w["side"] == "LONG" else w["entry"] * (1 - PARTIAL_MAX / 100)
         stop_px = ref_px * (1 - s) if w["side"] == "LONG" else ref_px * (1 + s)
 
-        act = None                                       # akcja do wykonania przez 03_Rebalance.py
-        if kind == "ZAMKNIJ":
-            act = {"kind": kind, "side": mine["side"], "notional": mine["value"], "price": mine["price"]}
-        elif kind == "REDUKUJ":
-            act = {"kind": kind, "side": mine["side"], "notional": held - target, "price": mine["price"],
-                   "held": held}
-        elif kind in ("OTWÓRZ", "DOKUP"):
-            act = {"kind": kind, "side": w["side"], "notional": delta, "price": w["price"], "held": held,
-                   "lev": lev, "lev_type": w["lev_type"], "stop_px": stop_px}
+        pos_val = mine["value"] if mine else 0.0
+        header_line = f"<b>{coin}</b> - {side_icon} <b>{w['side']} ({lev_label})</b> - Position: ${fmt_usd(pos_val)}"
+        action = f"{KIND_ICON[kind]} {text} | {short_change} | <b>Target: ${fmt_usd(target)}</b>"
 
-        action = f"{KIND_ICON[kind]} <b>{text}</b>"
-        if mine:                                         # uPnL tylko gdy masz otwartą pozycję
-            action += f" | uPnL: {fmt_signed_usd(mine['upnl'])} ({fmt_pct(mine['roe'])})"
-        size_shown = mine["value"] if mine else target   # Size: obecna pozycja, a bez niej cel
+        if mine:
+            my_line = (f"• Entry Avg: ${fmt_price(mine['entry'])} | "
+                       f"uPnL: {fmt_signed_usd(mine['upnl'])} ({fmt_pct(mine['roe'])}) | "
+                       f"SL Price: ${fmt_price(stop_px)} (−{s*100:g}%)")
+        else:
+            my_line = (f"• Market Price: ${fmt_price(w['price'])} | "
+                       f"SL Price: ${fmt_price(stop_px)} (−{s*100:g}%)")
 
-        lines = [
-            f"<b>{coin}</b> - {side_icon} <b>{w['side']} ({lev_label})</b>",
-            action,
-            f"• Market Price: ${fmt_price(w['price'])} | <b>Size: ${fmt_usd(size_shown)}</b> | SL Price: ${fmt_price(stop_px)} (−{s*100:g}%)",
-        ]
-        if kind in ("CZEKAJ", "OTWÓRZ", "DOKUP"):        # ocena strefy wejścia tylko przy wchodzeniu w pozycję
+        whale_upnl = f"{'+' if w['upnl'] >= 0 else '−'}${fmt_usd(abs(w['upnl']))}"
+        whale_line = f"• 🐋 Entry Avg: ${fmt_price(w['entry'])} | uPnL: {whale_upnl} ({fmt_pct(w['roe'])}) | {change}"
+
+        lines = [header_line, action, my_line]
+        if kind in ("CZEKAJ", "OTWÓRZ"):
             if kind == "CZEKAJ" and edge > CHASE_MAX:
                 sign = "≤" if w["side"] == "LONG" else "≥"
                 reason += f"; wejście gdy cena {sign} ${fmt_price(ref_px)}"
             lines.append(f"• {zicon} {reason}")
-        lines.append(f"• 🐋 wieloryb: {w['lev_type']} {w['lev']}x, {edge:+.1f}% od wej. ${fmt_price(w['entry'])}, {change}")
+        lines.append(whale_line)
         lines += [f"• {x}" for x in extra]
-        rows.append({"kind": kind, "target": target, "coin": coin, "act": act, "lines": lines})
+        rows.append({"kind": kind, "target": target, "lines": lines})
 
     for coin, p in prev_state.items():
         if coin in whale or coin not in WATCHED:
             continue
         mine = my_pos.get(coin)
-        act = None
         if mine:
             text = f"ZAMKNIJ pozycję ${fmt_usd(mine['value'])} (wieloryb zamknął)"
-            act = {"kind": "ZAMKNIJ", "side": mine["side"], "notional": mine["value"], "price": mine["price"]}
         else:
             text = "wieloryb zamknął – jeśli masz tę pozycję, zamknij"
-        rows.append({"kind": "ZAMKNIJ", "target": 0, "coin": coin, "act": act, "lines": [
+        rows.append({"kind": "ZAMKNIJ", "target": 0, "lines": [
             f"<b>{coin}</b>", f"{KIND_ICON['ZAMKNIJ']} <b>{text}</b>"]})
 
     rows.sort(key=lambda r: -r["target"])               # od największej pozycji; bez celu na końcu
@@ -404,16 +381,16 @@ def main():
     if my_equity <= 0:
         header += ["", "ℹ️ Twój kapitał wynosi $0 – wpłać środki. Brak rekomendacji."]
         send_telegram("\n".join(header))
-        write_plan([], my_equity)
         save_state(whale)
         return
 
-    targets = compute_targets(whale, my_equity)
+    targets = compute_targets(whale, w_equity, my_equity)
     rows = analyze(whale, prev_state, targets, my_pos)
 
-    gross = sum(targets.values())
-    net = sum(t if whale[c]["side"] == "LONG" else -t for c, t in targets.items())
-    risk = sum(t * stop_pct(c, whale[c]["lev"]) for c, t in targets.items())
+    active_targets = {c: t for c, t in targets.items() if t >= MIN_NOTIONAL}
+    gross = sum(active_targets.values())
+    net = sum(t if whale[c]["side"] == "LONG" else -t for c, t in active_targets.items())
+    risk = sum(t * stop_pct(c, whale[c]["lev"]) for c, t in active_targets.items())
     header += [
         capital_line,
         f"🐋 Wieloryb: equity ${fmt_usd(w_equity)} | margin {w_margin_pct:.1f}%" if w_equity > 0
@@ -423,18 +400,17 @@ def main():
     ]
 
     if not unified:                                     # w trybie Unified nic się nie przenosi
-        needed_margin = sum(t / whale[c]["lev"] for c, t in targets.items())
+        needed_margin = sum(t / whale[c]["lev"] for c, t in active_targets.items())
         transfer = min(needed_margin - perp_equity, spot_usdc)
         if transfer >= 1:
             header.append(f"➡️ Przenieś ze Spot na Perps: ${fmt_m(transfer)} (margin pod pozycje)")
 
     blocks = ["\n".join(header),
-              f"<b>REKOMENDACJE ({len(targets)} z {len(whale)} pozycji wieloryba):</b>"]
+              f"<b>REKOMENDACJE ({len(active_targets)} z {len(whale)} pozycji wieloryba):</b>"]
     for i, r in enumerate(rows, 1):
         blocks.append(f"{i}. " + "\n".join(r["lines"]))
 
     send_telegram(blocks)
-    write_plan(rows, my_equity)                         # plan trafia do 03_Rebalance.py dopiero po wysłaniu raportu
     save_state(whale)
 
 
