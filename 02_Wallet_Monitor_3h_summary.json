@@ -1,48 +1,43 @@
 {
   "xyz:NVDA": {
     "side": "SHORT",
-    "size": 100375.411,
-    "entry": 132.685
+    "size": 101298.32,
+    "entry": 132.556
   },
   "xyz:SKHX": {
     "side": "SHORT",
-    "size": 12021.563,
-    "entry": 872.005
+    "size": 11989.584,
+    "entry": 871.883
   },
   "xyz:ANT": {
     "side": "LONG",
-    "size": 72718.98,
-    "entry": 122.6201
-  },
-  "xyz:XYZ100": {
-    "side": "LONG",
-    "size": 329.769,
-    "entry": 26278.78
+    "size": 70913.3,
+    "entry": 122.6235
   },
   "xyz:SP500": {
     "side": "SHORT",
     "size": 1036.156,
     "entry": 6966.633
   },
+  "xyz:GOOGL": {
+    "side": "SHORT",
+    "size": 26235.994,
+    "entry": 277.465
+  },
   "XRP": {
     "side": "LONG",
     "size": 9052668.0,
     "entry": 0.85771
   },
-  "xyz:GOOGL": {
-    "side": "SHORT",
-    "size": 25758.749,
-    "entry": 277.738
-  },
   "xyz:AAPL": {
     "side": "LONG",
-    "size": 20248.263,
-    "entry": 347.334
+    "size": 20215.474,
+    "entry": 347.323
   },
   "ETH": {
     "side": "SHORT",
-    "size": 3544.9099,
-    "entry": 1436.64
+    "size": 3587.2139,
+    "entry": 1436.27
   },
   "xyz:GOLD": {
     "side": "LONG",
@@ -62,7 +57,7 @@
   "xyz:META": {
     "side": "SHORT",
     "size": 3445.786,
-    "entry": 672.463
+    "entry": 672.446
   },
   "xyz:SILVER": {
     "side": "SHORT",
@@ -71,7 +66,12 @@
   },
   "SOL": {
     "side": "LONG",
-    "size": 35928.19,
-    "entry": 55.7472
+    "size": 36028.19,
+    "entry": 55.7473
+  },
+  "BTC": {
+    "side": "SHORT",
+    "size": 38.88186,
+    "entry": 45371.7
   }
 }
