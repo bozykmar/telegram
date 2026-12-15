@@ -27,12 +27,8 @@ DEXES = ("", "xyz")
 TELEGRAM_LIMIT = 3900
 UNIFIED_MODES = ("unifiedAccount", "portfolioMargin")   # Spot i Perp to jedno wspólne saldo
 
-WATCHED = {
-    "xyz:XYZ100", "xyz:NVDA", "xyz:ANT", "xyz:SP500", "xyz:AAPL", "BTC",
-    "xyz:GOOGL", "XRP", "xyz:EWY", "xyz:CL", "HYPE", "ETH",
-}
-
 # ---------------- parametry strategii (do dostrojenia)
+TOP_N = 15                   # automatycznie śledzi 15 największych pozycji wieloryba
 CAPITAL_USE = 0.95           # jaka część kapitału jest rozdzielana jako margin
 MIN_NOTIONAL = 11.0          # min. wartość pozycji wymagana przez giełdę (~10 USD + zapas)
 MIN_ROUND_USD = 5.5          # poniżej $5.50 pomijamy DOKUP/SPRZEDAJ; $5.50-$11 zaokrąglamy do $11
@@ -385,17 +381,17 @@ def analyze(whale, prev_state, targets, my_pos, my_equity, my_margin):
         rows.append({"kind": kind, "target": target, "lines": lines})
 
     for coin, p in prev_state.items():
-        if coin in whale or coin not in WATCHED:
+        if coin in whale:
             continue
         mine = my_pos.get(coin)
         if mine:
-            text = f"ZAMKNIJ pozycję ${fmt_usd(mine['value'])} (wieloryb zamknął)"
+            text = f"ZAMKNIJ pozycję ${fmt_usd(mine['value'])} (wieloryb zamknął lub poza top {TOP_N})"
             plan_actions.append({
                 "coin": coin, "kind": "ZAMKNIJ", "side": mine["side"],
                 "notional": mine["value"], "held": mine["value"], "price": mine["price"],
             })
         else:
-            text = "wieloryb zamknął – jeśli masz tę pozycję, zamknij"
+            text = f"wieloryb zamknął lub poza top {TOP_N} – jeśli masz tę pozycję, zamknij"
         rows.append({"kind": "ZAMKNIJ", "target": 0, "lines": [
             f"<b>{coin}</b>", f"{KIND_ICON['ZAMKNIJ']} <b>{text}</b>"]})
 
@@ -446,7 +442,7 @@ def main():
                       + "\n".join(w_err))
         raise SystemExit("; ".join(w_err))
     w_equity, w_margin, whale_all = parse(w_states)
-    whale = {c: p for c, p in whale_all.items() if c in WATCHED}
+    whale = dict(sorted(whale_all.items(), key=lambda kv: -kv[1]["value"])[:TOP_N])
     w_margin_pct = w_margin / w_equity * 100 if w_equity > 0 else 0.0
 
     m_states, m_err = fetch_all(MY_ADDRESS)
@@ -460,8 +456,7 @@ def main():
         send_telegram("⚠️ <b>Copy Advisor</b>: nie udało się pobrać Twojego konta – brak rekomendacji.\n"
                       + "\n".join(m_err))
         raise SystemExit("; ".join(m_err))
-    perp_equity, my_margin, pos = parse(m_states)
-    my_pos = {c: p for c, p in pos.items() if c in WATCHED}
+    perp_equity, my_margin, my_pos = parse(m_states)
 
     unified = mode in UNIFIED_MODES
     if unified:
@@ -505,7 +500,7 @@ def main():
             header.append(f"➡️ Przenieś ze Spot na Perps: ${fmt_m(transfer)} (margin pod pozycje)")
 
     blocks = ["\n".join(header),
-              f"<b>REKOMENDACJE ({len(active_targets)} z {len(whale)} pozycji wieloryba):</b>"]
+              f"<b>REKOMENDACJE ({len(active_targets)} z {len(whale)} pozycji wieloryba, top {TOP_N}):</b>"]
     for i, r in enumerate(rows, 1):
         blocks.append(f"{i}. " + "\n".join(r["lines"]))
 
