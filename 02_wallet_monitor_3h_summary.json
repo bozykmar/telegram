@@ -11,17 +11,17 @@
   },
   "xyz:ANT": {
     "side": "LONG",
-    "size": 75227.7,
+    "size": 74828.94,
     "entry": 122.5946
   },
   "xyz:XYZ100": {
     "side": "LONG",
-    "size": 316.4532,
-    "entry": 26313.05
+    "size": 316.778,
+    "entry": 26312.7
   },
   "xyz:AAPL": {
     "side": "LONG",
-    "size": 20866.247,
+    "size": 20802.143,
     "entry": 347.426
   },
   "XRP": {
@@ -31,17 +31,17 @@
   },
   "xyz:GOOGL": {
     "side": "SHORT",
-    "size": 23234.462,
-    "entry": 279.192
+    "size": 23468.346,
+    "entry": 279.055
   },
   "xyz:BRENTOIL": {
     "side": "SHORT",
-    "size": 65664.42,
-    "entry": 84.0223
+    "size": 65784.35,
+    "entry": 84.0179
   },
   "xyz:SP500": {
     "side": "SHORT",
-    "size": 760.439,
+    "size": 753.332,
     "entry": 6979.471
   },
   "ETH": {
@@ -56,8 +56,8 @@
   },
   "xyz:GOLD": {
     "side": "LONG",
-    "size": 1088.6262,
-    "entry": 3694.03
+    "size": 1089.6093,
+    "entry": 3694.04
   },
   "xyz:META": {
     "side": "SHORT",
@@ -71,7 +71,7 @@
   },
   "SOL": {
     "side": "LONG",
-    "size": 32795.35,
-    "entry": 55.7262
+    "size": 32899.11,
+    "entry": 55.725
   }
 }
