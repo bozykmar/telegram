@@ -3,16 +3,21 @@ import os
 from datetime import datetime, timezone
 import requests
 
-WALLET_ADDRESS = "0xfc667adba8d4837586078f4fdcdc29804337ca06"
+def need(name: str) -> str:
+    value = (os.getenv(name) or "").strip()
+    if not value:
+        raise SystemExit(f"Brak zmiennej {name} (Settings -> Secrets and variables -> Actions -> Variables).")
+    return value
+
+
+WHALE_ADDRESS = need("WHALE_ADDRESS")
 HYPERLIQUID_INFO_URL = "https://api.hyperliquid.xyz/info"
 STATE_FILE = "02_Wallet_History_3h.json"
 DEXES = ("", "xyz")  # główny rynek + HIP-3 dex "xyz"
+TOP_N = 15           # automatycznie śledzi 15 największych pozycji wieloryba (jak w 02_Wallet_Monitor_3h_summary.py)
 
-DEFAULT_COINS = (
-    "xyz:XYZ100,xyz:NVDA,xyz:ANT,xyz:SP500,xyz:AAPL,BTC,"
-    "xyz:GOOGL,XRP,xyz:EWY,xyz:CL,HYPE,ETH"
-)
-WATCHED = {c.strip() for c in (os.getenv("COINS") or DEFAULT_COINS).split(",") if c.strip()}
+COINS_ENV = (os.getenv("COINS") or "").strip()
+WATCHED = {c.strip() for c in COINS_ENV.split(",") if c.strip()} if COINS_ENV else None
 
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
@@ -37,8 +42,12 @@ def load_previous_state(filepath: str) -> dict:
 
 
 def save_current_state(filepath: str, state: dict) -> None:
+    data = {
+        coin: {"side": p["side"], "size": p["size"], "entry": p["entry_px"]}
+        for coin, p in state.items()
+    }
     with open(filepath, "w", encoding="utf-8") as f:
-        json.dump(state, f, indent=2)
+        json.dump(data, f, indent=2)
 
 
 def format_usd(value: float) -> str:
@@ -66,36 +75,45 @@ def build_report(states: list, prev_positions: dict, had_errors: bool, errors: l
     total_margin = sum(float(s.get("marginSummary", {}).get("totalMarginUsed", 0.0)) for s in states)
     total_margin_pct = (total_margin / account_equity * 100) if account_equity > 0 else 0.0
 
-    current_positions = {}
+    all_positions = {}
     for state in states:
         for item in state.get("assetPositions", []):
             pos = item.get("position", {})
-            szi = float(pos.get("szi", 0.0))
+            szi = float(pos.get("szi", 0.0) or 0.0)
             coin = pos.get("coin", "UNKNOWN")
-            if szi == 0 or coin not in WATCHED:
+            if szi == 0:
                 continue
 
             abs_size = abs(szi)
-            pos_value = float(pos.get("positionValue", 0.0))
-            entry_px = float(pos.get("entryPx", 0.0))
-            lev = pos.get("leverage", {})
-            current_positions[coin] = {
+            pos_value = float(pos.get("positionValue", 0.0) or 0.0)
+            entry_px = float(pos.get("entryPx", 0.0) or 0.0)
+            lev = pos.get("leverage", {}) or {}
+            lev_val = max(1, int(float(lev.get("value", 1) or 1)))
+            pos_margin = float(pos.get("marginUsed", 0.0) or 0.0) or (pos_value / lev_val)
+            all_positions[coin] = {
                 "coin": coin,
                 "side": "LONG" if szi > 0 else "SHORT",
                 "size": abs_size,
                 "value_usd": pos_value,
-                "margin_usd": float(pos.get("marginUsed", 0.0)),
+                "margin_usd": pos_margin,
                 "entry_px": entry_px,
                 "current_px": (pos_value / abs_size) if abs_size > 0 else entry_px,
-                "upnl": float(pos.get("unrealizedPnl", 0.0)),
-                "leverage": lev.get("value", 1),
+                "upnl": float(pos.get("unrealizedPnl", 0.0) or 0.0),
+                "leverage": lev_val,
                 "lev_type": str(lev.get("type", "cross")).capitalize(),
             }
 
-    sorted_positions = sorted(current_positions.values(), key=lambda x: x["value_usd"], reverse=True)
+    if WATCHED is not None:
+        filtered = {c: p for c, p in all_positions.items() if c in WATCHED}
+        sorted_positions = sorted(filtered.values(), key=lambda x: x["value_usd"], reverse=True)
+        obs_label = f"{len(sorted_positions)}/{len(WATCHED)}"
+    else:
+        sorted_positions = sorted(all_positions.values(), key=lambda x: x["value_usd"], reverse=True)[:TOP_N]
+        obs_label = f"{len(sorted_positions)} z {len(all_positions)}, top {TOP_N}"
+    current_positions = {p["coin"]: p for p in sorted_positions}
 
     now_str = datetime.now(timezone.utc).strftime("%d.%m.%Y, %H:%M UTC")
-    short_addr = f"{WALLET_ADDRESS[:6]}...{WALLET_ADDRESS[-4:]}"
+    short_addr = f"{WHALE_ADDRESS[:6]}...{WHALE_ADDRESS[-4:]}"
 
     lines = [
         f"📊 <b>RAPORT PORTFELA (co 3h)</b> | <code>{short_addr}</code>",
@@ -103,7 +121,7 @@ def build_report(states: list, prev_positions: dict, had_errors: bool, errors: l
         f"💰 <b>Account Equity:</b> {format_usd(account_equity)} USD",
         f"🛡️ <b>Zajęty Margin:</b> {format_usd(total_margin)} USD (<b>{total_margin_pct:.1f}%</b> Equity)",
         "",
-        f"<b>OBSERWOWANE POZYCJE ({len(sorted_positions)}/{len(WATCHED)}):</b>",
+        f"<b>OBSERWOWANE POZYCJE ({obs_label}):</b>",
     ]
 
     if not sorted_positions:
@@ -157,13 +175,32 @@ def build_report(states: list, prev_positions: dict, had_errors: bool, errors: l
 
     # Zamknięte pozycje wykrywamy tylko, gdy wszystkie dexy odpowiedziały poprawnie
     if not had_errors:
-        closed_coins = [c for c in prev_positions if c not in current_positions and c in WATCHED]
+        closed_coins = [
+            c for c in prev_positions
+            if c not in all_positions and (WATCHED is None or c in WATCHED)
+        ]
+        dropped_coins = [
+            c for c in prev_positions
+            if c in all_positions and c not in current_positions and WATCHED is None
+        ]
         if closed_coins:
             lines.extend(["", "🏁 <b>ZAMKNIĘTE W OSTATNICH 3H:</b>"])
             for c in closed_coins:
                 prev_p = prev_positions[c]
+                prev_val = prev_p.get("value_usd")
+                if prev_val is None:
+                    prev_entry = prev_p.get("entry") or prev_p.get("entry_px") or 0.0
+                    prev_val = float(prev_p.get("size", 0.0)) * float(prev_entry)
+                val_txt = f", ~{format_usd(prev_val)} USD" if prev_val > 0 else ""
                 lines.append(
-                    f"• <b>{c}</b> (poprzednio: {prev_p['side']}, {format_usd(prev_p['value_usd'])} USD) — zamknięta w 100%"
+                    f"• <b>{c}</b> (poprzednio: {prev_p['side']}{val_txt}) — zamknięta w 100%"
+                )
+        if dropped_coins:
+            lines.extend(["", f"📉 <b>POZA TOP {TOP_N} (nadal otwarte u wieloryba):</b>"])
+            for c in dropped_coins:
+                p_now = all_positions[c]
+                lines.append(
+                    f"• <b>{c}</b> ({p_now['side']}, {format_usd(p_now['value_usd'])} USD)"
                 )
 
     for e in errors:
@@ -211,7 +248,7 @@ def main() -> None:
     states, errors = [], []
     for dex in DEXES:
         try:
-            states.append(fetch_wallet_state(WALLET_ADDRESS, dex))
+            states.append(fetch_wallet_state(WHALE_ADDRESS, dex))
         except Exception as e:
             errors.append(f"dex '{dex or 'main'}': {e}")
 

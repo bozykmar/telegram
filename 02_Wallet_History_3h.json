@@ -1,146 +1,77 @@
 {
-  "BTC": {
-    "coin": "BTC",
-    "side": "SHORT",
-    "size": 62.47441,
-    "value_usd": 2771277.363426,
-    "margin_usd": 138563.868171,
-    "entry_px": 46181.2,
-    "current_px": 44358.6,
-    "upnl": 113869.268745,
-    "leverage": 20,
-    "lev_type": "Cross"
-  },
-  "ETH": {
-    "coin": "ETH",
-    "side": "SHORT",
-    "size": 3330.0413,
-    "value_usd": 4551500.44884,
-    "margin_usd": 227575.022442,
-    "entry_px": 1443.57,
-    "current_px": 1366.8,
-    "upnl": 255659.577073,
-    "leverage": 20,
-    "lev_type": "Cross"
-  },
-  "XRP": {
-    "coin": "XRP",
-    "side": "LONG",
-    "size": 9143540.0,
-    "value_usd": 6722147.7372,
-    "margin_usd": 336107.38686,
-    "entry_px": 0.860917,
-    "current_px": 0.7351800000000001,
-    "upnl": -1149685.22247,
-    "leverage": 20,
-    "lev_type": "Cross"
-  },
-  "HYPE": {
-    "coin": "HYPE",
-    "side": "SHORT",
-    "size": 12753.9,
-    "value_usd": 760747.17798,
-    "margin_usd": 152149.435596,
-    "entry_px": 60.5474,
-    "current_px": 59.6482,
-    "upnl": 11468.897138,
-    "leverage": 5,
-    "lev_type": "Cross"
-  },
-  "xyz:XYZ100": {
-    "coin": "xyz:XYZ100",
-    "side": "LONG",
-    "size": 516.8903,
-    "value_usd": 13527536.0413,
-    "margin_usd": 1352753.60413,
-    "entry_px": 26318.57,
-    "current_px": 26171.0,
-    "upnl": -76279.567835,
-    "leverage": 10,
-    "lev_type": "Cross"
-  },
   "xyz:NVDA": {
-    "coin": "xyz:NVDA",
     "side": "SHORT",
-    "size": 88682.783,
-    "value_usd": 11028590.89388,
-    "margin_usd": 2205718.178776,
-    "entry_px": 134.963,
-    "current_px": 124.36000000000001,
-    "upnl": 940307.754995,
-    "leverage": 5,
-    "lev_type": "Cross"
+    "size": 100375.411,
+    "entry": 132.685
   },
-  "xyz:AAPL": {
-    "coin": "xyz:AAPL",
-    "side": "LONG",
-    "size": 22921.956,
-    "value_usd": 7633699.00668,
-    "margin_usd": 1526739.801336,
-    "entry_px": 347.988,
-    "current_px": 333.03000000000003,
-    "upnl": -342888.272307,
-    "leverage": 5,
-    "lev_type": "Cross"
-  },
-  "xyz:GOOGL": {
-    "coin": "xyz:GOOGL",
+  "xyz:SKHX": {
     "side": "SHORT",
-    "size": 21342.179,
-    "value_usd": 5739552.19847,
-    "margin_usd": 1147910.439694,
-    "entry_px": 280.816,
-    "current_px": 268.93,
-    "upnl": 253683.807608,
-    "leverage": 5,
-    "lev_type": "Cross"
-  },
-  "xyz:CL": {
-    "coin": "xyz:CL",
-    "side": "SHORT",
-    "size": 62369.437,
-    "value_usd": 4786230.59538,
-    "margin_usd": 957246.119076,
-    "entry_px": 79.939,
-    "current_px": 76.74,
-    "upnl": 199564.279985,
-    "leverage": 5,
-    "lev_type": "Cross"
-  },
-  "xyz:EWY": {
-    "coin": "xyz:EWY",
-    "side": "SHORT",
-    "size": 16207.697,
-    "value_usd": 1955782.79699,
-    "margin_usd": 1315045.275772,
-    "entry_px": 139.276,
-    "current_px": 120.67,
-    "upnl": 301560.707281,
-    "leverage": 4,
-    "lev_type": "Isolated"
-  },
-  "xyz:SP500": {
-    "coin": "xyz:SP500",
-    "side": "SHORT",
-    "size": 1148.282,
-    "value_usd": 8081034.575,
-    "margin_usd": 808103.4575,
-    "entry_px": 7016.172,
-    "current_px": 7037.500000000001,
-    "upnl": -24489.769447,
-    "leverage": 10,
-    "lev_type": "Cross"
+    "size": 12021.563,
+    "entry": 872.005
   },
   "xyz:ANT": {
-    "coin": "xyz:ANT",
     "side": "LONG",
-    "size": 106585.28,
-    "value_usd": 13512881.7984,
-    "margin_usd": 4504293.9328,
-    "entry_px": 122.5579,
-    "current_px": 126.78,
-    "upnl": 450004.897039,
-    "leverage": 3,
-    "lev_type": "Cross"
+    "size": 72718.98,
+    "entry": 122.6201
+  },
+  "xyz:XYZ100": {
+    "side": "LONG",
+    "size": 329.769,
+    "entry": 26278.78
+  },
+  "xyz:SP500": {
+    "side": "SHORT",
+    "size": 1036.156,
+    "entry": 6966.633
+  },
+  "XRP": {
+    "side": "LONG",
+    "size": 9052668.0,
+    "entry": 0.85771
+  },
+  "xyz:GOOGL": {
+    "side": "SHORT",
+    "size": 25758.749,
+    "entry": 277.738
+  },
+  "xyz:AAPL": {
+    "side": "LONG",
+    "size": 20248.263,
+    "entry": 347.334
+  },
+  "ETH": {
+    "side": "SHORT",
+    "size": 3544.9099,
+    "entry": 1436.64
+  },
+  "xyz:GOLD": {
+    "side": "LONG",
+    "size": 1252.7443,
+    "entry": 3697.53
+  },
+  "xyz:CL": {
+    "side": "SHORT",
+    "size": 59644.503,
+    "entry": 79.922
+  },
+  "xyz:BRENTOIL": {
+    "side": "SHORT",
+    "size": 52208.97,
+    "entry": 83.9838
+  },
+  "xyz:META": {
+    "side": "SHORT",
+    "size": 3445.786,
+    "entry": 672.463
+  },
+  "xyz:SILVER": {
+    "side": "SHORT",
+    "size": 50598.22,
+    "entry": 42.9997
+  },
+  "SOL": {
+    "side": "LONG",
+    "size": 35928.19,
+    "entry": 55.7472
   }
 }
