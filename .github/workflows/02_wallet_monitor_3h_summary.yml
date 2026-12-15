@@ -5,11 +5,6 @@ on:
     # Co 3 godziny: 9:10, 12:10, 15:10, 18:10, 21:10, 0:10, 3:10, 6:10 (czas PL, zima = UTC+1)
     - cron: '10 2-23/3 * * *'
   workflow_dispatch:
-    inputs:
-      dry_run:
-        description: 'Rebalancing próbny: pokaż plan zleceń, ale nic nie wysyłaj na giełdę'
-        type: boolean
-        default: true
 
 permissions:
   contents: write
@@ -64,5 +59,4 @@ jobs:
           TELEGRAM_CHAT_ID_PRIVATE: ${{ vars.TELEGRAM_CHAT_ID_PRIVATE }}
           MY_ADDRESS: ${{ vars.MY_ADDRESS }}
           HL_AGENT_KEY: ${{ secrets.HL_AGENT_KEY }}
-          DRY_RUN: ${{ inputs.dry_run }}
         run: python 02_Wallet_Monitor_Rebalance.py
