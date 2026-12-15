@@ -1,8 +1,8 @@
 {
   "xyz:NVDA": {
     "side": "SHORT",
-    "size": 101298.32,
-    "entry": 132.556
+    "size": 101458.28,
+    "entry": 132.535
   },
   "xyz:SKHX": {
     "side": "SHORT",
@@ -11,7 +11,7 @@
   },
   "xyz:ANT": {
     "side": "LONG",
-    "size": 70913.3,
+    "size": 70460.23,
     "entry": 122.6235
   },
   "xyz:SP500": {
@@ -66,12 +66,12 @@
   },
   "SOL": {
     "side": "LONG",
-    "size": 36028.19,
-    "entry": 55.7473
+    "size": 36568.76,
+    "entry": 55.7431
   },
-  "BTC": {
-    "side": "SHORT",
-    "size": 38.88186,
-    "entry": 45371.7
+  "ZEC": {
+    "side": "LONG",
+    "size": 2713.74,
+    "entry": 686.1927
   }
 }
