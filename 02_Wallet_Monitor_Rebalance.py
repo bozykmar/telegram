@@ -2,8 +2,8 @@
 
 1. Buduje zlecenia z planu i wysyła na Telegram podgląd z przyciskami [Zatwierdź] / [Odrzuć].
 2. Czeka APPROVAL_MINUTES na kliknięcie WYŁĄCZNIE od TELEGRAM_CHAT_ID_PRIVATE. Bez kliknięcia nic nie jest handlowane
-   (wyjątek: rodzaje akcji, które sam wpiszesz do AUTO_KINDS – domyślnie żadne).
-3. Po zatwierdzeniu jeszcze raz sprawdza stan konta i cenę, wysyła zlecenia IOC (reduce-only przy sprzedaży i zamknięciu),
+   (wyjątek: rodzaje akcji wpisane do AUTO_KINDS – domyślnie żadne).
+3. Po zatwierdzeniu ponownie sprawdza stan konta i cenę, wysyła zlecenia IOC (reduce-only przy sprzedaży i zamknięciu),
    ustawia stop loss (tylko własne stopy rozpoznawane po cloid; stopów ustawionych ręcznie nie dotyka) i raportuje wynik.
 Klucz: wyłącznie API wallet (agent), który nie ma prawa do wypłat. Skrypt odmawia pracy z kluczem głównego portfela.
 """
@@ -31,13 +31,12 @@ def need(name):
 
 
 # ---------------- konfiguracja: zmienne vars.* + JEDEN sekret (klucz API wallet)
-MY_ADDRESS = need("MY_ADDRESS")                          # Twój adres publiczny (konto główne)
-HL_AGENT_KEY = need("HL_AGENT_KEY")                      # SEKRET: klucz prywatny API wallet (agenta), nigdy klucz głównego portfela
+MY_ADDRESS = need("MY_ADDRESS")
+HL_AGENT_KEY = need("HL_AGENT_KEY")
 TELEGRAM_TOKEN = need("TELEGRAM_TOKEN")
 TELEGRAM_CHAT_ID = need("TELEGRAM_CHAT_ID")
 TELEGRAM_THREAD = int(need("TELEGRAM_THREAD_BEST_SUMMARY"))
-TELEGRAM_CHAT_ID_PRIVATE = int(need("TELEGRAM_CHAT_ID_PRIVATE"))  # Twoje numeryczne ID w Telegramie – tylko Ty możesz zatwierdzać
-DRY_RUN = (os.environ.get("DRY_RUN") or "").strip().lower() == "true"   # ustawiane tylko przy ręcznym uruchomieniu
+TELEGRAM_CHAT_ID_PRIVATE = int(need("TELEGRAM_CHAT_ID_PRIVATE"))
 
 HL_URL = "https://api.hyperliquid.xyz/info"
 PLAN_FILE = "02_Wallet_Monitor_Rebalance.json"
@@ -55,7 +54,7 @@ MIN_ORDER_USD = 10.5               # minimalna wartość zlecenia na giełdzie t
 MAX_GROSS_X = 15.0                 # bezpiecznik: plan otwarć/dokupień > 15x kapitału = prawdopodobny błąd danych
 
 PRIORITY = {"ZAMKNIJ": 0, "SPRZEDAJ": 1, "OTWÓRZ": 2, "DOKUP": 3}   # najpierw zwalniamy margin, potem wchodzimy
-KIND_ICON = {"ZAMKNIJ": "🏁", "SPRZEDAJ": "➖", "OTWÓRZ": "✅", "DOKUP": "➕"}
+KIND_ICON = {"ZAMKNIJ": "🏁", "SPRZEDAJ": "🔴➖", "OTWÓRZ": "✅", "DOKUP": "🟢➕"}
 
 
 # ---------------- formatowanie
@@ -150,13 +149,11 @@ def answer(callback_id, text, show_alert=False):
 
 
 def flush_updates():
-    """Zapomina wszystkie stare aktualizacje, żeby stare kliknięcia nie wpłynęły na ten plan."""
     res = tg("getUpdates", offset=-1, timeout=0, allowed_updates=["callback_query"])
     return res[-1]["update_id"] + 1 if res else None
 
 
 def wait_for_decision(plan_id, offset, deadline):
-    """True = zatwierdzono, False = odrzucono, None = czas minął. Zatwierdza wyłącznie TELEGRAM_CHAT_ID_PRIVATE."""
     ok_data, no_data = f"ok:{plan_id}", f"no:{plan_id}"
     while True:
         remaining = deadline - time.time()
@@ -244,7 +241,6 @@ def load_agent():
 
 
 def verify_agent(agent_address):
-    """Odmawia pracy z kluczem głównego portfela i z agentem, który nie jest zatwierdzony dla Twojego konta."""
     if agent_address.lower() == MY_ADDRESS.lower():
         raise SystemExit("HL_AGENT_KEY to klucz GŁÓWNEGO portfela. Użyj osobnego API wallet (agenta) – nie ma on prawa do wypłat.")
     now_ms = int(time.time() * 1000)
@@ -261,7 +257,6 @@ def make_exchange(account):
 
 # ---------------- budowa zleceń z planu
 def build_orders(actions, positions, mids, info):
-    """Zamienia akcje z planu na zlecenia, sprawdzając aktualny stan konta i cenę. Zwraca (zlecenia, pominięte)."""
     orders, skipped = [], []
     for a in sorted(actions, key=lambda x: PRIORITY[x["kind"]]):
         coin, kind = a["coin"], a["kind"]
@@ -275,6 +270,7 @@ def build_orders(actions, positions, mids, info):
             skipped.append((a, "brak ceny rynkowej"))
             continue
         pos = positions.get(coin)
+        min_sz = size_up(MIN_ORDER_USD / mid, sz_dec)
 
         if kind in ("OTWÓRZ", "DOKUP"):
             plan_px = a.get("price") or mid
@@ -296,7 +292,6 @@ def build_orders(actions, positions, mids, info):
                     continue
             is_buy = a["side"] == "LONG"
             sz = size_down(a["notional"] / mid, sz_dec)
-            min_sz = size_up(MIN_ORDER_USD / mid, sz_dec)
             if sz < min_sz:
                 if min_sz * mid <= a["notional"] * 1.2:
                     sz = min_sz
@@ -304,7 +299,7 @@ def build_orders(actions, positions, mids, info):
                     skipped.append((a, f"minimalne zlecenie to ~${MIN_ORDER_USD:g} – za mało przy tym kroku wielkości"))
                     continue
             side = a["side"]
-        else:                                           # SPRZEDAJ / ZAMKNIJ
+        else:
             if not pos or pos["side"] != a["side"]:
                 skipped.append((a, "brak takiej pozycji – plan nieaktualny"))
                 continue
@@ -312,6 +307,8 @@ def build_orders(actions, positions, mids, info):
             sz = pos["size"]
             if kind == "SPRZEDAJ":
                 part = size_down(a["notional"] / mid, sz_dec)
+                if part < min_sz and min_sz < pos["size"] * 0.95:
+                    part = min_sz
                 if part < pos["size"] * 0.95:
                     if part * mid < MIN_ORDER_USD:
                         skipped.append((a, f"sprzedaż poniżej ${MIN_ORDER_USD:g} – pomijam"))
@@ -461,10 +458,8 @@ def skipped_block(skipped):
 
 
 def plan_text(plan, orders, skipped, deadline, needs_approval):
-    lines = [f"🛠 <b>PLAN REBALANCINGU</b> <code>#{plan['id']}</code>"]
-    if DRY_RUN:
-        lines.append("🧪 <b>DRY RUN</b> – tylko podgląd, nic nie zostanie wysłane na giełdę")
-    lines.append(f"💼 Kapitał: ${fmt_m(float(plan.get('equity') or 0))}")
+    lines = [f"🛠 <b>PLAN REBALANCINGU</b> <code>#{plan['id']}</code>",
+             f"💼 Kapitał: ${fmt_m(float(plan.get('equity') or 0))}"]
     if orders:
         lines += ["", f"<b>Zlecenia ({len(orders)}):</b>"]
         for i, o in enumerate(orders, 1):
@@ -474,7 +469,7 @@ def plan_text(plan, orders, skipped, deadline, needs_approval):
         lines += ["", "<b>Pominięte:</b>", skipped_block(skipped)]
     if not orders:
         lines += ["", "Żadnej akcji nie da się teraz wykonać – nic nie zostanie zrobione."]
-    if needs_approval and not DRY_RUN:
+    if needs_approval:
         until = datetime.fromtimestamp(deadline, timezone.utc).strftime("%H:%M UTC")
         lines += ["", f"⏳ Czekam na decyzję do {until} ({APPROVAL_MINUTES} min). Bez akceptacji nic nie zostanie zrobione."]
     return "\n".join(lines)
@@ -531,27 +526,20 @@ def main():
     manual = [o for o in orders if o["kind"] not in AUTO_KINDS]
     deadline = time.time() + APPROVAL_MINUTES * 60
 
-    if DRY_RUN:
-        send(plan_text(plan, orders, skipped, deadline, bool(manual)))
-        for o in orders:
-            print("DRY RUN:", json.dumps({k: o[k] for k in ("kind", "coin", "is_buy", "sz", "px", "reduce_only", "lev", "stop_px")}))
-        return
     if not orders:
         send(plan_text(plan, orders, skipped, deadline, False))
         return
 
-    offset = None
+    offset, markup = None, None
     if manual:
         try:
             offset = flush_updates()
         except (TelegramError, RuntimeError) as e:
             alert(f"⚠️ <b>Rebalancing</b>: nie mogę odbierać przycisków z Telegrama ({esc(e)}) – nic nie wykonuję.")
             raise SystemExit(1) from None
-
-    markup = None
-    if manual:
         markup = {"inline_keyboard": [[{"text": "✅ Zatwierdź i wykonaj", "callback_data": f"ok:{plan['id']}"},
                                        {"text": "❌ Odrzuć", "callback_data": f"no:{plan['id']}"}]]}
+
     message_id = send(plan_text(plan, orders, skipped, deadline, bool(manual)), markup)
 
     skipped_auto = [s for s in skipped if s[0]["kind"] in AUTO_KINDS]
