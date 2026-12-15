@@ -1,21 +1,20 @@
 name: Telegram_Bots
 
-# Jeden workflow uruchamia po kolei skrypty 00-05 dwa razy dziennie: 09:15 i 20:15 czasu polskiego.
-# GitHub liczy cron wyłącznie w UTC, więc są 4 crony (letnie i zimowe), a job "gate" przepuszcza
-# tylko ten, który odpowiada aktualnemu przesunięciu Europe/Warsaw. Ręczne uruchomienie działa zawsze.
-# Kolejność: 00 Walory -> 01 Whale Wallet -> 02 Wallet Analysis -> 03 BTC Signal -> 04 BTC Charts -> 05 BTC Strefy.
+# Jeden workflow uruchamia po kolei skrypty 00-05 + 02_Wallet_Monitor_3h raz dziennie o 08:30 czasu polskiego.
+# GitHub liczy cron wyłącznie w UTC, więc są 2 crony (letni i zimowy), a job "gate" przepuszcza
+# tylko ten, który odpowiada aktualnemu przesunięciu Europe/Warsaw. Ręczne uruchomienie (lub workflow_dispatch) działa zawsze.
+# Kolejność: 00 Walory -> 01 Whale Wallet -> 02 Wallet Analysis -> 02 Wallet Monitor 3h -> 03 BTC Signal -> 04 BTC Charts -> 05 BTC Strefy.
 # Błąd jednego skryptu nie zatrzymuje pozostałych (run kończy się wtedy na czerwono).
 
 on:
   schedule:
-    - cron: "15 7 * * *"    # 07:15 UTC = 09:15 latem (CEST)
-    - cron: "15 8 * * *"    # 08:15 UTC = 09:15 zimą (CET)
-    - cron: "15 18 * * *"   # 18:15 UTC = 20:15 latem (CEST)
-    - cron: "15 19 * * *"   # 19:15 UTC = 20:15 zimą (CET)
+    - cron: "30 6 * * *"    # 06:30 UTC = 08:30 latem (CEST)
+    - cron: "30 7 * * *"    # 07:30 UTC = 08:30 zimą (CET)
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   gate:
@@ -33,7 +32,7 @@ jobs:
           offset=$(TZ=Europe/Warsaw date +%z)
           if [ "$EVENT" = "schedule" ]; then
             case "$offset|$SCHEDULE" in
-              "+0200|15 7 * * *"|"+0100|15 8 * * *"|"+0200|15 18 * * *"|"+0100|15 19 * * *") ;;
+              "+0200|30 6 * * *"|"+0100|30 7 * * *") ;;
               *) run=false ;;
             esac
           fi
@@ -54,9 +53,11 @@ jobs:
       TELEGRAM_THREAD_WALORY: ${{ vars.TELEGRAM_THREAD_WALORY }}
       TELEGRAM_THREAD_WHALE: ${{ vars.TELEGRAM_THREAD_WHALE }}
       TELEGRAM_THREAD_ANALYSIS: ${{ vars.TELEGRAM_THREAD_ANALYSIS }}
+      TELEGRAM_THREAD_BEST: ${{ vars.TELEGRAM_THREAD_BEST }}
       TELEGRAM_THREAD_SIGNAL: ${{ vars.TELEGRAM_THREAD_SIGNAL }}
       TELEGRAM_THREAD_WYKRESY: ${{ vars.TELEGRAM_THREAD_WYKRESY }}
       TELEGRAM_THREAD_STREFY: ${{ vars.TELEGRAM_THREAD_STREFY }}
+      WHALE_ADDRESS: ${{ vars.WHALE_ADDRESS }}
     steps:
       - uses: actions/checkout@v4
 
@@ -79,6 +80,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: python 02_Wallet_Analysis.py
 
+      - name: 02 Wallet Monitor 3h
+        if: ${{ !cancelled() }}
+        run: python 02_Wallet_Monitor_3h.py
+
       - name: 03 BTC Signal
         if: ${{ !cancelled() }}
         run: python 03_BTC_Signal.py
@@ -96,7 +101,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          for f in 01_Wallet_History.json 02_Analysis_History.json 03_BTC_History.json 05_Strefy_History.json; do
+          for f in 01_Wallet_History.json 02_Analysis_History.json 02_Wallet_History_3h.json 03_BTC_History.json 05_Strefy_History.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if git diff --staged --quiet; then
