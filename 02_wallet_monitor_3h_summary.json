@@ -1,62 +1,77 @@
 {
-  "BTC": {
-    "side": "SHORT",
-    "size": 62.47441,
-    "entry": 46196.0
-  },
-  "ETH": {
-    "side": "SHORT",
-    "size": 3337.6157,
-    "entry": 1443.57
-  },
-  "XRP": {
+  "xyz:ANT": {
     "side": "LONG",
-    "size": 9143540.0,
-    "entry": 0.860917
-  },
-  "HYPE": {
-    "side": "SHORT",
-    "size": 12753.9,
-    "entry": 60.5474
+    "size": 105835.79,
+    "entry": 122.5602
   },
   "xyz:XYZ100": {
     "side": "LONG",
-    "size": 516.8903,
+    "size": 497.5921,
     "entry": 26318.57
   },
   "xyz:NVDA": {
     "side": "SHORT",
-    "size": 88682.783,
-    "entry": 134.963
+    "size": 88881.712,
+    "entry": 134.939
   },
-  "xyz:AAPL": {
-    "side": "LONG",
-    "size": 22921.956,
-    "entry": 347.988
-  },
-  "xyz:GOOGL": {
+  "xyz:SKHX": {
     "side": "SHORT",
-    "size": 21342.179,
-    "entry": 280.816
-  },
-  "xyz:CL": {
-    "side": "SHORT",
-    "size": 62369.437,
-    "entry": 79.939
-  },
-  "xyz:EWY": {
-    "side": "SHORT",
-    "size": 16207.697,
-    "entry": 139.276
+    "size": 11877.515,
+    "entry": 872.219
   },
   "xyz:SP500": {
     "side": "SHORT",
     "size": 1148.282,
     "entry": 7016.172
   },
-  "xyz:ANT": {
+  "xyz:AAPL": {
     "side": "LONG",
-    "size": 107132.75,
-    "entry": 122.5579
+    "size": 22804.61,
+    "entry": 347.988
+  },
+  "XRP": {
+    "side": "LONG",
+    "size": 9143540.0,
+    "entry": 0.860672
+  },
+  "xyz:GOOGL": {
+    "side": "SHORT",
+    "size": 21416.92,
+    "entry": 280.774
+  },
+  "xyz:BRENTOIL": {
+    "side": "SHORT",
+    "size": 65751.13,
+    "entry": 84.0274
+  },
+  "xyz:CL": {
+    "side": "SHORT",
+    "size": 62380.309,
+    "entry": 79.939
+  },
+  "ETH": {
+    "side": "SHORT",
+    "size": 3253.894,
+    "entry": 1443.48
+  },
+  "xyz:GOLD": {
+    "side": "LONG",
+    "size": 833.6719,
+    "entry": 3694.86
+  },
+  "BTC": {
+    "side": "SHORT",
+    "size": 66.68464,
+    "entry": 46021.1
+  },
+  "xyz:META": {
+    "side": "SHORT",
+    "size": 3987.467,
+    "entry": 672.567
+  },
+  "xyz:EWY": {
+    "side": "SHORT",
+    "size": 15674.354,
+    "entry": 139.264
   }
 }
