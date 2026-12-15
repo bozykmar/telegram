@@ -45,7 +45,7 @@ SL_MARK = "0x5afe"                 # prefiks cloid zleceń stop założonych prz
 
 # ---------------- zasady bezpieczeństwa (do dostrojenia)
 AUTO_KINDS = set()                 # akcje wykonywane BEZ akceptacji, np. {"ZAMKNIJ", "SPRZEDAJ"}; puste = wszystko po akceptacji
-APPROVAL_MINUTES = 25              # tyle czeka na Twoją decyzję w Telegramie
+APPROVAL_MINUTES = 60              # tyle czeka na Twoją decyzję w Telegramie
 PLAN_MAX_AGE_MIN = 60              # starszego planu nie wykonujemy
 MAX_SLIPPAGE = 0.01                # zlecenia IOC z limitem: cena rynkowa ± 1%
 SL_SLIPPAGE = 0.05                 # zlecenie stop: najgorsza cena wykonania 5% za wyzwalaczem

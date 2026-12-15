@@ -21,7 +21,7 @@ TELEGRAM_CHAT_ID = need("TELEGRAM_CHAT_ID")
 TELEGRAM_THREAD = int(need("TELEGRAM_THREAD_BEST_SUMMARY"))
 
 HL_URL = "https://api.hyperliquid.xyz/info"
-STATE_FILE = "02_wallet_monitor_3h_summary.json"
+STATE_FILE = "02_Wallet_Monitor_3h_summary.json"
 PLAN_FILE = "02_Wallet_Monitor_Rebalance.json"
 DEXES = ("", "xyz")
 TELEGRAM_LIMIT = 3900
@@ -29,13 +29,14 @@ UNIFIED_MODES = ("unifiedAccount", "portfolioMargin")   # Spot i Perp to jedno w
 
 # ---------------- parametry strategii (do dostrojenia)
 TOP_N = 15                   # automatycznie śledzi 15 największych pozycji wieloryba
-CAPITAL_USE = 0.95           # jaka część kapitału jest rozdzielana jako margin
+CAPITAL_USE = 1.0            # jaka część kapitału jest rozdzielana jako margin
 MIN_NOTIONAL = 11.0          # min. wartość pozycji wymagana przez giełdę (~10 USD + zapas)
 MIN_ROUND_USD = 5.5          # poniżej $5.50 pomijamy DOKUP/SPRZEDAJ; $5.50-$11 zaokrąglamy do $11
 CHASE_MAX = 6.0              # wieloryb w zysku > 6% => nie goń ceny
 PARTIAL_MAX = 2.0            # 2-6% => wejście częściowe (50%)
-UNDERWATER_MAX = -6.0        # wieloryb pod wodą głębiej niż -6% => nie wchodź
-REBALANCE_BAND = 0.25        # nie korygujemy odchyleń mniejszych niż 25% celu
+UNDERWATER_FULL = -3.0       # -3%..2% => blisko wejścia wieloryba, wejście pełne (100%)
+UNDERWATER_MAX = -6.0        # -6%..-3% => wejście częściowe (50%); poniżej -6% => nie wchodź
+REBALANCE_BAND = 0.10        # nie korygujemy odchyleń mniejszych niż 10% celu
 LIQ_BUFFER = 0.5             # stop nie dalej niż 0.5 / lewar od ceny (połowa dystansu do likwidacji)
 DEFAULT_STOP = 0.06
 COIN_STOP = {                # bazowy dystans stopa od ceny wejścia (dostosuj do zmienności)
@@ -177,8 +178,10 @@ def entry_zone(edge):
         return 0.0, "⛔", f"cena uciekła ({edge:+.1f}% od wejścia wieloryba) – nie goń"
     if edge > PARTIAL_MAX:
         return 0.5, "🟡", f"cena nieco uciekła ({edge:+.1f}%) – wejście połową"
-    if edge >= UNDERWATER_MAX:
+    if edge >= UNDERWATER_FULL:
         return 1.0, "✅", f"cena w strefie wejścia ({edge:+.1f}% od wejścia wieloryba) – wejście pełne"
+    if edge >= UNDERWATER_MAX:
+        return 0.5, "🟡", f"wieloryb lekko pod wodą ({edge:+.1f}%) – wejście połową"
     return 0.0, "⛔", f"wieloryb mocno pod wodą ({edge:+.1f}%) – poczekaj na odbicie"
 
 
@@ -224,7 +227,7 @@ def analyze(whale, prev_state, targets, my_pos, my_equity, my_margin):
     baseline = not prev_state
     rows, plan_actions = [], []
 
-    # Wolny margin w limicie CAPITAL_USE (0.95) + margin zwolniony przez ZAMKNIJ/SPRZEDAJ
+    # Wolny margin w limicie CAPITAL_USE + margin zwolniony przez ZAMKNIJ/SPRZEDAJ
     free_margin = max(0.0, my_equity * CAPITAL_USE - my_margin)
     for coin, w in whale.items():
         mine = my_pos.get(coin)
@@ -254,9 +257,10 @@ def analyze(whale, prev_state, targets, my_pos, my_equity, my_margin):
                 change = "ℹ️ pierwszy odczyt"
             else:
                 change = "🆕 nowa u wieloryba"
-                if frac > 0:
-                    frac, zicon = 0.5, "🟡"
-                    reason = "nowa pozycja u wieloryba – wejście połową, resztę przy kolejnym raporcie, jeśli ją utrzyma"
+                if frac == 1.0:
+                    reason = f"nowa pozycja u wieloryba blisko wejścia ({edge:+.1f}%) – wejście pełne"
+                elif frac > 0:
+                    reason = f"nowa pozycja u wieloryba ({edge:+.1f}%) – wejście połową, resztę przy kolejnym raporcie, jeśli ją utrzyma"
         elif prev["side"] != w["side"]:
             change = "🔄 odwrócony kierunek"
             frac, zicon = 0.0, "⛔"

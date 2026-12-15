@@ -16,7 +16,7 @@ concurrency:
 jobs:
   summary:
     runs-on: ubuntu-latest
-    timeout-minutes: 45            # raport + do 25 min oczekiwania na Twoją akceptację
+    timeout-minutes: 80            # raport + do 60 min oczekiwania na Twoją akceptację
     steps:
       - uses: actions/checkout@v5
 
@@ -35,13 +35,13 @@ jobs:
           MY_ADDRESS: ${{ vars.MY_ADDRESS }}
         run: python 02_Wallet_Monitor_3h_summary.py
 
-      - name: Save 02_wallet_monitor_3h_summary.json
+      - name: Save 02_Wallet_Monitor_3h_summary.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add 02_wallet_monitor_3h_summary.json
+          git add 02_Wallet_Monitor_3h_summary.json
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update 02_wallet_monitor_3h_summary.json [skip ci]"
+            git commit -m "chore: update 02_Wallet_Monitor_3h_summary.json [skip ci]"
             for i in 1 2 3 4 5; do
               git pull --rebase origin "${{ github.ref_name }}" && git push && exit 0
               sleep $((i * 3))
