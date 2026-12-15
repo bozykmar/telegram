@@ -1,77 +1,77 @@
 {
-  "xyz:ANT": {
-    "side": "LONG",
-    "size": 105835.79,
-    "entry": 122.5602
-  },
-  "xyz:XYZ100": {
-    "side": "LONG",
-    "size": 497.5921,
-    "entry": 26318.57
-  },
   "xyz:NVDA": {
     "side": "SHORT",
-    "size": 88881.712,
-    "entry": 134.939
+    "size": 92244.131,
+    "entry": 133.754
   },
   "xyz:SKHX": {
     "side": "SHORT",
-    "size": 11877.515,
-    "entry": 872.219
+    "size": 11886.936,
+    "entry": 872.185
   },
-  "xyz:SP500": {
-    "side": "SHORT",
-    "size": 1148.282,
-    "entry": 7016.172
+  "xyz:ANT": {
+    "side": "LONG",
+    "size": 75347.33,
+    "entry": 122.5871
+  },
+  "xyz:XYZ100": {
+    "side": "LONG",
+    "size": 322.5574,
+    "entry": 26313.19
   },
   "xyz:AAPL": {
     "side": "LONG",
-    "size": 22789.564,
-    "entry": 347.988
+    "size": 22054.389,
+    "entry": 347.426
   },
   "XRP": {
     "side": "LONG",
-    "size": 9161540.0,
-    "entry": 0.860435
+    "size": 9034668.0,
+    "entry": 0.858004
   },
   "xyz:GOOGL": {
     "side": "SHORT",
-    "size": 21416.92,
-    "entry": 280.774
+    "size": 22274.163,
+    "entry": 279.782
   },
   "xyz:BRENTOIL": {
     "side": "SHORT",
-    "size": 65751.13,
-    "entry": 84.0274
+    "size": 65544.49,
+    "entry": 84.0267
   },
   "xyz:CL": {
     "side": "SHORT",
-    "size": 62380.309,
-    "entry": 79.939
+    "size": 62652.795,
+    "entry": 79.922
   },
   "ETH": {
     "side": "SHORT",
-    "size": 3253.894,
-    "entry": 1443.48
+    "size": 3298.7689,
+    "entry": 1439.85
   },
   "xyz:GOLD": {
     "side": "LONG",
-    "size": 833.6719,
-    "entry": 3694.86
+    "size": 1090.7336,
+    "entry": 3694.02
   },
-  "BTC": {
+  "xyz:SP500": {
     "side": "SHORT",
-    "size": 66.68464,
-    "entry": 46021.1
+    "size": 461.831,
+    "entry": 6999.079
   },
   "xyz:META": {
     "side": "SHORT",
-    "size": 3987.467,
-    "entry": 672.567
+    "size": 3458.98,
+    "entry": 672.518
   },
-  "xyz:EWY": {
-    "side": "SHORT",
-    "size": 15674.354,
-    "entry": 139.264
+  "xyz:TSLA": {
+    "side": "LONG",
+    "size": 5219.62,
+    "entry": 364.099
+  },
+  "SOL": {
+    "side": "LONG",
+    "size": 31763.61,
+    "entry": 55.7358
   }
 }
