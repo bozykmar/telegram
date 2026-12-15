@@ -1,53 +1,53 @@
 {
   "xyz:NVDA": {
     "side": "SHORT",
-    "size": 94613.413,
-    "entry": 133.446
+    "size": 95983.02,
+    "entry": 133.269
   },
   "xyz:SKHX": {
     "side": "SHORT",
-    "size": 11898.327,
-    "entry": 872.173
+    "size": 11924.045,
+    "entry": 872.163
   },
   "xyz:ANT": {
     "side": "LONG",
-    "size": 74828.94,
+    "size": 74207.86,
     "entry": 122.5946
   },
   "xyz:XYZ100": {
     "side": "LONG",
-    "size": 316.778,
+    "size": 304.9491,
     "entry": 26312.7
-  },
-  "xyz:AAPL": {
-    "side": "LONG",
-    "size": 20802.143,
-    "entry": 347.426
-  },
-  "XRP": {
-    "side": "LONG",
-    "size": 9046668.0,
-    "entry": 0.857777
-  },
-  "xyz:GOOGL": {
-    "side": "SHORT",
-    "size": 23543.064,
-    "entry": 279.011
-  },
-  "xyz:BRENTOIL": {
-    "side": "SHORT",
-    "size": 65784.35,
-    "entry": 84.0179
   },
   "xyz:SP500": {
     "side": "SHORT",
-    "size": 753.332,
-    "entry": 6979.471
+    "size": 1029.29,
+    "entry": 6966.69
+  },
+  "XRP": {
+    "side": "LONG",
+    "size": 9052668.0,
+    "entry": 0.85771
+  },
+  "xyz:AAPL": {
+    "side": "LONG",
+    "size": 20375.016,
+    "entry": 347.426
+  },
+  "xyz:GOOGL": {
+    "side": "SHORT",
+    "size": 23807.256,
+    "entry": 278.831
+  },
+  "xyz:BRENTOIL": {
+    "side": "SHORT",
+    "size": 66840.48,
+    "entry": 83.9839
   },
   "ETH": {
     "side": "SHORT",
-    "size": 3278.7689,
-    "entry": 1439.5
+    "size": 3266.7121,
+    "entry": 1439.14
   },
   "xyz:CL": {
     "side": "SHORT",
@@ -56,22 +56,22 @@
   },
   "xyz:GOLD": {
     "side": "LONG",
-    "size": 1091.6206,
-    "entry": 3694.06
+    "size": 1102.8545,
+    "entry": 3694.74
   },
   "xyz:META": {
     "side": "SHORT",
-    "size": 3510.534,
+    "size": 3493.343,
     "entry": 672.499
-  },
-  "xyz:TSLA": {
-    "side": "LONG",
-    "size": 5219.62,
-    "entry": 364.126
   },
   "SOL": {
     "side": "LONG",
-    "size": 32905.35,
-    "entry": 55.7249
+    "size": 35159.31,
+    "entry": 55.7415
+  },
+  "xyz:SILVER": {
+    "side": "SHORT",
+    "size": 44478.53,
+    "entry": 42.9774
   }
 }
