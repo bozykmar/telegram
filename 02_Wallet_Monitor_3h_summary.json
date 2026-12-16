@@ -1,77 +1,77 @@
 {
   "xyz:NVDA": {
     "side": "SHORT",
-    "size": 101458.28,
-    "entry": 132.535
-  },
-  "xyz:SKHX": {
-    "side": "SHORT",
-    "size": 11989.584,
-    "entry": 871.883
+    "size": 99833.574,
+    "entry": 132.34
   },
   "xyz:ANT": {
     "side": "LONG",
-    "size": 70460.23,
-    "entry": 122.6235
-  },
-  "xyz:SP500": {
-    "side": "SHORT",
-    "size": 1036.156,
-    "entry": 6966.633
-  },
-  "xyz:GOOGL": {
-    "side": "SHORT",
-    "size": 26235.994,
-    "entry": 277.465
+    "size": 67855.5,
+    "entry": 122.6758
   },
   "XRP": {
     "side": "LONG",
-    "size": 9052668.0,
-    "entry": 0.85771
+    "size": 9100668.0,
+    "entry": 0.857002
+  },
+  "xyz:GOOGL": {
+    "side": "SHORT",
+    "size": 25175.593,
+    "entry": 276.826
   },
   "xyz:AAPL": {
     "side": "LONG",
-    "size": 20215.474,
+    "size": 19648.93,
     "entry": 347.323
   },
   "ETH": {
     "side": "SHORT",
-    "size": 3587.2139,
-    "entry": 1436.27
+    "size": 4084.5792,
+    "entry": 1431.02
+  },
+  "xyz:SKHX": {
+    "side": "SHORT",
+    "size": 6236.578,
+    "entry": 872.004
   },
   "xyz:GOLD": {
     "side": "LONG",
-    "size": 1252.7443,
-    "entry": 3697.53
+    "size": 1397.0135,
+    "entry": 3696.52
+  },
+  "xyz:BRENTOIL": {
+    "side": "SHORT",
+    "size": 55418.65,
+    "entry": 83.8731
   },
   "xyz:CL": {
     "side": "SHORT",
     "size": 59644.503,
     "entry": 79.922
   },
-  "xyz:BRENTOIL": {
+  "xyz:SILVER": {
     "side": "SHORT",
-    "size": 52208.97,
-    "entry": 83.9838
+    "size": 99483.54,
+    "entry": 42.6323
+  },
+  "xyz:SP500": {
+    "side": "SHORT",
+    "size": 563.303,
+    "entry": 6966.633
   },
   "xyz:META": {
     "side": "SHORT",
-    "size": 3445.786,
-    "entry": 672.446
-  },
-  "xyz:SILVER": {
-    "side": "SHORT",
-    "size": 50598.22,
-    "entry": 42.9997
+    "size": 3465.703,
+    "entry": 671.28
   },
   "SOL": {
     "side": "LONG",
-    "size": 36568.76,
-    "entry": 55.7431
+    "size": 36669.49,
+    "entry": 55.7345
   },
   "ZEC": {
     "side": "LONG",
-    "size": 2713.74,
-    "entry": 686.1927
+    "size": 2900.16,
+    "entry": 680.2489
   }
 }
