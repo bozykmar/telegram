@@ -1,77 +1,77 @@
 {
   "xyz:XYZ100": {
     "side": "SHORT",
-    "size": 814.8721,
-    "entry": 26482.37
-  },
-  "xyz:SP500": {
-    "side": "SHORT",
-    "size": 2076.461,
-    "entry": 7015.707
-  },
-  "xyz:NVDA": {
-    "side": "SHORT",
-    "size": 89030.21,
-    "entry": 130.78
-  },
-  "ETH": {
-    "side": "SHORT",
-    "size": 7818.035,
-    "entry": 1392.92
-  },
-  "BTC": {
-    "side": "SHORT",
-    "size": 233.46334,
-    "entry": 44189.6
-  },
-  "xyz:GOOGL": {
-    "side": "SHORT",
-    "size": 33808.34,
-    "entry": 274.219
+    "size": 486.4891,
+    "entry": 27045.61
   },
   "xyz:ANT": {
     "side": "LONG",
-    "size": 46783.5,
-    "entry": 125.5994
+    "size": 86377.59,
+    "entry": 131.8339
   },
-  "xyz:GOLD": {
-    "side": "LONG",
-    "size": 1620.8048,
-    "entry": 3682.59
+  "BTC": {
+    "side": "SHORT",
+    "size": 245.75835,
+    "entry": 44666.8
+  },
+  "xyz:NVDA": {
+    "side": "SHORT",
+    "size": 73665.234,
+    "entry": 131.106
+  },
+  "xyz:GOOGL": {
+    "side": "SHORT",
+    "size": 33063.232,
+    "entry": 274.392
   },
   "xyz:AAPL": {
     "side": "LONG",
-    "size": 16291.05,
-    "entry": 347.228
+    "size": 16353.267,
+    "entry": 347.12
   },
   "XRP": {
     "side": "LONG",
-    "size": 6940336.0,
-    "entry": 0.855548
-  },
-  "xyz:SKHX": {
-    "side": "SHORT",
-    "size": 5276.468,
-    "entry": 873.531
+    "size": 6877731.0,
+    "entry": 0.855472
   },
   "xyz:CL": {
     "side": "SHORT",
-    "size": 60179.776,
-    "entry": 79.863
+    "size": 48670.619,
+    "entry": 79.866
   },
-  "xyz:SILVER": {
-    "side": "SHORT",
-    "size": 101355.88,
-    "entry": 42.5714
+  "xyz:TSLA": {
+    "side": "LONG",
+    "size": 8524.92,
+    "entry": 370.54
   },
-  "xyz:BRENTOIL": {
+  "xyz:SKHX": {
     "side": "SHORT",
-    "size": 34491.71,
-    "entry": 83.873
+    "size": 2349.206,
+    "entry": 883.314
   },
   "xyz:MU": {
     "side": "LONG",
-    "size": 3231.3,
-    "entry": 800.142
+    "size": 2590.55,
+    "entry": 803.736
+  },
+  "HYPE": {
+    "side": "SHORT",
+    "size": 32269.2,
+    "entry": 63.6779
+  },
+  "xyz:SP500": {
+    "side": "LONG",
+    "size": 263.341,
+    "entry": 7164.666
+  },
+  "xyz:GOLD": {
+    "side": "LONG",
+    "size": 501.4925,
+    "entry": 3679.46
+  },
+  "xyz:BRENTOIL": {
+    "side": "SHORT",
+    "size": 19685.41,
+    "entry": 83.8812
   }
 }
