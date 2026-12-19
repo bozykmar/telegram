@@ -1,77 +1,77 @@
 {
   "xyz:XYZ100": {
-    "side": "SHORT",
-    "size": 486.4891,
-    "entry": 27045.61
+    "side": "LONG",
+    "size": 1167.0293,
+    "entry": 27632.52
   },
   "xyz:ANT": {
     "side": "LONG",
-    "size": 86377.59,
-    "entry": 131.8339
+    "size": 146862.5,
+    "entry": 139.5596
+  },
+  "xyz:SP500": {
+    "side": "LONG",
+    "size": 2357.292,
+    "entry": 7275.527
   },
   "BTC": {
     "side": "SHORT",
-    "size": 245.75835,
-    "entry": 44666.8
-  },
-  "xyz:NVDA": {
-    "side": "SHORT",
-    "size": 73665.234,
-    "entry": 131.106
+    "size": 317.62979,
+    "entry": 45105.8
   },
   "xyz:GOOGL": {
     "side": "SHORT",
-    "size": 33063.232,
-    "entry": 274.392
+    "size": 32704.951,
+    "entry": 274.48
   },
-  "xyz:AAPL": {
-    "side": "LONG",
-    "size": 16353.267,
-    "entry": 347.12
+  "xyz:NVDA": {
+    "side": "SHORT",
+    "size": 55605.859,
+    "entry": 131.167
   },
   "XRP": {
     "side": "LONG",
-    "size": 6877731.0,
-    "entry": 0.855472
+    "size": 6827068.0,
+    "entry": 0.854852
+  },
+  "xyz:AAPL": {
+    "side": "LONG",
+    "size": 13881.521,
+    "entry": 347.103
   },
   "xyz:CL": {
     "side": "SHORT",
-    "size": 48670.619,
+    "size": 43032.743,
     "entry": 79.866
   },
   "xyz:TSLA": {
     "side": "LONG",
-    "size": 8524.92,
-    "entry": 370.54
+    "size": 8378.928,
+    "entry": 370.981
+  },
+  "ETH": {
+    "side": "SHORT",
+    "size": 2108.7543,
+    "entry": 1557.69
   },
   "xyz:SKHX": {
     "side": "SHORT",
-    "size": 2349.206,
-    "entry": 883.314
+    "size": 2403.199,
+    "entry": 884.042
   },
-  "xyz:MU": {
-    "side": "LONG",
-    "size": 2590.55,
-    "entry": 803.736
-  },
-  "HYPE": {
+  "xyz:SOXL": {
     "side": "SHORT",
-    "size": 32269.2,
-    "entry": 63.6779
-  },
-  "xyz:SP500": {
-    "side": "LONG",
-    "size": 263.341,
-    "entry": 7164.666
+    "size": 48397.6,
+    "entry": 39.617
   },
   "xyz:GOLD": {
     "side": "LONG",
-    "size": 501.4925,
-    "entry": 3679.46
+    "size": 549.681,
+    "entry": 3673.2
   },
-  "xyz:BRENTOIL": {
+  "xyz:TSM": {
     "side": "SHORT",
-    "size": 19685.41,
-    "entry": 83.8812
+    "size": 3787.514,
+    "entry": 330.801
   }
 }
