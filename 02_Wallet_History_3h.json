@@ -1,77 +1,77 @@
 {
-  "xyz:XYZ100": {
-    "side": "LONG",
-    "size": 1160.5089,
-    "entry": 27632.92
-  },
-  "xyz:ANT": {
-    "side": "LONG",
-    "size": 146862.5,
-    "entry": 139.5596
-  },
-  "xyz:SP500": {
-    "side": "LONG",
-    "size": 2357.1,
-    "entry": 7275.527
-  },
   "BTC": {
     "side": "SHORT",
-    "size": 225.85901,
-    "entry": 45105.8
+    "size": 294.27418,
+    "entry": 45223.5
+  },
+  "xyz:XYZ100": {
+    "side": "LONG",
+    "size": 296.216,
+    "entry": 27676.04
   },
   "xyz:GOOGL": {
     "side": "SHORT",
-    "size": 32715.787,
-    "entry": 274.484
+    "size": 27345.805,
+    "entry": 274.88
   },
   "xyz:NVDA": {
     "side": "SHORT",
-    "size": 51903.11,
-    "entry": 131.173
+    "size": 53929.689,
+    "entry": 132.638
+  },
+  "xyz:ANT": {
+    "side": "LONG",
+    "size": 36605.77,
+    "entry": 139.7185
   },
   "XRP": {
     "side": "LONG",
-    "size": 6797042.0,
-    "entry": 0.854736
-  },
-  "xyz:AAPL": {
-    "side": "LONG",
-    "size": 13832.59,
-    "entry": 347.103
-  },
-  "xyz:CL": {
-    "side": "SHORT",
-    "size": 43032.743,
-    "entry": 79.866
-  },
-  "xyz:TSLA": {
-    "side": "LONG",
-    "size": 8366.053,
-    "entry": 370.981
+    "size": 6649934.0,
+    "entry": 0.854485
   },
   "ETH": {
     "side": "SHORT",
-    "size": 1906.4537,
-    "entry": 1557.81
+    "size": 3267.1185,
+    "entry": 1529.09
   },
-  "xyz:SKHX": {
+  "xyz:SILVER": {
     "side": "SHORT",
-    "size": 2403.199,
-    "entry": 884.042
+    "size": 107587.54,
+    "entry": 42.9739
+  },
+  "xyz:AAPL": {
+    "side": "LONG",
+    "size": 12013.708,
+    "entry": 347.067
+  },
+  "xyz:TSLA": {
+    "side": "LONG",
+    "size": 8869.417,
+    "entry": 373.422
+  },
+  "xyz:CL": {
+    "side": "SHORT",
+    "size": 32282.591,
+    "entry": 79.88
   },
   "xyz:SOXL": {
     "side": "SHORT",
-    "size": 48507.94,
-    "entry": 39.9497
+    "size": 58657.17,
+    "entry": 42.1269
   },
-  "xyz:GOLD": {
+  "xyz:SP500": {
     "side": "LONG",
-    "size": 552.4192,
-    "entry": 3673.1
+    "size": 335.075,
+    "entry": 7283.069
   },
   "HYPE": {
     "side": "LONG",
-    "size": 27025.13,
-    "entry": 66.0219
+    "size": 23732.14,
+    "entry": 66.157
+  },
+  "xyz:MSFT": {
+    "side": "LONG",
+    "size": 3324.05,
+    "entry": 443.765
   }
 }
