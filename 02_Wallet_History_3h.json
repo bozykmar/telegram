@@ -1,77 +1,77 @@
 {
-  "BTC": {
-    "side": "SHORT",
-    "size": 178.04937,
-    "entry": 45359.1
-  },
   "xyz:XYZ100": {
     "side": "LONG",
-    "size": 268.9744,
-    "entry": 27615.49
-  },
-  "xyz:GOOGL": {
-    "side": "SHORT",
-    "size": 24519.438,
-    "entry": 276.981
-  },
-  "xyz:NVDA": {
-    "side": "SHORT",
-    "size": 50874.076,
-    "entry": 133.266
-  },
-  "ZEC": {
-    "side": "SHORT",
-    "size": 9234.39,
-    "entry": 684.1549
-  },
-  "XRP": {
-    "side": "LONG",
-    "size": 7721120.0,
-    "entry": 0.841481
+    "size": 822.1926,
+    "entry": 27784.57
   },
   "xyz:SP500": {
     "side": "LONG",
-    "size": 685.196,
-    "entry": 7296.725
+    "size": 1703.192,
+    "entry": 7358.19
   },
-  "xyz:SILVER": {
+  "xyz:NVDA": {
     "side": "SHORT",
-    "size": 104588.24,
-    "entry": 42.7971
+    "size": 54607.309,
+    "entry": 134.008
   },
-  "xyz:CL": {
+  "XRP": {
+    "side": "LONG",
+    "size": 9171213.0,
+    "entry": 0.831522
+  },
+  "BTC": {
     "side": "SHORT",
-    "size": 46591.594,
-    "entry": 81.327
+    "size": 145.24764,
+    "entry": 45723.6
   },
-  "xyz:AAPL": {
-    "side": "LONG",
-    "size": 10022.478,
-    "entry": 346.979
-  },
-  "xyz:TSLA": {
-    "side": "LONG",
-    "size": 7866.864,
-    "entry": 374.755
+  "xyz:GOOGL": {
+    "side": "SHORT",
+    "size": 22694.201,
+    "entry": 277.551
   },
   "xyz:ANT": {
     "side": "LONG",
-    "size": 20287.03,
-    "entry": 141.3879
+    "size": 27614.55,
+    "entry": 147.3719
+  },
+  "xyz:SILVER": {
+    "side": "SHORT",
+    "size": 101305.09,
+    "entry": 42.7915
+  },
+  "xyz:CL": {
+    "side": "SHORT",
+    "size": 47554.967,
+    "entry": 81.322
+  },
+  "xyz:AAPL": {
+    "side": "LONG",
+    "size": 9024.67,
+    "entry": 346.824
+  },
+  "xyz:TSLA": {
+    "side": "LONG",
+    "size": 7654.511,
+    "entry": 374.989
   },
   "xyz:SMSN": {
     "side": "SHORT",
-    "size": 19884.342,
-    "entry": 137.514
+    "size": 20685.183,
+    "entry": 137.464
+  },
+  "SOL": {
+    "side": "LONG",
+    "size": 40577.75,
+    "entry": 59.727
+  },
+  "HYPE": {
+    "side": "LONG",
+    "size": 30635.69,
+    "entry": 66.7254
   },
   "xyz:SPCX": {
     "side": "SHORT",
-    "size": 12345.53,
-    "entry": 150.2421
-  },
-  "xyz:DRAM": {
-    "side": "SHORT",
-    "size": 45376.5,
-    "entry": 40.48417
+    "size": 13277.73,
+    "entry": 150.869
   }
 }
