@@ -1,32 +1,32 @@
 {
   "xyz:XYZ100": {
     "side": "LONG",
-    "size": 899.4109,
-    "entry": 27808.09
+    "size": 904.8769,
+    "entry": 27808.49
   },
   "xyz:SP500": {
     "side": "LONG",
     "size": 2318.722,
     "entry": 7383.261
   },
-  "XRP": {
-    "side": "LONG",
-    "size": 9148479.0,
-    "entry": 0.831403
-  },
   "xyz:NVDA": {
     "side": "SHORT",
-    "size": 53019.89,
-    "entry": 134.021
+    "size": 53055.246,
+    "entry": 134.026
+  },
+  "XRP": {
+    "side": "LONG",
+    "size": 9113710.0,
+    "entry": 0.831326
   },
   "xyz:GOOGL": {
     "side": "SHORT",
-    "size": 22017.447,
+    "size": 22000.38,
     "entry": 277.556
   },
   "xyz:ANT": {
     "side": "LONG",
-    "size": 36071.67,
+    "size": 35797.0,
     "entry": 150.3631
   },
   "xyz:SILVER": {
@@ -34,15 +34,15 @@
     "size": 98701.44,
     "entry": 42.7915
   },
+  "SOL": {
+    "side": "LONG",
+    "size": 63991.9,
+    "entry": 60.2671
+  },
   "xyz:CL": {
     "side": "SHORT",
     "size": 47554.967,
     "entry": 81.322
-  },
-  "SOL": {
-    "side": "LONG",
-    "size": 61838.19,
-    "entry": 60.2904
   },
   "xyz:AAPL": {
     "side": "LONG",
