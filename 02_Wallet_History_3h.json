@@ -1,77 +1,77 @@
 {
-  "xyz:XYZ100": {
-    "side": "LONG",
-    "size": 472.4087,
-    "entry": 27786.38
-  },
   "BTC": {
     "side": "SHORT",
-    "size": 264.60043,
-    "entry": 49222.4
+    "size": 298.02268,
+    "entry": 49126.2
   },
   "xyz:SP500": {
     "side": "LONG",
-    "size": 1701.181,
-    "entry": 7386.117
+    "size": 1619.234,
+    "entry": 7394.342
+  },
+  "xyz:XYZ100": {
+    "side": "LONG",
+    "size": 399.6962,
+    "entry": 27797.68
   },
   "xyz:NVDA": {
     "side": "SHORT",
-    "size": 66389.651,
-    "entry": 135.463
+    "size": 71205.695,
+    "entry": 135.916
+  },
+  "xyz:DRAM": {
+    "side": "SHORT",
+    "size": 224221.4,
+    "entry": 40.09677
   },
   "xyz:GOLD": {
     "side": "SHORT",
-    "size": 1866.693,
-    "entry": 3610.61
-  },
-  "XRP": {
-    "side": "LONG",
-    "size": 8507998.0,
-    "entry": 0.831326
-  },
-  "xyz:GOOGL": {
-    "side": "SHORT",
-    "size": 21742.486,
-    "entry": 277.585
+    "size": 1895.3616,
+    "entry": 3610.46
   },
   "xyz:ANT": {
     "side": "LONG",
-    "size": 38838.31,
-    "entry": 151.2237
+    "size": 40256.24,
+    "entry": 151.5521
+  },
+  "XRP": {
+    "side": "LONG",
+    "size": 8084439.0,
+    "entry": 0.831194
+  },
+  "xyz:GOOGL": {
+    "side": "SHORT",
+    "size": 20782.064,
+    "entry": 277.647
   },
   "xyz:CL": {
     "side": "SHORT",
-    "size": 57202.137,
-    "entry": 81.108
+    "size": 58608.219,
+    "entry": 81.068
   },
   "xyz:SILVER": {
     "side": "SHORT",
-    "size": 98701.44,
-    "entry": 42.7915
+    "size": 90313.74,
+    "entry": 42.789
   },
   "SOL": {
     "side": "LONG",
-    "size": 62556.28,
-    "entry": 60.2464
+    "size": 59965.67,
+    "entry": 60.2432
   },
   "xyz:AAPL": {
     "side": "LONG",
-    "size": 8657.356,
-    "entry": 346.501
-  },
-  "xyz:BRENTOIL": {
-    "side": "SHORT",
-    "size": 26970.31,
-    "entry": 87.8511
-  },
-  "xyz:TSLA": {
-    "side": "LONG",
-    "size": 6066.44,
-    "entry": 374.998
+    "size": 8730.771,
+    "entry": 346.389
   },
   "xyz:SPCX": {
     "side": "SHORT",
-    "size": 13401.1,
-    "entry": 151.2247
+    "size": 16672.54,
+    "entry": 151.9058
+  },
+  "xyz:BRENTOIL": {
+    "side": "SHORT",
+    "size": 26972.35,
+    "entry": 87.8511
   }
 }
