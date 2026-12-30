@@ -1,77 +1,77 @@
 {
   "BTC": {
     "side": "SHORT",
-    "size": 298.02268,
-    "entry": 49126.2
-  },
-  "xyz:SP500": {
-    "side": "LONG",
-    "size": 1619.234,
-    "entry": 7394.342
+    "size": 279.41716,
+    "entry": 49031.2
   },
   "xyz:XYZ100": {
     "side": "LONG",
-    "size": 399.6962,
-    "entry": 27797.68
+    "size": 391.0924,
+    "entry": 27790.1
   },
   "xyz:NVDA": {
     "side": "SHORT",
-    "size": 71205.695,
-    "entry": 135.916
+    "size": 76060.74,
+    "entry": 136.242
   },
-  "xyz:DRAM": {
-    "side": "SHORT",
-    "size": 224221.4,
-    "entry": 40.09677
+  "xyz:SP500": {
+    "side": "LONG",
+    "size": 1413.525,
+    "entry": 7393.864
   },
   "xyz:GOLD": {
     "side": "SHORT",
-    "size": 1895.3616,
-    "entry": 3610.46
+    "size": 2374.5968,
+    "entry": 3597.51
   },
   "xyz:ANT": {
     "side": "LONG",
-    "size": 40256.24,
-    "entry": 151.5521
-  },
-  "XRP": {
-    "side": "LONG",
-    "size": 8084439.0,
-    "entry": 0.831194
+    "size": 50870.41,
+    "entry": 151.8135
   },
   "xyz:GOOGL": {
     "side": "SHORT",
-    "size": 20782.064,
-    "entry": 277.647
+    "size": 20927.855,
+    "entry": 278.005
+  },
+  "XRP": {
+    "side": "LONG",
+    "size": 7749539.0,
+    "entry": 0.831071
+  },
+  "xyz:DRAM": {
+    "side": "SHORT",
+    "size": 140942.3,
+    "entry": 39.6723
   },
   "xyz:CL": {
     "side": "SHORT",
-    "size": 58608.219,
-    "entry": 81.068
+    "size": 61040.299,
+    "entry": 80.962
   },
   "xyz:SILVER": {
     "side": "SHORT",
-    "size": 90313.74,
+    "size": 87140.5,
     "entry": 42.789
   },
   "SOL": {
     "side": "LONG",
-    "size": 59965.67,
-    "entry": 60.2432
+    "size": 54845.66,
+    "entry": 60.2391
   },
   "xyz:AAPL": {
     "side": "LONG",
-    "size": 8730.771,
-    "entry": 346.389
+    "size": 8885.207,
+    "entry": 346.289
   },
-  "xyz:SPCX": {
+  "ETH": {
     "side": "SHORT",
-    "size": 16672.54,
-    "entry": 151.9058
+    "size": 1908.3109,
+    "entry": 1560.19
   },
   "xyz:BRENTOIL": {
     "side": "SHORT",
-    "size": 26972.35,
-    "entry": 87.8511
+    "size": 35530.82,
+    "entry": 87.657
   }
 }

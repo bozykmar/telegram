@@ -1,6 +1,5 @@
 {
   "0x936cf4fb95c30ce83f658b5bbb247e4bb381bb0f": {
-    "2026-11-30": {},
     "2026-12-01": {},
     "2026-12-02": {},
     "2026-12-03": {},
@@ -29,441 +28,10 @@
     "2026-12-26": {},
     "2026-12-27": {},
     "2026-12-28": {},
-    "2026-12-29": {}
+    "2026-12-29": {},
+    "2026-12-30": {}
   },
   "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00": {
-    "2026-11-30": {
-      "ETH": {
-        "direction": "SHORT",
-        "val": 22553625.67029,
-        "mark_px": 1636.7
-      },
-      "BTC": {
-        "direction": "SHORT",
-        "val": 14342860.7023,
-        "mark_px": 58669.99999999999
-      },
-      "SOL": {
-        "direction": "SHORT",
-        "val": 13291137.62639,
-        "mark_px": 70.967
-      },
-      "ZEC": {
-        "direction": "SHORT",
-        "val": 7781824.132,
-        "mark_px": 774.92
-      },
-      "HYPE": {
-        "direction": "SHORT",
-        "val": 4281746.22841,
-        "mark_px": 64.631
-      },
-      "PUMP": {
-        "direction": "SHORT",
-        "val": 2416409.691193,
-        "mark_px": 0.002663
-      },
-      "TRX": {
-        "direction": "LONG",
-        "val": 2162560.09112,
-        "mark_px": 0.29458
-      },
-      "DOGE": {
-        "direction": "SHORT",
-        "val": 2045821.286925,
-        "mark_px": 0.057935
-      },
-      "VVV": {
-        "direction": "SHORT",
-        "val": 1361088.84793,
-        "mark_px": 23.303
-      },
-      "CASHCAT": {
-        "direction": "SHORT",
-        "val": 1244953.229177,
-        "mark_px": 0.058303
-      },
-      "kPEPE": {
-        "direction": "SHORT",
-        "val": 912534.023226,
-        "mark_px": 0.003486
-      },
-      "XPL": {
-        "direction": "SHORT",
-        "val": 882244.492023,
-        "mark_px": 0.045013000000000004
-      },
-      "PAXG": {
-        "direction": "LONG",
-        "val": 880044.367616,
-        "mark_px": 3619.556
-      },
-      "WLFI": {
-        "direction": "LONG",
-        "val": 768612.815309,
-        "mark_px": 0.013120999999999999
-      },
-      "NEAR": {
-        "direction": "SHORT",
-        "val": 763505.48939,
-        "mark_px": 2.9701
-      },
-      "WLD": {
-        "direction": "SHORT",
-        "val": 679760.81512,
-        "mark_px": 0.24095
-      },
-      "VIRTUAL": {
-        "direction": "SHORT",
-        "val": 666617.272416,
-        "mark_px": 0.35064
-      },
-      "UNI": {
-        "direction": "SHORT",
-        "val": 566449.96581,
-        "mark_px": 4.661099999999999
-      },
-      "TAO": {
-        "direction": "SHORT",
-        "val": 561345.01155,
-        "mark_px": 179.61
-      },
-      "BNB": {
-        "direction": "LONG",
-        "val": 500144.48542,
-        "mark_px": 548.62
-      },
-      "LTC": {
-        "direction": "SHORT",
-        "val": 487947.88482,
-        "mark_px": 43.206999999999994
-      },
-      "TRUMP": {
-        "direction": "LONG",
-        "val": 485226.636489,
-        "mark_px": 0.73773
-      },
-      "LINK": {
-        "direction": "SHORT",
-        "val": 471241.5624,
-        "mark_px": 9.0777
-      },
-      "CRV": {
-        "direction": "SHORT",
-        "val": 440866.8432,
-        "mark_px": 0.1692
-      },
-      "kBONK": {
-        "direction": "SHORT",
-        "val": 383439.571288,
-        "mark_px": 0.0020919999999999997
-      },
-      "ARB": {
-        "direction": "LONG",
-        "val": 381487.69144,
-        "mark_px": 0.10930000000000001
-      },
-      "JUP": {
-        "direction": "LONG",
-        "val": 349636.20424,
-        "mark_px": 0.24295999999999998
-      },
-      "ASTER": {
-        "direction": "SHORT",
-        "val": 346981.481,
-        "mark_px": 0.46970000000000006
-      },
-      "TIA": {
-        "direction": "SHORT",
-        "val": 325683.9048,
-        "mark_px": 0.32075000000000004
-      },
-      "SUI": {
-        "direction": "LONG",
-        "val": 318021.45095,
-        "mark_px": 0.6515000000000001
-      },
-      "POPCAT": {
-        "direction": "SHORT",
-        "val": 298439.86524,
-        "mark_px": 0.026940000000000002
-      },
-      "MET": {
-        "direction": "SHORT",
-        "val": 284853.96702,
-        "mark_px": 0.16842
-      },
-      "LDO": {
-        "direction": "SHORT",
-        "val": 253375.515018,
-        "mark_px": 0.23427000000000003
-      },
-      "AVAX": {
-        "direction": "SHORT",
-        "val": 237466.604384,
-        "mark_px": 6.4144
-      },
-      "PENGU": {
-        "direction": "SHORT",
-        "val": 231744.5787,
-        "mark_px": 0.004353
-      },
-      "WIF": {
-        "direction": "SHORT",
-        "val": 219497.71841,
-        "mark_px": 0.13721
-      },
-      "ENA": {
-        "direction": "SHORT",
-        "val": 176473.70958,
-        "mark_px": 0.099505
-      },
-      "SEI": {
-        "direction": "SHORT",
-        "val": 172674.916248,
-        "mark_px": 0.036264
-      },
-      "STRK": {
-        "direction": "LONG",
-        "val": 161286.340138,
-        "mark_px": 0.02891
-      },
-      "LIT": {
-        "direction": "SHORT",
-        "val": 159602.5542,
-        "mark_px": 2.8027
-      },
-      "AAVE": {
-        "direction": "SHORT",
-        "val": 151817.9495,
-        "mark_px": 93.60499999999999
-      },
-      "MORPHO": {
-        "direction": "LONG",
-        "val": 149802.59902,
-        "mark_px": 1.5118
-      },
-      "2Z": {
-        "direction": "LONG",
-        "val": 141243.966088,
-        "mark_px": 0.016454
-      },
-      "SNX": {
-        "direction": "LONG",
-        "val": 128465.669484,
-        "mark_px": 0.14037
-      },
-      "GRASS": {
-        "direction": "SHORT",
-        "val": 126355.84896,
-        "mark_px": 0.3538
-      },
-      "BCH": {
-        "direction": "SHORT",
-        "val": 121663.6072,
-        "mark_px": 209.2
-      },
-      "XRP": {
-        "direction": "SHORT",
-        "val": 121485.0115,
-        "mark_px": 0.9300999999999999
-      },
-      "XLM": {
-        "direction": "LONG",
-        "val": 117346.863,
-        "mark_px": 0.12196
-      },
-      "EIGEN": {
-        "direction": "SHORT",
-        "val": 110439.123686,
-        "mark_px": 0.09970000000000001
-      },
-      "ADA": {
-        "direction": "SHORT",
-        "val": 98184.8931,
-        "mark_px": 0.1437
-      },
-      "PONS": {
-        "direction": "SHORT",
-        "val": 95618.4716,
-        "mark_px": 0.11665
-      },
-      "MELANIA": {
-        "direction": "LONG",
-        "val": 95044.334313,
-        "mark_px": 0.047470000000000005
-      },
-      "ONDO": {
-        "direction": "LONG",
-        "val": 78891.17254,
-        "mark_px": 0.27347
-      },
-      "FARTCOIN": {
-        "direction": "LONG",
-        "val": 78362.749296,
-        "mark_px": 0.07955999999999999
-      },
-      "AVNT": {
-        "direction": "SHORT",
-        "val": 67923.031239,
-        "mark_px": 0.061299000000000006
-      },
-      "GRAM": {
-        "direction": "SHORT",
-        "val": 57122.373,
-        "mark_px": 0.957
-      },
-      "MON": {
-        "direction": "LONG",
-        "val": 53205.379052,
-        "mark_px": 0.009000999999999999
-      },
-      "USELESS": {
-        "direction": "LONG",
-        "val": 49481.459914,
-        "mark_px": 0.079942
-      },
-      "ATOM": {
-        "direction": "LONG",
-        "val": 46775.5431,
-        "mark_px": 1.157
-      },
-      "PYTH": {
-        "direction": "SHORT",
-        "val": 38764.951505,
-        "mark_px": 0.044611
-      },
-      "APT": {
-        "direction": "SHORT",
-        "val": 34319.823177,
-        "mark_px": 0.3781
-      },
-      "kFLOKI": {
-        "direction": "LONG",
-        "val": 31827.63591,
-        "mark_px": 0.015974000000000002
-      },
-      "STBL": {
-        "direction": "LONG",
-        "val": 31561.421568,
-        "mark_px": 0.019164
-      },
-      "SPX": {
-        "direction": "LONG",
-        "val": 26760.4697,
-        "mark_px": 0.269
-      },
-      "ZRO": {
-        "direction": "LONG",
-        "val": 6705.47808,
-        "mark_px": 1.0864
-      },
-      "AIXBT": {
-        "direction": "SHORT",
-        "val": 6486.63262,
-        "mark_px": 0.01222
-      },
-      "GRIFFAIN": {
-        "direction": "SHORT",
-        "val": 35.947415,
-        "mark_px": 0.010169
-      },
-      "PURR": {
-        "direction": "LONG",
-        "val": 8.748421,
-        "mark_px": 0.072301
-      },
-      "MOODENG": {
-        "direction": "LONG",
-        "val": 6.99083,
-        "mark_px": 0.028534
-      },
-      "KAITO": {
-        "direction": "LONG",
-        "val": 3.87375,
-        "mark_px": 0.15495
-      },
-      "ETHFI": {
-        "direction": "LONG",
-        "val": 3.7341,
-        "mark_px": 0.41490000000000005
-      },
-      "CHIP": {
-        "direction": "LONG",
-        "val": 3.684912,
-        "mark_px": 0.027916
-      },
-      "GOAT": {
-        "direction": "LONG",
-        "val": 2.746224,
-        "mark_px": 0.011736000000000002
-      },
-      "BERA": {
-        "direction": "LONG",
-        "val": 2.673036,
-        "mark_px": 0.07244
-      },
-      "INJ": {
-        "direction": "SHORT",
-        "val": 2.35432,
-        "mark_px": 5.8858
-      },
-      "BOME": {
-        "direction": "SHORT",
-        "val": 2.352966,
-        "mark_px": 0.00046199999999999995
-      },
-      "kSHIB": {
-        "direction": "SHORT",
-        "val": 2.118168,
-        "mark_px": 0.0036269999999999996
-      },
-      "PNUT": {
-        "direction": "SHORT",
-        "val": 1.320135,
-        "mark_px": 0.026350000000000002
-      },
-      "STX": {
-        "direction": "SHORT",
-        "val": 1.055627,
-        "mark_px": 0.25747000000000003
-      },
-      "ZORA": {
-        "direction": "LONG",
-        "val": 0.608125,
-        "mark_px": 0.004375
-      },
-      "TURBO": {
-        "direction": "LONG",
-        "val": 0.48621,
-        "mark_px": 0.00057
-      },
-      "0G": {
-        "direction": "LONG",
-        "val": 0.30756,
-        "mark_px": 0.10252
-      },
-      "LAYER": {
-        "direction": "LONG",
-        "val": 0.250764,
-        "mark_px": 0.041794
-      },
-      "USUAL": {
-        "direction": "LONG",
-        "val": 0.201072,
-        "mark_px": 0.01136
-      },
-      "SOPH": {
-        "direction": "LONG",
-        "val": 0.099904,
-        "mark_px": 0.0008920000000000001
-      },
-      "ME": {
-        "direction": "LONG",
-        "val": 0.068586,
-        "mark_px": 0.032659999999999995
-      }
-    },
     "2026-12-01": {
       "ETH": {
         "direction": "SHORT",
@@ -12856,16 +12424,431 @@
         "val": 0.057435,
         "mark_px": 0.02735
       }
+    },
+    "2026-12-30": {
+      "BTC": {
+        "direction": "SHORT",
+        "val": 22739123.52306,
+        "mark_px": 48929.0
+      },
+      "ETH": {
+        "direction": "SHORT",
+        "val": 20632558.89336,
+        "mark_px": 1583.7
+      },
+      "SOL": {
+        "direction": "SHORT",
+        "val": 16791342.31368,
+        "mark_px": 60.20400000000001
+      },
+      "ZEC": {
+        "direction": "SHORT",
+        "val": 7891754.9984,
+        "mark_px": 958.88
+      },
+      "PUMP": {
+        "direction": "SHORT",
+        "val": 3266939.567012,
+        "mark_px": 0.0034809999999999997
+      },
+      "DOGE": {
+        "direction": "SHORT",
+        "val": 2303974.28455,
+        "mark_px": 0.046702
+      },
+      "ENA": {
+        "direction": "SHORT",
+        "val": 2213703.29459,
+        "mark_px": 0.125005
+      },
+      "VVV": {
+        "direction": "SHORT",
+        "val": 1744655.4253,
+        "mark_px": 36.035
+      },
+      "LTC": {
+        "direction": "SHORT",
+        "val": 1252450.35936,
+        "mark_px": 40.032
+      },
+      "kPEPE": {
+        "direction": "SHORT",
+        "val": 1043268.088776,
+        "mark_px": 0.003884
+      },
+      "TRX": {
+        "direction": "LONG",
+        "val": 1040384.35056,
+        "mark_px": 0.28663
+      },
+      "XPL": {
+        "direction": "SHORT",
+        "val": 895852.4916,
+        "mark_px": 0.025651999999999998
+      },
+      "LIT": {
+        "direction": "SHORT",
+        "val": 890228.43,
+        "mark_px": 2.2995
+      },
+      "UNI": {
+        "direction": "SHORT",
+        "val": 774177.37452,
+        "mark_px": 4.799099999999999
+      },
+      "TIA": {
+        "direction": "SHORT",
+        "val": 651582.738558,
+        "mark_px": 0.24706999999999998
+      },
+      "CASHCAT": {
+        "direction": "SHORT",
+        "val": 643783.872459,
+        "mark_px": 0.045409
+      },
+      "NEAR": {
+        "direction": "SHORT",
+        "val": 628529.50187,
+        "mark_px": 2.4443
+      },
+      "PAXG": {
+        "direction": "LONG",
+        "val": 615143.9967,
+        "mark_px": 3533.3
+      },
+      "TAO": {
+        "direction": "SHORT",
+        "val": 598898.931402,
+        "mark_px": 157.551
+      },
+      "VIRTUAL": {
+        "direction": "SHORT",
+        "val": 561268.19511,
+        "mark_px": 0.30898
+      },
+      "ASTER": {
+        "direction": "SHORT",
+        "val": 497479.15632,
+        "mark_px": 0.39246000000000003
+      },
+      "XRP": {
+        "direction": "SHORT",
+        "val": 447376.803879,
+        "mark_px": 0.753803
+      },
+      "CRV": {
+        "direction": "SHORT",
+        "val": 440007.220688,
+        "mark_px": 0.13593999999999998
+      },
+      "WLD": {
+        "direction": "LONG",
+        "val": 417401.545,
+        "mark_px": 0.25276
+      },
+      "AAVE": {
+        "direction": "SHORT",
+        "val": 416623.0143,
+        "mark_px": 94.52999999999999
+      },
+      "SPX": {
+        "direction": "SHORT",
+        "val": 399593.371557,
+        "mark_px": 0.26716999999999996
+      },
+      "kBONK": {
+        "direction": "SHORT",
+        "val": 396833.520723,
+        "mark_px": 0.001977
+      },
+      "MET": {
+        "direction": "SHORT",
+        "val": 327607.94794,
+        "mark_px": 0.16837
+      },
+      "HYPE": {
+        "direction": "SHORT",
+        "val": 302957.4196,
+        "mark_px": 65.197
+      },
+      "ADA": {
+        "direction": "SHORT",
+        "val": 258639.75686,
+        "mark_px": 0.12538
+      },
+      "JUP": {
+        "direction": "LONG",
+        "val": 238816.03587,
+        "mark_px": 0.19601
+      },
+      "AVAX": {
+        "direction": "LONG",
+        "val": 234160.700256,
+        "mark_px": 5.6132
+      },
+      "PENGU": {
+        "direction": "SHORT",
+        "val": 231177.32492,
+        "mark_px": 0.0035240000000000002
+      },
+      "SUI": {
+        "direction": "SHORT",
+        "val": 212172.67764,
+        "mark_px": 0.5572
+      },
+      "LDO": {
+        "direction": "SHORT",
+        "val": 205989.832575,
+        "mark_px": 0.22665000000000002
+      },
+      "TRUMP": {
+        "direction": "LONG",
+        "val": 191736.653706,
+        "mark_px": 0.77381
+      },
+      "ZRO": {
+        "direction": "SHORT",
+        "val": 177002.814678,
+        "mark_px": 0.5606199999999999
+      },
+      "WLFI": {
+        "direction": "SHORT",
+        "val": 174606.143481,
+        "mark_px": 0.006633
+      },
+      "EIGEN": {
+        "direction": "SHORT",
+        "val": 172224.774865,
+        "mark_px": 0.0671
+      },
+      "LINK": {
+        "direction": "LONG",
+        "val": 169687.17117,
+        "mark_px": 7.5272999999999985
+      },
+      "GRAM": {
+        "direction": "SHORT",
+        "val": 166465.29294,
+        "mark_px": 0.6898200000000001
+      },
+      "BCH": {
+        "direction": "SHORT",
+        "val": 156744.677904,
+        "mark_px": 185.032
+      },
+      "WIF": {
+        "direction": "SHORT",
+        "val": 147588.95925,
+        "mark_px": 0.11835000000000001
+      },
+      "MELANIA": {
+        "direction": "LONG",
+        "val": 140574.612568,
+        "mark_px": 0.04238
+      },
+      "AVNT": {
+        "direction": "SHORT",
+        "val": 131786.365356,
+        "mark_px": 0.049197
+      },
+      "GRASS": {
+        "direction": "SHORT",
+        "val": 129385.307134,
+        "mark_px": 0.33674000000000004
+      },
+      "ONDO": {
+        "direction": "LONG",
+        "val": 123481.2978,
+        "mark_px": 0.1459
+      },
+      "BNB": {
+        "direction": "SHORT",
+        "val": 112080.93702,
+        "mark_px": 461.17199999999997
+      },
+      "SEI": {
+        "direction": "SHORT",
+        "val": 95055.248879,
+        "mark_px": 0.029819000000000002
+      },
+      "STRK": {
+        "direction": "SHORT",
+        "val": 93779.394012,
+        "mark_px": 0.07148
+      },
+      "PONS": {
+        "direction": "SHORT",
+        "val": 90879.77718,
+        "mark_px": 0.12006
+      },
+      "XLM": {
+        "direction": "LONG",
+        "val": 81762.57099,
+        "mark_px": 0.10938999999999999
+      },
+      "ARB": {
+        "direction": "LONG",
+        "val": 76784.112288,
+        "mark_px": 0.09672
+      },
+      "2Z": {
+        "direction": "LONG",
+        "val": 65141.273026,
+        "mark_px": 0.012673
+      },
+      "POPCAT": {
+        "direction": "SHORT",
+        "val": 64574.35677,
+        "mark_px": 0.02541
+      },
+      "SNX": {
+        "direction": "LONG",
+        "val": 58559.508286,
+        "mark_px": 0.11698999999999998
+      },
+      "kFLOKI": {
+        "direction": "SHORT",
+        "val": 44918.544556,
+        "mark_px": 0.014687
+      },
+      "USELESS": {
+        "direction": "LONG",
+        "val": 29019.16908,
+        "mark_px": 0.11198
+      },
+      "AIXBT": {
+        "direction": "SHORT",
+        "val": 28142.48951,
+        "mark_px": 0.010631
+      },
+      "MON": {
+        "direction": "LONG",
+        "val": 26933.25294,
+        "mark_px": 0.009524
+      },
+      "APT": {
+        "direction": "LONG",
+        "val": 13945.980816,
+        "mark_px": 0.3312
+      },
+      "PYTH": {
+        "direction": "LONG",
+        "val": 8881.877202,
+        "mark_px": 0.039413
+      },
+      "STBL": {
+        "direction": "SHORT",
+        "val": 7265.438028,
+        "mark_px": 0.013552999999999999
+      },
+      "ATOM": {
+        "direction": "SHORT",
+        "val": 6900.341473,
+        "mark_px": 0.9253000000000001
+      },
+      "MORPHO": {
+        "direction": "LONG",
+        "val": 6537.25632,
+        "mark_px": 1.4852
+      },
+      "FARTCOIN": {
+        "direction": "LONG",
+        "val": 5916.061404,
+        "mark_px": 0.06732
+      },
+      "PURR": {
+        "direction": "LONG",
+        "val": 8.654041,
+        "mark_px": 0.071521
+      },
+      "MOODENG": {
+        "direction": "LONG",
+        "val": 5.90401,
+        "mark_px": 0.024098
+      },
+      "ETHFI": {
+        "direction": "LONG",
+        "val": 2.99097,
+        "mark_px": 0.33233
+      },
+      "CHIP": {
+        "direction": "LONG",
+        "val": 2.801832,
+        "mark_px": 0.021226000000000002
+      },
+      "KAITO": {
+        "direction": "LONG",
+        "val": 2.76325,
+        "mark_px": 0.11053
+      },
+      "BERA": {
+        "direction": "LONG",
+        "val": 2.633184,
+        "mark_px": 0.07136
+      },
+      "GOAT": {
+        "direction": "LONG",
+        "val": 2.337894,
+        "mark_px": 0.009991
+      },
+      "BOME": {
+        "direction": "SHORT",
+        "val": 2.29185,
+        "mark_px": 0.00045000000000000004
+      },
+      "INJ": {
+        "direction": "SHORT",
+        "val": 2.0178,
+        "mark_px": 5.044499999999999
+      },
+      "kSHIB": {
+        "direction": "SHORT",
+        "val": 1.781784,
+        "mark_px": 0.003051
+      },
+      "STX": {
+        "direction": "SHORT",
+        "val": 0.725823,
+        "mark_px": 0.17703000000000002
+      },
+      "ZORA": {
+        "direction": "LONG",
+        "val": 0.513049,
+        "mark_px": 0.003691
+      },
+      "TURBO": {
+        "direction": "LONG",
+        "val": 0.38385,
+        "mark_px": 0.00045000000000000004
+      },
+      "0G": {
+        "direction": "LONG",
+        "val": 0.218343,
+        "mark_px": 0.072781
+      },
+      "LAYER": {
+        "direction": "LONG",
+        "val": 0.204642,
+        "mark_px": 0.034107
+      },
+      "USUAL": {
+        "direction": "LONG",
+        "val": 0.175053,
+        "mark_px": 0.00989
+      },
+      "SOPH": {
+        "direction": "LONG",
+        "val": 0.06048,
+        "mark_px": 0.00054
+      },
+      "ME": {
+        "direction": "LONG",
+        "val": 0.058149,
+        "mark_px": 0.02769
+      }
     }
   },
   "0x082e843a431aef031264dc232693dd710aedca88": {
-    "2026-11-30": {
-      "HYPE": {
-        "direction": "LONG",
-        "val": 89193537.15846,
-        "mark_px": 64.63100000000001
-      }
-    },
     "2026-12-01": {
       "HYPE": {
         "direction": "LONG",
@@ -13068,16 +13051,16 @@
         "val": 93757338.23508,
         "mark_px": 67.938
       }
+    },
+    "2026-12-30": {
+      "HYPE": {
+        "direction": "LONG",
+        "val": 89974641.30402,
+        "mark_px": 65.197
+      }
     }
   },
   "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb": {
-    "2026-11-30": {
-      "ETH": {
-        "direction": "SHORT",
-        "val": 49101000.0,
-        "mark_px": 1636.7
-      }
-    },
     "2026-12-01": {
       "ETH": {
         "direction": "SHORT",
@@ -13242,10 +13225,10 @@
     "2026-12-26": {},
     "2026-12-27": {},
     "2026-12-28": {},
-    "2026-12-29": {}
+    "2026-12-29": {},
+    "2026-12-30": {}
   },
   "0x5b5d51203a0f9079f8aeb098a6523a13f298c060": {
-    "2026-11-30": {},
     "2026-12-01": {},
     "2026-12-02": {},
     "2026-12-03": {},
@@ -13274,121 +13257,10 @@
     "2026-12-26": {},
     "2026-12-27": {},
     "2026-12-28": {},
-    "2026-12-29": {}
+    "2026-12-29": {},
+    "2026-12-30": {}
   },
   "0xfc27136e42af1732ddc9ce2605ea9bff1b959d9d": {
-    "2026-11-30": {
-      "BTC": {
-        "direction": "SHORT",
-        "val": 53527983.4299,
-        "mark_px": 58669.99999999999
-      },
-      "SOL": {
-        "direction": "SHORT",
-        "val": 8379579.68471,
-        "mark_px": 70.967
-      },
-      "ETH": {
-        "direction": "SHORT",
-        "val": 3285013.53219,
-        "mark_px": 1636.7
-      },
-      "XRP": {
-        "direction": "SHORT",
-        "val": 3232160.7468,
-        "mark_px": 0.9300999999999999
-      },
-      "ZEC": {
-        "direction": "SHORT",
-        "val": 2126016.2676,
-        "mark_px": 774.92
-      },
-      "NEAR": {
-        "direction": "SHORT",
-        "val": 950425.16877,
-        "mark_px": 2.9701
-      },
-      "LINK": {
-        "direction": "SHORT",
-        "val": 754585.62804,
-        "mark_px": 9.0777
-      },
-      "BNB": {
-        "direction": "LONG",
-        "val": 720550.37594,
-        "mark_px": 548.6200000000001
-      },
-      "AAVE": {
-        "direction": "SHORT",
-        "val": 490401.27525,
-        "mark_px": 93.605
-      },
-      "SUI": {
-        "direction": "LONG",
-        "val": 142027.7818,
-        "mark_px": 0.6515
-      },
-      "HBAR": {
-        "direction": "SHORT",
-        "val": 141469.257416,
-        "mark_px": 0.050858
-      },
-      "HYPE": {
-        "direction": "LONG",
-        "val": 93808.66495,
-        "mark_px": 64.631
-      },
-      "ENA": {
-        "direction": "LONG",
-        "val": 86781.992185,
-        "mark_px": 0.099505
-      },
-      "ADA": {
-        "direction": "LONG",
-        "val": 83343.7008,
-        "mark_px": 0.14370000000000002
-      },
-      "DOT": {
-        "direction": "LONG",
-        "val": 74602.70496,
-        "mark_px": 0.6408
-      },
-      "LTC": {
-        "direction": "SHORT",
-        "val": 69698.07584,
-        "mark_px": 43.20700000000001
-      },
-      "WLD": {
-        "direction": "SHORT",
-        "val": 44193.290065,
-        "mark_px": 0.24095
-      },
-      "DOGE": {
-        "direction": "SHORT",
-        "val": 43589.424975,
-        "mark_px": 0.057935
-      },
-      "AVAX": {
-        "direction": "LONG",
-        "val": 43530.427584,
-        "mark_px": 6.4144
-      },
-      "BCH": {
-        "direction": "LONG",
-        "val": 38518.5316,
-        "mark_px": 209.20000000000002
-      },
-      "XLM": {
-        "direction": "LONG",
-        "val": 29024.52864,
-        "mark_px": 0.12196
-      },
-      "ONDO": {
-        "direction": "SHORT",
-        "val": 10109.09202,
-        "mark_px": 0.27347
-      }
-    },
     "2026-12-01": {
       "BTC": {
         "direction": "SHORT",
@@ -16651,351 +16523,126 @@
         "val": 2336.11796,
         "mark_px": 0.14641
       }
-    }
-  },
-  "0xfe7ce058edc7cfcde9ef8262ba51f8d4796ab7ae": {
-    "2026-11-30": {
+    },
+    "2026-12-30": {
       "BTC": {
         "direction": "SHORT",
-        "val": 3759106.46397,
-        "mark_px": 58668.99999999999
+        "val": 39498813.03626,
+        "mark_px": 48929.00000000001
       },
-      "STRK": {
+      "SOL": {
         "direction": "SHORT",
-        "val": 1839545.5166,
-        "mark_px": 0.0289
-      },
-      "XPL": {
-        "direction": "SHORT",
-        "val": 1752669.740584,
-        "mark_px": 0.045013
-      },
-      "ZRO": {
-        "direction": "SHORT",
-        "val": 1735826.68791,
-        "mark_px": 1.0863
-      },
-      "HYPE": {
-        "direction": "SHORT",
-        "val": 1687202.59596,
-        "mark_px": 64.631
-      },
-      "ZEC": {
-        "direction": "SHORT",
-        "val": 490989.312,
-        "mark_px": 774.92
+        "val": 7825367.25333,
+        "mark_px": 60.201
       },
       "ETH": {
         "direction": "SHORT",
-        "val": 443067.06206,
-        "mark_px": 1636.6
+        "val": 3845309.27817,
+        "mark_px": 1583.7
       },
-      "ASTER": {
+      "XRP": {
         "direction": "SHORT",
-        "val": 418823.615781,
-        "mark_px": 0.469737
+        "val": 2559177.97875,
+        "mark_px": 0.7537499999999999
       },
-      "CHIP": {
-        "direction": "SHORT",
-        "val": 380223.375825,
-        "mark_px": 0.027915
-      },
-      "MON": {
-        "direction": "SHORT",
-        "val": 136731.495978,
-        "mark_px": 0.009002999999999999
-      },
-      "SYRUP": {
-        "direction": "SHORT",
-        "val": 124865.998642,
-        "mark_px": 0.069454
-      },
-      "PUMP": {
+      "HYPE": {
         "direction": "LONG",
-        "val": 108357.837494,
-        "mark_px": 0.002663
-      },
-      "TIA": {
-        "direction": "SHORT",
-        "val": 94123.862975,
-        "mark_px": 0.32075
-      },
-      "STX": {
-        "direction": "SHORT",
-        "val": 79616.701437,
-        "mark_px": 0.25747000000000003
-      },
-      "WLD": {
-        "direction": "LONG",
-        "val": 73908.7789,
-        "mark_px": 0.24091
-      },
-      "IMX": {
-        "direction": "SHORT",
-        "val": 72865.564866,
-        "mark_px": 0.09026999999999999
-      },
-      "USELESS": {
-        "direction": "LONG",
-        "val": 72508.767202,
-        "mark_px": 0.079931
-      },
-      "FARTCOIN": {
-        "direction": "SHORT",
-        "val": 67399.047144,
-        "mark_px": 0.07955999999999999
-      },
-      "ZK": {
-        "direction": "SHORT",
-        "val": 57488.127048,
-        "mark_px": 0.005868
-      },
-      "GRAM": {
-        "direction": "LONG",
-        "val": 52700.71675,
-        "mark_px": 0.95689
-      },
-      "TRX": {
-        "direction": "SHORT",
-        "val": 47803.85324,
-        "mark_px": 0.29457999999999995
-      },
-      "INJ": {
-        "direction": "SHORT",
-        "val": 38826.4104,
-        "mark_px": 5.886
-      },
-      "EIGEN": {
-        "direction": "SHORT",
-        "val": 34887.692987,
-        "mark_px": 0.0997
+        "val": 914905.86646,
+        "mark_px": 65.194
       },
       "LINK": {
-        "direction": "LONG",
-        "val": 31206.16209,
-        "mark_px": 9.0771
-      },
-      "BNB": {
         "direction": "SHORT",
-        "val": 30060.537,
-        "mark_px": 548.6
+        "val": 794908.9142,
+        "mark_px": 7.526
       },
       "NEAR": {
         "direction": "SHORT",
-        "val": 26725.86831,
-        "mark_px": 2.9703
+        "val": 782042.37903,
+        "mark_px": 2.4438999999999997
       },
-      "COMP": {
-        "direction": "LONG",
-        "val": 26560.8721,
-        "mark_px": 17.801000000000002
-      },
-      "XRP": {
-        "direction": "LONG",
-        "val": 24430.81608,
-        "mark_px": 0.93006
-      },
-      "ENA": {
-        "direction": "LONG",
-        "val": 18498.895878,
-        "mark_px": 0.099511
-      },
-      "POL": {
-        "direction": "LONG",
-        "val": 16762.887225,
-        "mark_px": 0.074025
-      },
-      "DOGE": {
-        "direction": "LONG",
-        "val": 16686.380765,
-        "mark_px": 0.05793500000000001
-      },
-      "ONDO": {
+      "ZEC": {
         "direction": "SHORT",
-        "val": 16316.31408,
-        "mark_px": 0.27347
+        "val": 667862.3215,
+        "mark_px": 959.0899999999999
       },
-      "MORPHO": {
-        "direction": "SHORT",
-        "val": 15971.3364,
-        "mark_px": 1.5117500000000001
-      },
-      "CRV": {
+      "BNB": {
         "direction": "LONG",
-        "val": 15444.899577,
-        "mark_px": 0.16917
-      },
-      "XMR": {
-        "direction": "SHORT",
-        "val": 13638.197448,
-        "mark_px": 382.644
-      },
-      "SKR": {
-        "direction": "LONG",
-        "val": 11621.457914,
-        "mark_px": 0.009353
-      },
-      "RSR": {
-        "direction": "LONG",
-        "val": 10953.3247,
-        "mark_px": 0.00122
+        "val": 560515.2692,
+        "mark_px": 461.20000000000005
       },
       "SUI": {
-        "direction": "LONG",
-        "val": 10377.439534,
-        "mark_px": 0.6515299999999999
-      },
-      "MINA": {
-        "direction": "LONG",
-        "val": 10087.361165,
-        "mark_px": 0.040585
-      },
-      "LINEA": {
         "direction": "SHORT",
-        "val": 10080.587016,
-        "mark_px": 0.001656
-      },
-      "PENGU": {
-        "direction": "LONG",
-        "val": 9670.598682,
-        "mark_px": 0.004353
-      },
-      "JUP": {
-        "direction": "LONG",
-        "val": 8571.49566,
-        "mark_px": 0.24297000000000002
-      },
-      "APEX": {
-        "direction": "LONG",
-        "val": 8152.55856,
-        "mark_px": 0.12108000000000001
-      },
-      "AZTEC": {
-        "direction": "SHORT",
-        "val": 7854.316178,
-        "mark_px": 0.008146
-      },
-      "MEGA": {
-        "direction": "SHORT",
-        "val": 7821.5059,
-        "mark_px": 0.0377
-      },
-      "PONS": {
-        "direction": "SHORT",
-        "val": 7821.1492,
-        "mark_px": 0.11665
-      },
-      "MERL": {
-        "direction": "LONG",
-        "val": 7142.199524,
-        "mark_px": 0.026743
-      },
-      "BLUR": {
-        "direction": "SHORT",
-        "val": 7029.077672,
-        "mark_px": 0.003992
-      },
-      "FET": {
-        "direction": "LONG",
-        "val": 6487.28202,
-        "mark_px": 0.11936999999999999
-      },
-      "AAVE": {
-        "direction": "SHORT",
-        "val": 6007.5689,
-        "mark_px": 93.60499999999999
-      },
-      "TAO": {
-        "direction": "SHORT",
-        "val": 4227.83979,
-        "mark_px": 179.60999999999999
-      },
-      "VVV": {
-        "direction": "LONG",
-        "val": 2111.7824,
-        "mark_px": 23.296
-      },
-      "LIT": {
-        "direction": "SHORT",
-        "val": 2105.171658,
-        "mark_px": 2.8031580000000003
-      },
-      "kPEPE": {
-        "direction": "SHORT",
-        "val": 2045.612688,
-        "mark_px": 0.003486
-      },
-      "kBONK": {
-        "direction": "SHORT",
-        "val": 1397.368136,
-        "mark_px": 0.002092
-      },
-      "MELANIA": {
-        "direction": "SHORT",
-        "val": 1087.912713,
-        "mark_px": 0.04746999999999999
-      },
-      "RUNE": {
-        "direction": "SHORT",
-        "val": 760.589214,
-        "mark_px": 0.56562
-      },
-      "UNI": {
-        "direction": "SHORT",
-        "val": 757.89486,
-        "mark_px": 4.6611
-      },
-      "CC": {
-        "direction": "SHORT",
-        "val": 707.994155,
-        "mark_px": 0.073711
-      },
-      "SKY": {
-        "direction": "LONG",
-        "val": 618.535764,
-        "mark_px": 0.049586
-      },
-      "kSHIB": {
-        "direction": "LONG",
-        "val": 332.697456,
-        "mark_px": 0.003627
-      },
-      "GRIFFAIN": {
-        "direction": "LONG",
-        "val": 258.526487,
-        "mark_px": 0.010169
-      },
-      "MNT": {
-        "direction": "SHORT",
-        "val": 115.791675,
-        "mark_px": 0.39185
-      },
-      "REZ": {
-        "direction": "LONG",
-        "val": 99.326904,
-        "mark_px": 0.002649
-      },
-      "INIT": {
-        "direction": "SHORT",
-        "val": 92.667667,
-        "mark_px": 0.098269
-      },
-      "AR": {
-        "direction": "SHORT",
-        "val": 72.342288,
-        "mark_px": 2.1744
+        "val": 231409.810602,
+        "mark_px": 0.5571900000000001
       },
       "HBAR": {
         "direction": "SHORT",
-        "val": 32.0418,
-        "mark_px": 0.05086
+        "val": 128431.712863,
+        "mark_px": 0.045203
       },
-      "TRUMP": {
+      "ADA": {
         "direction": "LONG",
-        "val": 0.36889,
-        "mark_px": 0.73778
+        "val": 127331.66208,
+        "mark_px": 0.12536
+      },
+      "AAVE": {
+        "direction": "SHORT",
+        "val": 122906.2464,
+        "mark_px": 94.52000000000001
+      },
+      "DOT": {
+        "direction": "LONG",
+        "val": 89373.26931,
+        "mark_px": 0.5343
+      },
+      "DOGE": {
+        "direction": "SHORT",
+        "val": 73690.318464,
+        "mark_px": 0.046703999999999996
+      },
+      "BCH": {
+        "direction": "LONG",
+        "val": 63731.77515,
+        "mark_px": 185.04999999999998
+      },
+      "AVAX": {
+        "direction": "LONG",
+        "val": 62880.606087,
+        "mark_px": 5.612100000000001
+      },
+      "WLD": {
+        "direction": "SHORT",
+        "val": 45079.959225,
+        "mark_px": 0.25275
+      },
+      "LTC": {
+        "direction": "SHORT",
+        "val": 42636.48192,
+        "mark_px": 40.032000000000004
+      },
+      "SAND": {
+        "direction": "LONG",
+        "val": 17259.3837,
+        "mark_px": 0.028196999999999996
+      },
+      "ENA": {
+        "direction": "LONG",
+        "val": 10675.14592,
+        "mark_px": 0.12499
+      },
+      "ONDO": {
+        "direction": "LONG",
+        "val": 4059.0839,
+        "mark_px": 0.1459
+      },
+      "XLM": {
+        "direction": "SHORT",
+        "val": 3756.67138,
+        "mark_px": 0.10939
       }
-    },
+    }
+  },
+  "0xfe7ce058edc7cfcde9ef8262ba51f8d4796ab7ae": {
     "2026-12-01": {
       "BTC": {
         "direction": "SHORT",
@@ -26283,16 +25930,26 @@
         "val": 0.437232,
         "mark_px": 0.054654
       }
+    },
+    "2026-12-30": {
+      "PUMP": {
+        "direction": "SHORT",
+        "val": 1882275.38635,
+        "mark_px": 0.003481
+      },
+      "HYPE": {
+        "direction": "SHORT",
+        "val": 782338.43104,
+        "mark_px": 65.194
+      },
+      "ASTER": {
+        "direction": "SHORT",
+        "val": 167165.58978,
+        "mark_px": 0.39246000000000003
+      }
     }
   },
   "0x6ea486a3426563e23023125f18867117878f0ea7": {
-    "2026-11-30": {
-      "ETH": {
-        "direction": "LONG",
-        "val": 5550059.35946,
-        "mark_px": 1636.6
-      }
-    },
     "2026-12-01": {
       "ETH": {
         "direction": "LONG",
@@ -26494,6 +26151,13 @@
         "direction": "LONG",
         "val": 7154855.40866,
         "mark_px": 1545.8000000000002
+      }
+    },
+    "2026-12-30": {
+      "ETH": {
+        "direction": "LONG",
+        "val": 7330278.50349,
+        "mark_px": 1583.7
       }
     }
   },
@@ -27547,6 +27211,48 @@
         "direction": "LONG",
         "val": 258522.599836,
         "mark_px": 3544.7560000000003
+      }
+    },
+    "2026-12-30": {
+      "BTC": {
+        "direction": "SHORT",
+        "val": 13671602.22164,
+        "mark_px": 48928.99999999999
+      },
+      "XRP": {
+        "direction": "LONG",
+        "val": 5841625.746817,
+        "mark_px": 0.753803
+      },
+      "SOL": {
+        "direction": "LONG",
+        "val": 3301928.11464,
+        "mark_px": 60.20399999999999
+      },
+      "ETH": {
+        "direction": "SHORT",
+        "val": 3022191.97233,
+        "mark_px": 1583.7
+      },
+      "NEAR": {
+        "direction": "SHORT",
+        "val": 2330765.44259,
+        "mark_px": 2.4443
+      },
+      "ZEC": {
+        "direction": "LONG",
+        "val": 2122260.3376,
+        "mark_px": 958.8800000000001
+      },
+      "HYPE": {
+        "direction": "LONG",
+        "val": 849725.5404,
+        "mark_px": 65.197
+      },
+      "PAXG": {
+        "direction": "LONG",
+        "val": 257687.1023,
+        "mark_px": 3533.3
       }
     }
   },
@@ -28704,6 +28410,163 @@
         "direction": "SHORT",
         "val": 200.727533,
         "mark_px": 0.11227
+      }
+    },
+    "2026-12-30": {
+      "BTC": {
+        "direction": "LONG",
+        "val": 4746113.0,
+        "mark_px": 48929.0
+      },
+      "TRUMP": {
+        "direction": "SHORT",
+        "val": 36369.07,
+        "mark_px": 0.77381
+      },
+      "STRK": {
+        "direction": "SHORT",
+        "val": 28592.0,
+        "mark_px": 0.07148
+      },
+      "MELANIA": {
+        "direction": "SHORT",
+        "val": 19028.62,
+        "mark_px": 0.04238
+      },
+      "WLD": {
+        "direction": "SHORT",
+        "val": 12384.75,
+        "mark_px": 0.25275
+      },
+      "ZEC": {
+        "direction": "SHORT",
+        "val": 9590.9,
+        "mark_px": 959.0899999999999
+      },
+      "FIL": {
+        "direction": "SHORT",
+        "val": 4804.3866,
+        "mark_px": 0.4458
+      },
+      "USELESS": {
+        "direction": "SHORT",
+        "val": 4394.0375,
+        "mark_px": 0.11195000000000001
+      },
+      "RENDER": {
+        "direction": "SHORT",
+        "val": 2505.0,
+        "mark_px": 1.002
+      },
+      "ANIME": {
+        "direction": "SHORT",
+        "val": 2239.595928,
+        "mark_px": 0.002036
+      },
+      "MEGA": {
+        "direction": "SHORT",
+        "val": 1900.05,
+        "mark_px": 0.038001
+      },
+      "GRIFFAIN": {
+        "direction": "SHORT",
+        "val": 1679.4,
+        "mark_px": 0.008397
+      },
+      "DYDX": {
+        "direction": "SHORT",
+        "val": 1462.05,
+        "mark_px": 0.05415
+      },
+      "POL": {
+        "direction": "SHORT",
+        "val": 1457.066,
+        "mark_px": 0.056041
+      },
+      "XPL": {
+        "direction": "SHORT",
+        "val": 1282.8,
+        "mark_px": 0.025655999999999998
+      },
+      "STABLE": {
+        "direction": "SHORT",
+        "val": 1228.4,
+        "mark_px": 0.012284000000000002
+      },
+      "APE": {
+        "direction": "SHORT",
+        "val": 1208.95164,
+        "mark_px": 0.04836
+      },
+      "DOT": {
+        "direction": "SHORT",
+        "val": 1068.6,
+        "mark_px": 0.5343
+      },
+      "STBL": {
+        "direction": "SHORT",
+        "val": 1043.581,
+        "mark_px": 0.013552999999999999
+      },
+      "KAITO": {
+        "direction": "SHORT",
+        "val": 961.611,
+        "mark_px": 0.11053
+      },
+      "MOVE": {
+        "direction": "SHORT",
+        "val": 758.6,
+        "mark_px": 0.003793
+      },
+      "BERA": {
+        "direction": "SHORT",
+        "val": 642.24,
+        "mark_px": 0.07136
+      },
+      "WCT": {
+        "direction": "SHORT",
+        "val": 533.89963,
+        "mark_px": 0.02321
+      },
+      "ICP": {
+        "direction": "SHORT",
+        "val": 495.425,
+        "mark_px": 1.4155
+      },
+      "AVNT": {
+        "direction": "SHORT",
+        "val": 491.97,
+        "mark_px": 0.049197000000000005
+      },
+      "kFLOKI": {
+        "direction": "SHORT",
+        "val": 425.923,
+        "mark_px": 0.014687
+      },
+      "WLFI": {
+        "direction": "SHORT",
+        "val": 331.75,
+        "mark_px": 0.006635
+      },
+      "ZK": {
+        "direction": "SHORT",
+        "val": 312.65,
+        "mark_px": 0.006253
+      },
+      "MON": {
+        "direction": "SHORT",
+        "val": 285.770474,
+        "mark_px": 0.009526
+      },
+      "FOGO": {
+        "direction": "SHORT",
+        "val": 248.6,
+        "mark_px": 0.001243
+      },
+      "SNX": {
+        "direction": "SHORT",
+        "val": 209.166421,
+        "mark_px": 0.11699
       }
     }
   }
