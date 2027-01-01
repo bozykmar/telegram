@@ -1,77 +1,77 @@
 {
   "BTC": {
     "side": "SHORT",
-    "size": 258.38938,
-    "entry": 49317.2
+    "size": 360.20941,
+    "entry": 49369.7
   },
   "xyz:NVDA": {
     "side": "SHORT",
-    "size": 74448.095,
+    "size": 70134.316,
     "entry": 136.257
-  },
-  "xyz:CL": {
-    "side": "SHORT",
-    "size": 88023.081,
-    "entry": 80.222
-  },
-  "xyz:ANT": {
-    "side": "LONG",
-    "size": 43046.91,
-    "entry": 151.9104
-  },
-  "HYPE": {
-    "side": "LONG",
-    "size": 87405.93,
-    "entry": 68.8196
   },
   "xyz:XYZ100": {
     "side": "SHORT",
-    "size": 217.3553,
-    "entry": 27240.78
+    "size": 348.5598,
+    "entry": 27188.21
+  },
+  "xyz:ANT": {
+    "side": "LONG",
+    "size": 41832.05,
+    "entry": 151.7424
+  },
+  "HYPE": {
+    "side": "LONG",
+    "size": 81261.28,
+    "entry": 68.9889
+  },
+  "xyz:CL": {
+    "side": "SHORT",
+    "size": 69080.344,
+    "entry": 80.255
   },
   "xyz:GOLD": {
     "side": "SHORT",
-    "size": 1581.814,
-    "entry": 3597.51
+    "size": 1460.703,
+    "entry": 3597.48
   },
   "xyz:BRENTOIL": {
     "side": "SHORT",
-    "size": 47905.9,
-    "entry": 87.5431
-  },
-  "xyz:SP500": {
-    "side": "LONG",
-    "size": 555.466,
-    "entry": 7371.989
+    "size": 50519.8,
+    "entry": 87.7716
   },
   "xyz:GOOGL": {
     "side": "SHORT",
-    "size": 13788.911,
-    "entry": 278.189
+    "size": 12560.635,
+    "entry": 278.202
   },
   "xyz:DRAM": {
     "side": "SHORT",
-    "size": 90824.9,
-    "entry": 39.6723
+    "size": 82449.2,
+    "entry": 39.5532
   },
   "NEAR": {
     "side": "SHORT",
-    "size": 1195413.6,
+    "size": 1110175.4,
     "entry": 2.3621
-  },
-  "ETH": {
-    "side": "SHORT",
-    "size": 1665.1128,
-    "entry": 1579.71
-  },
-  "XRP": {
-    "side": "LONG",
-    "size": 3374943.0,
-    "entry": 0.821098
   },
   "xyz:SPCX": {
     "side": "SHORT",
-    "size": 16711.17,
-    "entry": 151.8454
+    "size": 17579.42,
+    "entry": 151.9022
+  },
+  "xyz:SKHX": {
+    "side": "LONG",
+    "size": 3018.126,
+    "entry": 829.533
+  },
+  "XRP": {
+    "side": "LONG",
+    "size": 3101335.0,
+    "entry": 0.820792
+  },
+  "xyz:MU": {
+    "side": "SHORT",
+    "size": 3395.776,
+    "entry": 720.677
   }
 }
